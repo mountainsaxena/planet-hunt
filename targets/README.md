@@ -45,8 +45,58 @@ identifier. Mitigations in place:
 - `select_pilot.py` — the selection script (run on the Mini).
 - `pilot_100.csv` — the pilot list: TIC, Tmag, RA, Dec, sectors (from
   MAST, verified downloadable), sector span.
+- `vetted_20.csv` — 20 pre-vetted bright dwarf stars folded into the
+  pilot (see below); their sector lists are MAST TAP lower bounds —
+  the authoritative sector list for each star comes from the Mini's
+  lightkurve fetch at run time.
 - `selection_log.json` — counts at each selection step, seed, patches.
 - `toi-YYYY-MM-DD.csv` — the TOI table used for exclusion.
+
+## Pilot composition (100 stars)
+
+- **20 vetted stars** (`vetted_20.csv`): bright dwarfs (Tmag 8.38–8.51,
+  Teff 3500–6500 K, logg ≥ 4.0, R 0.4–1.3 R☉, contamination < 0.1),
+  checked live on Dec 8, 2026 against the TOI catalog (NASA Exoplanet
+  Archive TAP, 8,175 TOIs), the confirmed-planets list (4,569 TICs)
+  and the ExoFOP CTOI list (5,139) — none appears in any of them.
+  Re-checked on run day against fresh TOI + CTOI downloads: still
+  clean. 10 are south continuous-viewing-zone stars with 12–42
+  sectors each (one, TIC 375058105, is nearly a twin of the TOI 7930
+  host); the other 10 are typical 2–6 sector targets.
+- **80 random stars**: Tmag 9.5–12, ≥ 2 sectors spanning ≥ 14 sector
+  numbers, TOI-excluded, sampled (seed 42) from 16 sky patches.
+
+## Candidate gates (TEST1_PLAN.md §4, as implemented in batch.py)
+
+A star is a candidate only if ALL of these pass: combined BLS SNR
+≥ 7; depth 100–5,000 ppm; duration 0.5–6 h; signal (depth > 0,
+SNR > 5) in ≥ 2 sectors; per-sector depths consistent (max/min
+≤ 2.0); odd/even depths consistent (ratio ≤ 2.0); no single sector's
+depth > 3× the median per-sector depth; and NOT scattered-light
+suspect (signal in 2025+ sectors only, or a single dominant sector).
+Anything else is a non-detection, a watch, a suspect, or a likely
+eclipsing binary — all recorded, none claimed.
+
+## What Test 1 is actually testing
+
+Every 2-min target already gets a transit search by the SPOC pipeline
+itself — that is how TOIs are made. A star with no TOI has therefore
+already been searched by the professionals. The expected haul of new
+planets is ~zero, and a clean run with no candidates still counts as
+a pass: it proves the pipeline behaves on fresh stars, and measures
+the false-positive rate. Do not lower the gates to manufacture a
+candidate.
+
+## One deliberate difference from the staged driver
+
+The staged `test1_search.py` runs a *global* BLS on the stitched
+multi-year light curve. That is not the code path Test 0 validated:
+Test 0 explicitly rejected the global BLS (its ~50k-frequency grid
+was killed after 7.5 min, and a transit ephemeris cannot stay
+phase-coherent across years). The batch runner (`planet_hunt/batch.py`,
+`run_test1.py`) instead mirrors Test 0 exactly — per-sector BLS powers
+summed on a shared period grid, then per-sector narrow BLS and the
+odd/even test on the best sector only.
 
 ## Selection method
 
