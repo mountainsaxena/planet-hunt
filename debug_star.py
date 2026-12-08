@@ -1,22 +1,33 @@
-"""Debug: reproduce the 'output array is read-only' failure for TIC 123292647
-step by step, per sector, using the cached light curves (no re-download).
+"""Debug (offline): reproduce the 'output array is read-only' failure for
+TIC 123292647 by reading the cached FITS files directly -- no MAST search.
 """
 import sys
 import traceback
+from pathlib import Path
+
+import lightkurve as lk
 
 sys.path.insert(0, "/Users/sonamsaxena/ml/planet-hunt")
 
-from planet_hunt.fetch import fetch_lightcurves
 from planet_hunt.search import bin_for_search, clean_and_flatten
 
-collection, stitched = fetch_lightcurves(
-    123292647, cache_dir="/Users/sonamsaxena/ml/planet-hunt/data"
+DATA = Path("/Users/sonamsaxena/ml/planet-hunt/data/mastDownload")
+files = sorted(DATA.rglob("*123292647*_lc.fits")) + sorted(
+    DATA.rglob("*123292647*_llc.fits")
 )
-for lc in collection:
+print(f"found {len(files)} cached files", flush=True)
+for path in files:
+    try:
+        lc = lk.read(path)
+    except Exception:
+        print(f"{path.name}: lk.read FAILED", flush=True)
+        traceback.print_exc()
+        continue
     sector = lc.meta.get("SECTOR")
     flux = lc.flux.value
     print(
-        f"sector {sector}: n={len(lc)} flux writable={flux.flags.writeable} "
+        f"{path.name}: sector {sector} n={len(lc)} "
+        f"flux writable={flux.flags.writeable} "
         f"time writable={lc.time.value.flags.writeable}",
         flush=True,
     )
