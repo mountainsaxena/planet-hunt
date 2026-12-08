@@ -39,7 +39,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from planet_hunt.fetch import select_per_sector
+from planet_hunt.fetch import mast_timeout, select_per_sector
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 TARGETS_DIR = PROJECT_ROOT / "targets"
@@ -108,51 +108,120 @@ def query_tic_pool():
 def sectors_for(tic):
     """Sectors with downloadable TESS light curves for a TIC, via MAST.
 
-    Returns a sorted list of sector numbers (possibly empty).
+    Returns a sorted list of sector numbers (possibly empty). A hung
+    MAST search fails after 120 s instead of stalling the run (a search
+    hung for 20+ min on Dec 8, 2026).
     """
-    result = search_lightcurve(f"TIC {tic}", mission="TESS")
+    with mast_timeout(120):
+        result = search_lightcurve(f"TIC {tic}", mission="TESS")
     if len(result) == 0:
         return []
     picks = select_per_sector(result)
     return sorted(s for s, _ in picks)
 
 
+CHECKPOINT_PATH = TARGETS_DIR / "selection_checkpoint.json"
+
+
+def write_checkpoint(sample, verified, attempted_index, counters):
+    # Merge with the existing checkpoint so the stored log_fields and
+    # pool maps (written once at setup) survive every per-star write.
+    data = {}
+    if CHECKPOINT_PATH.exists():
+        try:
+            data = json.loads(CHECKPOINT_PATH.read_text())
+        except Exception:
+            data = {}
+    data.update({
+        "sample": sample,
+        "verified": verified,
+        "attempted_index": attempted_index,
+        "counters": counters,
+    })
+    CHECKPOINT_PATH.write_text(json.dumps(data, indent=2))
+
+
 def main():
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Select the Test 1 pilot list")
+    ap.add_argument("--fresh", action="store_true",
+                    help="ignore any existing selection checkpoint and start over")
+    args = ap.parse_args()
+
     TARGETS_DIR.mkdir(parents=True, exist_ok=True)
     random.seed(RANDOM_SEED)
     np.random.seed(RANDOM_SEED)
 
-    toi_path = TARGETS_DIR / f"toi-{date.today().isoformat()}.csv"
-    toi_tics = fetch_toi_tics(toi_path)
+    counters = {"n_no_data": 0, "n_too_few_sectors": 0, "n_span_too_small": 0}
+    log_fields = {}
+    if CHECKPOINT_PATH.exists() and not args.fresh:
+        # Resume: the sample order is deterministic (seed 42), so a
+        # restart reproduces the same sample; skip the TOI download and
+        # pool query and continue from the next unattempted star.
+        cp = json.loads(CHECKPOINT_PATH.read_text())
+        sample = cp["sample"]
+        verified = cp["verified"]
+        start_i = cp["attempted_index"] + 1
+        counters = cp["counters"]
+        log_fields = cp.get("log_fields", {})
+        print(f"Resuming from checkpoint: {len(verified)} verified, "
+              f"next star is #{start_i} of {len(sample)}", flush=True)
+    else:
+        toi_path = TARGETS_DIR / f"toi-{date.today().isoformat()}.csv"
+        toi_tics = fetch_toi_tics(toi_path)
 
-    pool = query_tic_pool()
-    pool_tics = [int(t) for t in pool["ID"]]
-    pool_tmag = {int(row["ID"]): float(row["Tmag"]) for row in pool}
-    pool_ra = {int(row["ID"]): float(row["ra"]) for row in pool}
-    pool_dec = {int(row["ID"]): float(row["dec"]) for row in pool}
-    # Exclude TOI stars from the pool before sampling.
-    candidates = [t for t in pool_tics if t not in toi_tics]
-    print(f"Pool after TOI exclusion: {len(candidates)} stars", flush=True)
-    sample = random.sample(candidates, min(POOL_SAMPLE, len(candidates)))
-    print(f"Sampled {len(sample)} stars for sector verification", flush=True)
+        pool = query_tic_pool()
+        pool_tics = [int(t) for t in pool["ID"]]
+        pool_tmag = {int(row["ID"]): float(row["Tmag"]) for row in pool}
+        pool_ra = {int(row["ID"]): float(row["ra"]) for row in pool}
+        pool_dec = {int(row["ID"]): float(row["dec"]) for row in pool}
+        # Exclude TOI stars from the pool before sampling.
+        candidates = [t for t in pool_tics if t not in toi_tics]
+        print(f"Pool after TOI exclusion: {len(candidates)} stars", flush=True)
+        sample = random.sample(candidates, min(POOL_SAMPLE, len(candidates)))
+        print(f"Sampled {len(sample)} stars for sector verification", flush=True)
+        verified = []
+        start_i = 1
+        log_fields = {
+            "toi_csv": str(toi_path.name),
+            "toi_tics": len(toi_tics),
+            "pool_size": len(pool),
+            "pool_after_toi_exclusion": len(candidates),
+            "sampled": len(sample),
+        }
+        # Stash the pool maps in the checkpoint payload so a resumed run
+        # can build verified entries for newly verified stars.
+        write_checkpoint(sample, verified, 0, counters)
+        cp = json.loads(CHECKPOINT_PATH.read_text())
+        cp["log_fields"] = log_fields
+        cp["pool_tmag"] = {str(k): v for k, v in pool_tmag.items()}
+        cp["pool_ra"] = {str(k): v for k, v in pool_ra.items()}
+        cp["pool_dec"] = {str(k): v for k, v in pool_dec.items()}
+        CHECKPOINT_PATH.write_text(json.dumps(cp, indent=2))
 
-    verified = []
-    n_no_data = 0
-    n_too_few_sectors = 0
-    n_span_too_small = 0
-    for i, tic in enumerate(sample, start=1):
+    cp = json.loads(CHECKPOINT_PATH.read_text())
+    pool_tmag = {int(k): v for k, v in cp.get("pool_tmag", {}).items()}
+    pool_ra = {int(k): v for k, v in cp.get("pool_ra", {}).items()}
+    pool_dec = {int(k): v for k, v in cp.get("pool_dec", {}).items()}
+
+    for i in range(start_i, len(sample) + 1):
+        tic = sample[i - 1]
         try:
             sectors = sectors_for(tic)
         except Exception as exc:  # noqa: BLE001 - log and move on
             print(f"  [{i}/{len(sample)}] TIC {tic}: search failed ({exc})", flush=True)
-            n_no_data += 1
+            counters["n_no_data"] += 1
+            write_checkpoint(sample, verified, i, counters)
             continue
         if len(sectors) < MIN_SECTORS:
-            n_no_data += 1
+            counters["n_no_data"] += 1
+            write_checkpoint(sample, verified, i, counters)
             continue
         span = max(sectors) - min(sectors)
         if span < MIN_SECTOR_SPAN:
-            n_span_too_small += 1
+            counters["n_span_too_small"] += 1
+            write_checkpoint(sample, verified, i, counters)
             continue
         verified.append(
             {
@@ -171,6 +240,7 @@ def main():
             f"(verified {len(verified)}/{PILOT_SIZE})",
             flush=True,
         )
+        write_checkpoint(sample, verified, i, counters)
         if len(verified) >= PILOT_SIZE:
             break
 
@@ -185,17 +255,17 @@ def main():
 
     log = {
         "date": date.today().isoformat(),
-        "toi_csv": str(toi_path.name),
-        "toi_tics": len(toi_tics),
+        "toi_csv": log_fields.get("toi_csv"),
+        "toi_tics": log_fields.get("toi_tics"),
         "patches": PATCHES,
         "patch_radius_deg": PATCH_RADIUS_DEG,
         "tmag_range": [TMAG_MIN, TMAG_MAX],
-        "pool_size": len(pool),
-        "pool_after_toi_exclusion": len(candidates),
+        "pool_size": log_fields.get("pool_size"),
+        "pool_after_toi_exclusion": log_fields.get("pool_after_toi_exclusion"),
         "sampled": len(sample),
         "verified": len(verified),
-        "rejected_no_data_or_too_few_sectors": n_no_data,
-        "rejected_sector_span_too_small": n_span_too_small,
+        "rejected_no_data_or_too_few_sectors": counters["n_no_data"],
+        "rejected_sector_span_too_small": counters["n_span_too_small"],
         "random_seed": RANDOM_SEED,
         "output": str(out_path.name),
     }
