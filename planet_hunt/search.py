@@ -12,7 +12,18 @@ def clean_and_flatten(lc, window_length=401, sigma=5.0):
     Returns a flattened LightCurve with flux ~1 outside transits.
     """
     lc = lc.remove_nans().remove_outliers(sigma=sigma)
-    return lc.flatten(window_length=window_length)
+    flat = lc.flatten(window_length=window_length)
+    # Robust MAD clip after flattening: a small fraction of points (orbit
+    # edges, scattered light) can sit many MADs out and dominate BLS, while
+    # the std-based clip above is blind to them because they inflate the
+    # std. A real ~500 ppm transit is far inside a 5*MAD cut (MAD here is
+    # ~250-500 ppm), so transits survive.
+    flux = flat.flux.value
+    med = np.nanmedian(flux)
+    mad = np.nanmedian(np.abs(flux - med))
+    if np.isfinite(mad) and mad > 0:
+        flat = flat[np.abs(flux - med) < 5 * 1.4826 * mad]
+    return flat
 
 
 def bin_for_search(flat_lc, bin_minutes=10.0):
@@ -35,24 +46,75 @@ def run_bls(lc, period_min=0.5, period_max=10.0,
     time = lc.time.value
     flux = lc.flux.value
     flux_err = lc.flux_err.value if lc.flux_err is not None else None
+    # BLS cannot handle NaNs (binning leaves empty bins, e.g. across the
+    # TESS downlink gap); drop non-finite points here so every caller is safe.
+    finite = np.isfinite(time) & np.isfinite(flux)
+    if flux_err is not None:
+        finite &= np.isfinite(flux_err)
+    time, flux = time[finite], flux[finite]
+    flux_err = flux_err[finite] if flux_err is not None else None
     bls = BoxLeastSquares(time, flux, dy=flux_err)
     return bls.autopower(
         duration=durations,
-        period_min=period_min,
-        period_max=period_max,
+        minimum_period=period_min,
+        maximum_period=period_max,
         objective="snr",
     )
+
+
+def _as_float(x):
+    """Quantity or plain float -> float. BLS results carry units only when
+    the input time array did; run_bls passes plain floats (days), so the
+    results are plain floats."""
+    return float(x.value) if hasattr(x, "value") else float(x)
 
 
 def best_result(results):
     """Return a dict for the highest-SNR BLS peak."""
     i = int(np.argmax(results.power))
+    depth = _as_float(results.depth[i])  # fractional depth
+    duration_days = _as_float(results.duration[i])
     return {
-        "period_days": float(results.period[i].value),
-        "depth": float(results.depth[i].value),  # fractional depth
-        "depth_ppm": float(results.depth[i].value) * 1e6,
-        "duration_days": float(results.duration[i].value),
-        "duration_hours": float(results.duration[i].value) * 24.0,
+        "period_days": _as_float(results.period[i]),
+        "depth": depth,
+        "depth_ppm": depth * 1e6,
+        "duration_days": duration_days,
+        "duration_hours": duration_days * 24.0,
         "snr": float(results.power[i]),
-        "t0": float(results.transit_time[i].value),
+        "t0": _as_float(results.transit_time[i]),
     }
+
+def combined_bls_power(binned_lcs, period_grid, durations=(0.03, 0.05, 0.08, 0.12, 0.2)):
+    """Evaluate BLS SNR for each sector on a shared period grid and sum it.
+
+    Each sector's power is its max-over-durations SNR at each trial period.
+    Summing across sectors stacks the evidence without requiring the transit
+    ephemeris to stay coherent across years of data. Returns
+    (period_grid, combined_power, per_sector_powers).
+    """
+    per_sector = []
+    for lc in binned_lcs:
+        time = lc.time.value
+        flux = lc.flux.value
+        flux_err = lc.flux_err.value if lc.flux_err is not None else None
+        finite = np.isfinite(time) & np.isfinite(flux)
+        if flux_err is not None:
+            finite &= np.isfinite(flux_err)
+        bls = BoxLeastSquares(
+            time[finite], flux[finite],
+            dy=flux_err[finite] if flux_err is not None else None,
+        )
+        best_over_dur = None
+        for dur in durations:
+            res = bls.power(period_grid, dur, objective="snr")
+            raw = res.power
+            p = raw.value if hasattr(raw, "value") else raw
+            p = np.asarray(p, dtype=float)
+            if p.ndim == 2:
+                p = p.max(axis=1)
+            elif p.size != len(period_grid):
+                p = p.reshape(len(period_grid), -1).max(axis=1)
+            best_over_dur = p if best_over_dur is None else np.maximum(best_over_dur, p)
+        per_sector.append(best_over_dur)
+    combined = np.sum(per_sector, axis=0)
+    return period_grid, combined, per_sector

@@ -36,12 +36,12 @@ Expected values (Rabtsevich / TOI 7930):
 
 | quantity | expected |
 |---|---|
-| period | ~3.18 days |
+| period | 3.182785 d (preprint; `3.18 d` rounded) |
 | transit depth | ~0.05% (~500 ppm) |
 | transit duration | ~2 hours |
 | signal present | 2018, 2020 and 2025 TESS data |
 
-Success criteria: recovered period within ~1 minute of 3.18 d, depth within
+Success criteria: recovered period within ~1 minute of 3.182785 d, depth within
 a factor of ~2 of 500 ppm, and a positive signal (depth > 0, SNR > 5) in at
 least 2 sectors.
 
@@ -56,6 +56,22 @@ python test0_toi7930.py
 Results land in `runs/test0/`: `test0_summary.json`, the phase-fold plot
 `toi7930_phase_fold.png`, and the console log. Light curves are cached under
 `data/` (gitignored) so repeat runs don't re-download from MAST.
+
+### Result (Dec 8, 2026) — PASSED
+
+Ran on the Mac Mini against TESS sectors 6 (2018, TESS-SPOC), 32 (2020, SPOC)
+and 98 (2025, QLP):
+
+| quantity | recovered | expected |
+|---|---|---|
+| period | 3.182524 d (SNR-weighted consensus across sectors) | 3.182785 d (preprint; TESS team 3.1827878 d) |
+| transit depth | 403 ppm | ~500 ppm |
+| transit duration | 1.92 h | ~2 h |
+| per-sector depth / SNR | S6 403 ppm / 8.6; S32 376 ppm / 3.0; S98 417 ppm / 7.0 | -- |
+| odd/even depths (sector 6) | 376 / 441 ppm | consistent |
+
+Period error 0.38 min (23 s); depth ratio 0.81x; signal in 2 of 3 sectors
+at SNR > 5. Full numbers in `runs/test0/test0_summary.json`.
 
 ## How the pipeline works
 

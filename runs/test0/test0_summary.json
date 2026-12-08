@@ -1,0 +1,66 @@
+{
+  "tic": 4206066,
+  "toi": "TOI 7930",
+  "sectors": [
+    6,
+    32,
+    98
+  ],
+  "coarse_period_days": 3.1764705882352913,
+  "coarse_combined_snr": 15.314109688863049,
+  "best_sector": 6,
+  "period_consensus_days": 3.1825240830427037,
+  "best": {
+    "period_days": 3.1825240830427037,
+    "depth": 0.00040252244365662196,
+    "depth_ppm": 402.52244365662193,
+    "duration_days": 0.08,
+    "duration_hours": 1.92,
+    "snr": 8.605614912275831,
+    "t0": 1468.4232910992682
+  },
+  "expected": {
+    "period_days": 3.182785,
+    "depth_ppm": 500.0,
+    "duration_hours": 2.0
+  },
+  "period_error_minutes": 0.37572041850658877,
+  "depth_ratio_vs_expected": 0.8050448873132439,
+  "per_sector": [
+    {
+      "sector": 6,
+      "period_days": 3.181901310632671,
+      "depth_ppm": 402.52244365662193,
+      "snr": 8.605614912275831
+    },
+    {
+      "sector": 32,
+      "period_days": 3.183554873057051,
+      "depth_ppm": 375.5543129384026,
+      "snr": 3.042477446800996
+    },
+    {
+      "sector": 98,
+      "period_days": 3.1828404843366265,
+      "depth_ppm": 416.7498282704361,
+      "snr": 7.026469898783285
+    }
+  ],
+  "odd_even": {
+    "odd": {
+      "depth_ppm": 376.0852483424282,
+      "n_in_transit": 8
+    },
+    "even": {
+      "depth_ppm": 441.372813365648,
+      "n_in_transit": 12
+    }
+  },
+  "checks": {
+    "period_within_1min": true,
+    "depth_within_factor_2": true,
+    "signal_in_at_least_2_sectors": true
+  },
+  "all_checks_passed": true,
+  "plot": "/Users/sonamsaxena/ml/planet-hunt/runs/test0/toi7930_phase_fold.png"
+}

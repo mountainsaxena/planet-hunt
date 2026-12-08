@@ -2,34 +2,85 @@
 
 All downloads are public data from the Mikulski Archive for Space Telescopes
 (MAST). Files are cached under ``data/`` so repeat runs do not re-download.
+
+One product is kept per sector, picking the best available pipeline:
+SPOC 2-min light curves first, then TESS-SPOC (the SPOC pipeline run on
+full-frame images), then QLP, then anything else. This matters because a
+star can have SPOC coverage in one sector and only FFI-based coverage in
+others -- for TIC 4206066 that is exactly how the 2018 (Sector 6), 2020
+(Sector 32) and 2025 (Sector 98) observations are covered.
 """
 
-from lightkurve import search_lightcurve
+import re
+
+from lightkurve import LightCurveCollection, search_lightcurve
+
+# Preferred flux column per pipeline. QLP has no PDCSAP flux; its detrended
+# column is KSPSAP.
+FLUX_COLUMN = {
+    "SPOC": "pdcsap_flux",
+    "TESS-SPOC": "pdcsap_flux",
+    "QLP": "kspsap_flux",
+}
+
+PIPELINE_PREFERENCE = ["SPOC", "TESS-SPOC", "QLP"]
 
 
-def search_tic(tic, mission="TESS", author="SPOC"):
-    """Search MAST for light curves of a TIC. Returns a lightkurve SearchResult."""
-    result = search_lightcurve(f"TIC {tic}", mission=mission, author=author)
-    if len(result) == 0:
-        # Fall back to any pipeline (e.g. QLP) if SPOC has nothing.
-        result = search_lightcurve(f"TIC {tic}", mission=mission)
-    return result
+def _pipeline_rank(author):
+    try:
+        return PIPELINE_PREFERENCE.index(author)
+    except ValueError:
+        return len(PIPELINE_PREFERENCE)
 
 
-def fetch_lightcurves(tic, cache_dir="data", mission="TESS", author="SPOC"):
-    """Download all sectors for a TIC and return (collection, stitched_lc).
+def _sector_of(mission):
+    match = re.search(r"Sector\s+(\d+)", str(mission))
+    return int(match.group(1)) if match else -1
 
-    The stitched light curve is the per-sector light curves concatenated in
-    time order, using the PDCSAP flux column (systematics-corrected by the
-    SPOC pipeline). The raw per-sector files are cached under ``cache_dir``.
+
+def select_per_sector(result):
+    """Pick one SearchResult row per sector, best pipeline first.
+
+    Returns a list of (sector, row_index) sorted by sector.
     """
-    result = search_tic(tic, mission=mission, author=author)
+    table = result.table
+    best = {}
+    for i, row in enumerate(table):
+        sector = _sector_of(row["mission"])
+        rank = _pipeline_rank(str(row["author"]))
+        if sector not in best or rank < best[sector][0]:
+            best[sector] = (rank, i)
+    return [(sector, best[sector][1]) for sector in sorted(best)]
+
+
+def _download_one(result_row, cache_dir):
+    """Download one single-row SearchResult with its pipeline flux column."""
+    author = str(result_row.table[0]["author"])
+    flux_column = FLUX_COLUMN.get(author)
+    try:
+        return result_row.download(download_dir=cache_dir, flux_column=flux_column)
+    except Exception:
+        # Fall back to lightkurve's default flux column choice.
+        return result_row.download(download_dir=cache_dir)
+
+
+def fetch_lightcurves(tic, cache_dir="data", mission="TESS"):
+    """Download one light curve per sector for a TIC.
+
+    Returns (collection, stitched_lc): the per-sector light curves in time
+    order, and the same data concatenated. Fluxes are PDCSAP where the
+    pipeline provides it, else the pipeline's detrended flux (KSPSAP for
+    QLP). The raw per-sector files are cached under ``cache_dir``.
+    """
+    result = search_lightcurve(f"TIC {tic}", mission=mission)
     if len(result) == 0:
         raise RuntimeError(f"No TESS light curves found for TIC {tic}")
-    print(f"Found {len(result)} light curve(s) for TIC {tic}:")
-    print(result)
-    collection = result.download_all(
-        download_dir=cache_dir, flux_column="pdcsap_flux"
-    )
+    picks = select_per_sector(result)
+    print(f"Found {len(result)} light curve(s) for TIC {tic}; keeping one per sector:")
+    for sector, idx in picks:
+        row = result.table[idx]
+        print(f"  sector {sector}: {row['author']} ({row['exptime']} s)")
+    lightcurves = [_download_one(result[idx], cache_dir) for _, idx in picks]
+    collection = LightCurveCollection(lightcurves)
     stitched = collection.stitch()
     return collection, stitched

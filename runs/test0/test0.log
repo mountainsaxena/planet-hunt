@@ -1,0 +1,22 @@
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+=== Test 0: TOI 7930 / TIC 4206066 ===
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_flux', 'sap_bkg'}
+  warnings.warn(
+Found 13 light curve(s) for TIC 4206066; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 32: SPOC (120.0 s)
+  sector 98: QLP (200.0 s)
+Sectors: [6, 32, 98]  (n_points=43024)
+Per-sector binned points: 6: 3129, 32: 3717, 98: 8262
+Combined coarse BLS: P=3.17647 d, summed SNR=15.3
+Per-sector narrow-BLS (depth ppm / SNR):
+  sector 6: 402.52244365662193 / 8.605614912275831
+  sector 32: 375.5543129384026 / 3.042477446800996
+  sector 98: 416.7498282704361 / 7.026469898783285
+Narrow BLS best (sector 6): P=3.182524 d, depth=403 ppm, duration=1.92 h, SNR=8.6, t0=1468.4233
+Odd/even depths (ppm): odd=376.0852483424282, even=441.372813365648
+Plot: /Users/sonamsaxena/ml/planet-hunt/runs/test0/toi7930_phase_fold.png
+Period error: 0.38 min; depth ratio: 0.81x; sectors with signal: 2/3
+Checks: {'period_within_1min': True, 'depth_within_factor_2': True, 'signal_in_at_least_2_sectors': True}
+TEST 0 PASSED

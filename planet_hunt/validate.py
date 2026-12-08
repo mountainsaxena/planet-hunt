@@ -12,7 +12,7 @@ matplotlib.use("Agg")  # headless: no display on the Mini
 import matplotlib.pyplot as plt
 import numpy as np
 
-from planet_hunt.search import best_result, run_bls
+from planet_hunt.search import best_result, clean_and_flatten, run_bls
 
 
 def per_sector_depths(collection, period, duration_days, flatten_window=401):
@@ -27,11 +27,10 @@ def per_sector_depths(collection, period, duration_days, flatten_window=401):
     for lc in collection:
         sector = lc.meta.get("SECTOR")
         try:
-            flat = (
-                lc.remove_nans()
-                .remove_outliers(sigma=5.0)
-                .flatten(window_length=flatten_window)
-            )
+            # clean_and_flatten, not an inline flatten: it carries the
+            # robust MAD clip that keeps orbit-edge systematics (notably
+            # in QLP Sector 98) from dominating BLS.
+            flat = clean_and_flatten(lc, window_length=flatten_window)
             binned = flat.bin(time_bin_size=10 * u.min)
             results = run_bls(
                 binned,
