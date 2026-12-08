@@ -87,6 +87,22 @@ a pass: it proves the pipeline behaves on fresh stars, and measures
 the false-positive rate. Do not lower the gates to manufacture a
 candidate.
 
+## Operational notes (Dec 8, 2026)
+
+- **MAST hangs.** A MAST search can hang for 20+ minutes (observed
+  Dec 8, stalling selection). All MAST calls go through
+  `planet_hunt.fetch.mast_timeout` (SIGALRM: 120 s for target
+  selection, 300 s for light-curve fetch), so a hung search fails
+  instead of stalling a batch. `select_pilot.py` checkpoints after
+  every star (`targets/selection_checkpoint.json`) and resumes from
+  it; use `--fresh` to start over.
+- **Read-only flux arrays.** lightkurve can return a flattened light
+  curve whose flux is a read-only view (seen for QLP sector 103 of
+  TIC 123292647), and astropy's binning writes in place, failing with
+  "output array is read-only". `clean_and_flatten` and `bin_for_search`
+  now rebuild with fresh writable arrays (time passed as plain floats
+  on the same numeric scale, so t0/period semantics are unchanged).
+
 ## One deliberate difference from the staged driver
 
 The staged `test1_search.py` runs a *global* BLS on the stitched
