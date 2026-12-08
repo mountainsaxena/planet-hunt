@@ -12,8 +12,35 @@ others -- for TIC 4206066 that is exactly how the 2018 (Sector 6), 2020
 """
 
 import re
+import signal
+import threading
+from contextlib import contextmanager
 
 from lightkurve import LightCurveCollection, search_lightcurve
+
+
+@contextmanager
+def mast_timeout(seconds):
+    """Hard timeout around a MAST call (SIGALRM, main thread only).
+
+    astroquery's own timeout does not always fire -- a MAST search can
+    hang for 20+ minutes (observed Dec 8, 2026, stalling target
+    selection). The alarm guarantees the caller gets an exception
+    instead of a hung batch. No-op off the main thread.
+    """
+    if threading.current_thread() is not threading.main_thread():
+        yield
+        return
+    def _handler(signum, frame):
+        raise TimeoutError(f"MAST call timed out after {seconds}s")
+
+    old = signal.signal(signal.SIGALRM, _handler)
+    signal.alarm(seconds)
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
 
 # Preferred flux column per pipeline. QLP has no PDCSAP flux; its detrended
 # column is KSPSAP.
@@ -72,7 +99,8 @@ def fetch_lightcurves(tic, cache_dir="data", mission="TESS"):
     pipeline provides it, else the pipeline's detrended flux (KSPSAP for
     QLP). The raw per-sector files are cached under ``cache_dir``.
     """
-    result = search_lightcurve(f"TIC {tic}", mission=mission)
+    with mast_timeout(300):
+        result = search_lightcurve(f"TIC {tic}", mission=mission)
     if len(result) == 0:
         raise RuntimeError(f"No TESS light curves found for TIC {tic}")
     picks = select_per_sector(result)
