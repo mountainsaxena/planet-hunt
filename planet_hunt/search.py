@@ -27,12 +27,14 @@ def clean_and_flatten(lc, window_length=401, sigma=5.0):
     # a read-only view (seen for QLP sector 103 of TIC 123292647), and
     # astropy's aggregate_downsample writes in place when binning, so a
     # read-only flux dies later in bin() with "output array is read-only".
-    # Rebuild with fresh writable arrays; the original Time object is kept
-    # so the time scale (BTJD) and t0 semantics are unchanged.
+    # Rebuild with fresh writable arrays. Time is passed as plain floats
+    # (the same numeric scale as flat.time.value, i.e. BTJD), so t0 and
+    # period semantics are unchanged; passing the Time object itself
+    # breaks lightkurve's bin() (astropy TimeSeries index error).
     from lightkurve import LightCurve
 
     return LightCurve(
-        time=flat.time,
+        time=np.array(flat.time.value, dtype=float),
         flux=np.array(flat.flux.value, dtype=float),
         flux_err=(
             np.array(flat.flux_err.value, dtype=float)
@@ -54,9 +56,10 @@ def bin_for_search(flat_lc, bin_minutes=10.0):
     # Same writable-copy guard as in clean_and_flatten: astropy's
     # aggregate_downsample writes in place, so bin a light curve whose
     # flux is a fresh writable array (defensive if a caller passes a
-    # curve that did not go through clean_and_flatten).
+    # curve that did not go through clean_and_flatten). Time as plain
+    # floats (same numeric scale as flat_lc.time.value).
     safe = LightCurve(
-        time=flat_lc.time,
+        time=np.array(flat_lc.time.value, dtype=float),
         flux=np.array(flat_lc.flux.value, dtype=float),
         flux_err=(
             np.array(flat_lc.flux_err.value, dtype=float)
