@@ -1,0 +1,88 @@
+# Planet Hunt
+
+Find exoplanet candidates in public telescope data with Claude — and, later,
+dwarf planets too.
+
+## The two stories behind this
+
+1. **The dwarf planet (Nov 2026).** Nolan Koblischke, a PhD student in
+   astrophysics at the University of Toronto, gave Claude's new Fable 5.2
+   model a single prompt: find Planet Nine in public datasets, or at least a
+   new dwarf planet candidate. In under five hours Claude wrote its own
+   "shift and stack" software, searched the crowded Milky Way band in NASA's
+   public TESS images, and found a bright new dwarf planet candidate beyond
+   Neptune — about 700–900 km across, roughly a third the size of Pluto. An
+   MIT team found the same object (TESS TNO-2) independently in parallel;
+   the two groups joined forces and published together.
+   ([Anthropic](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data))
+
+2. **The exoplanet (Oct 2026).** Pavel Rabtsevich, an amateur astronomer,
+   used Claude Code to mine NASA's public TESS data and spotted a star
+   (TIC 4206066, ~116 light-years away) dimming by ~0.05% every ~3.18 days.
+   The signal held up across 2018, 2020 and 2025 observations, and the TESS
+   team formally listed it as planet candidate **TOI 7930** in November 2026.
+
+Both discoveries used data anyone can download. The point of this repo is to
+see how far that goes.
+
+## Test 0 — reproduce TOI 7930 (this repo's first milestone)
+
+Before searching unsearched stars, prove the pipeline works by recovering a
+known planet. Test 0 downloads the public TESS light curves for TIC 4206066,
+flattens them, runs a Box Least Squares (BLS) transit search, and validates
+the result.
+
+Expected values (Rabtsevich / TOI 7930):
+
+| quantity | expected |
+|---|---|
+| period | ~3.18 days |
+| transit depth | ~0.05% (~500 ppm) |
+| transit duration | ~2 hours |
+| signal present | 2018, 2020 and 2025 TESS data |
+
+Success criteria: recovered period within ~1 minute of 3.18 d, depth within
+a factor of ~2 of 500 ppm, and a positive signal (depth > 0, SNR > 5) in at
+least 2 sectors.
+
+### Run it
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python test0_toi7930.py
+```
+
+Results land in `runs/test0/`: `test0_summary.json`, the phase-fold plot
+`toi7930_phase_fold.png`, and the console log. Light curves are cached under
+`data/` (gitignored) so repeat runs don't re-download from MAST.
+
+## How the pipeline works
+
+- `planet_hunt/fetch.py` — search MAST and download PDCSAP light curves for
+  a TIC, stitch sectors in time order.
+- `planet_hunt/search.py` — remove NaNs/outliers, flatten stellar
+  variability (Savitzky–Golay), bin to 10 min, run astropy's Box Least
+  Squares over a period grid.
+- `planet_hunt/validate.py` — phase-fold plot; per-sector narrow-BLS depth
+  check (is the signal in each sector independently?); odd/even transit
+  depth test (an eclipsing binary usually shows different odd/even depths).
+
+## Roadmap
+
+- **Test 0 (done first):** re-find TOI 7930. Pipeline validation only.
+- **Test 1:** run the same search on unsearched stars — pick TESS targets
+  with no known candidate and look for new transit signals, with the same
+  validation bar (multi-sector, odd/even, cross-checks against known
+  catalogues) before anything is claimed.
+- **Later:** dwarf-planet shift-and-stack search in the Milky Way band, in
+  the style of Koblischke's search — a bigger compute job, and only after
+  the transit pipeline has proven itself.
+
+## Notes
+
+- All data comes from public archives (MAST / TESS). No credentials are
+  used or stored anywhere in this repo.
+- A candidate is not a discovery until it survives the validation checks
+  and independent confirmation. This repo treats false positives as the
+  default hypothesis.
