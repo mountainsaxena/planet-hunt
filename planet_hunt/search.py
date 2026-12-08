@@ -23,7 +23,24 @@ def clean_and_flatten(lc, window_length=401, sigma=5.0):
     mad = np.nanmedian(np.abs(flux - med))
     if np.isfinite(mad) and mad > 0:
         flat = flat[np.abs(flux - med) < 5 * 1.4826 * mad]
-    return flat
+    # Writable-copy guard: lightkurve can hand back a flux array that is
+    # a read-only view (seen for QLP sector 103 of TIC 123292647), and
+    # astropy's aggregate_downsample writes in place when binning, so a
+    # read-only flux dies later in bin() with "output array is read-only".
+    # Rebuild with fresh writable arrays; the original Time object is kept
+    # so the time scale (BTJD) and t0 semantics are unchanged.
+    from lightkurve import LightCurve
+
+    return LightCurve(
+        time=flat.time,
+        flux=np.array(flat.flux.value, dtype=float),
+        flux_err=(
+            np.array(flat.flux_err.value, dtype=float)
+            if flat.flux_err is not None
+            else None
+        ),
+        meta=flat.meta,
+    )
 
 
 def bin_for_search(flat_lc, bin_minutes=10.0):
@@ -32,8 +49,23 @@ def bin_for_search(flat_lc, bin_minutes=10.0):
     A 2 h transit is still ~12 bins wide, so almost no signal is lost.
     """
     import astropy.units as u
+    from lightkurve import LightCurve
 
-    return flat_lc.bin(time_bin_size=bin_minutes * u.min)
+    # Same writable-copy guard as in clean_and_flatten: astropy's
+    # aggregate_downsample writes in place, so bin a light curve whose
+    # flux is a fresh writable array (defensive if a caller passes a
+    # curve that did not go through clean_and_flatten).
+    safe = LightCurve(
+        time=flat_lc.time,
+        flux=np.array(flat_lc.flux.value, dtype=float),
+        flux_err=(
+            np.array(flat_lc.flux_err.value, dtype=float)
+            if flat_lc.flux_err is not None
+            else None
+        ),
+        meta=flat_lc.meta,
+    )
+    return safe.bin(time_bin_size=bin_minutes * u.min)
 
 
 def run_bls(lc, period_min=0.5, period_max=10.0,
