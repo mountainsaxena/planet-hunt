@@ -108,7 +108,17 @@ def fetch_lightcurves(tic, cache_dir="data", mission="TESS"):
     for sector, idx in picks:
         row = result.table[idx]
         print(f"  sector {sector}: {row['author']} ({row['exptime']} s)")
-    lightcurves = [_download_one(result[idx], cache_dir) for _, idx in picks]
+    # A sector whose product cannot be downloaded or read (e.g. an exotic
+    # HLSP product like TARS, seen for TIC 375058105 sector 61) must not
+    # fail the whole star -- skip it and keep the readable sectors.
+    lightcurves = []
+    for sector, idx in picks:
+        try:
+            lightcurves.append(_download_one(result[idx], cache_dir))
+        except Exception as exc:  # noqa: BLE001 - skip the unreadable sector
+            print(f"  sector {sector}: download/read failed ({exc}); skipping sector")
+    if not lightcurves:
+        raise RuntimeError(f"No readable TESS light curves for TIC {tic}")
     collection = LightCurveCollection(lightcurves)
     stitched = collection.stitch()
     return collection, stitched
