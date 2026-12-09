@@ -240,10 +240,16 @@ def fold_shape(flat_lc, period, t0, duration_days):
             best = (chi2, mult * duration_days, depth)
     box_chi2, width, box_depth = best
 
-    # Triangle (V) fit at the same width: depth falls linearly to zero at the edges.
+    # Triangle (V) fit at the same width: depth falls linearly to zero
+    # at the edges. The amplitude is fitted by weighted least squares --
+    # reusing the box depth here is wrong (a V's centre is much deeper
+    # than its mean depth, so the triangle was handicapped and TIC
+    # 238487061's visibly V-shaped fold scored box 93 vs triangle 115).
     inside = np.abs(c) < width / 2.0
-    tri_depth = box_depth
-    tri_model = np.where(inside, 1.0 - tri_depth * (1.0 - np.abs(c) / (width / 2.0)), 1.0)
+    tri_shape = np.where(inside, 1.0 - np.abs(c) / (width / 2.0), 0.0)
+    wts = 1.0 / se ** 2
+    tri_depth = float(np.sum(wts * tri_shape * (1.0 - f)) / np.sum(wts * tri_shape ** 2))
+    tri_model = 1.0 - tri_depth * tri_shape
     tri_chi2 = float(np.sum(((f - tri_model) / se) ** 2))
 
     # Centre vs shoulder depths at the fitted width.
