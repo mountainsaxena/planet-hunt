@@ -1,0 +1,43 @@
+{
+  "n_targets": 500,
+  "n_ok": 500,
+  "verdict_counts": {
+    "watch": 118,
+    "suspect": 129,
+    "noise": 74,
+    "pass": 25,
+    "likely_eb": 154
+  },
+  "per_worker": {
+    "test2-a": 166,
+    "test2-b": 167,
+    "test2-c": 167
+  },
+  "total_elapsed_min": 178.58683757781984,
+  "top_10_tics": [
+    433187642,
+    275375478,
+    341817712,
+    38592013,
+    429600427,
+    347305785,
+    376095953,
+    275146880,
+    114774773,
+    119391642
+  ],
+  "plots": [
+    "/Users/sonamsaxena/ml/planet-hunt/runs/test2/plots/tic_433187642_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/test2/plots/tic_275375478_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/test2/plots/tic_341817712_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/test2/plots/tic_38592013_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/test2/plots/tic_429600427_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/test2/plots/tic_347305785_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/test2/plots/tic_376095953_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/test2/plots/tic_275146880_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/test2/plots/tic_114774773_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/test2/plots/tic_119391642_fold.png"
+  ],
+  "candidates_csv": "/Users/sonamsaxena/ml/planet-hunt/runs/test2/candidates.csv",
+  "merged_at": "2026-12-08 20:00:45"
+}

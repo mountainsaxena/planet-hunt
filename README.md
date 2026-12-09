@@ -92,6 +92,22 @@ at SNR > 5. Full numbers in `runs/test0/test0_summary.json`.
   validation bar (multi-sector, odd/even, cross-checks against known
   catalogues) before anything is claimed. Pilot done Dec 8, 2026: 100 stars, 12 passed the gates, 5 of those geometrically implausible.
 - **Test 1 vetting (Dec 8, 2026):** the 7 plausible passes went through section 5 vetting (planet_hunt/vet.py, run_vetting.py, runs/test1-vetting/). Result: **0 survivors -- 5 REJECT, 2 UNCERTAIN.** Three of the seven orbit giant stars (implied radii 26-612 R_earth); TIC 246904264, the only dwarf-host planet-sized signal, fails because its transits alternate between full depth and absent within a sector (6 of 11 well-measured transits >3 sigma shallower than the sector depth) -- a spotted rotating star, not a repeating transit. The two UNCERTAIN cases (TIC 238487061, TIC 114684259) need a centroid / neighbour check and a closer look at the fold shape; neither is a discovery claim.
+- **Test 2 (Dec 8, 2026):** 500-star dwarf-only batch. Targets filtered on
+  stellar type BEFORE searching (Teff 4000-7000 K, log g >= 4.0,
+  R <= 1.5 R_sun; `planet_hunt/stellar.py`, enforced in the TIC query and
+  re-checked per row at run time), excluding the TOI catalog, confirmed
+  planets (NASA Exoplanet Archive ps table, 4,569 TICs), and the Test 1
+  pilot stars. Pool 4,012 dwarfs -> 3,988 after exclusions -> 798 verified
+  with 2+ sectors spanning >= 14 (6 parallel sector-verification workers;
+  sequential verification ran ~48 s/star, which would have taken ~9 h).
+  First 500 searched in 3 parallel batch workers (~65 min wall). Result:
+  25 pass, 118 watch, 154 likely EB, 129 suspect, 74 noise. Vetting of
+  the 13 geometrically plausible passes (dur/P <= 0.12): **0 survivors --
+  5 REJECT, 8 UNCERTAIN.** No discovery claimed. The 8 UNCERTAIN are
+  stuck on noisy per-transit depths (median per-transit SE comparable to
+  the depth), so the pipeline can neither kill nor confirm them; the most
+  planet-sized is TIC 114244672 (Rp 2.6 R_earth, 253 ppm, P 6.91 d).
+  All 13 re-ran and reproduced; catalog re-check clean.
 - **Later:** dwarf-planet shift-and-stack search in the Milky Way band, in
   the style of Koblischke's search — a bigger compute job, and only after
   the transit pipeline has proven itself.

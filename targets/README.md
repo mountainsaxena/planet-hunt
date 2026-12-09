@@ -122,3 +122,36 @@ odd/even test on the best sector only.
 4. For each sampled star, query MAST for downloadable TESS light curves
    (`select_per_sector` from `planet_hunt/fetch.py`); keep stars with
    ≥ 2 sectors spanning ≥ 14, in sample order, until 100 are verified.
+
+## Test 2 target selection (Dec 8, 2026)
+
+Same brightness (Tmag 9.5-12), multi-epoch (2+ sectors spanning >= 14)
+and sky-spread rules as Test 1, plus the lesson from Test 1 vetting:
+**dwarf-only, filtered before searching.** Three of Test 1's seven
+vetted "planets" orbited giant stars, so Test 2 keeps only dwarfs:
+Teff 4000-7000 K, log g >= 4.0, R <= 1.5 R_sun. The cuts live in
+`planet_hunt/stellar.py` (`is_dwarf`, fail-closed on missing values)
+and are enforced twice: server-side in the TIC query and in Python on
+every pool row, and a third time per row in `run_test2.py` (a non-dwarf
+row is skipped, never searched).
+
+Exclusions: TOI catalog (fresh ExoFOP download, 7,841 TICs),
+confirmed planets (NASA Exoplanet Archive `ps` table, 4,569 TICs --
+note the NEA `tic_id` values carry a "TIC " prefix, e.g. "TIC
+158923465", which must be stripped before parsing to int), and the
+100 Test 1 pilot stars. Pool: 4,012 dwarfs -> 3,988 after exclusions;
+900 sampled (seed 44); 798 verified with 2+ sectors spanning >= 14
+(45 too few sectors, 57 span too small, 0 search failures); first
+500 in sample order became the batch, split into thirds for 3
+parallel batch workers.
+
+### Files
+
+- `select_test2.py` -- the selection script (setup phase: TOI +
+  confirmed + TIC patches, checkpointed to `selection2_checkpoint.json`).
+- `verify_sectors.py` -- parallel sector verification, one process per
+  slice (`--slice K --slices 6`), writing `verified_part_K.json`.
+- `merge_verified.py` -- merges the 6 parts in sample order, writes
+  `test2_500.csv` + `_a/_b/_c` thirds and `selection2_log.json`.
+- `test2_500.csv` -- the 500-star batch list with Teff/log g/radius
+  per star, so the dwarf filter is auditable from the list itself.

@@ -1,0 +1,38 @@
+{
+  "n_targets": 167,
+  "n_searched": 167,
+  "n_ok": 167,
+  "verdict_counts": {
+    "suspect": 42,
+    "likely_eb": 54,
+    "watch": 37,
+    "noise": 26,
+    "pass": 8
+  },
+  "total_elapsed_min": 57.240650514761604,
+  "top_10_tics": [
+    429600427,
+    114774773,
+    311526443,
+    307255757,
+    275065219,
+    114596844,
+    135478510,
+    114244672,
+    323150730,
+    118578830
+  ],
+  "plots": [
+    "runs/test2-c/plots/tic_429600427_fold.png",
+    "runs/test2-c/plots/tic_114774773_fold.png",
+    "runs/test2-c/plots/tic_311526443_fold.png",
+    "runs/test2-c/plots/tic_307255757_fold.png",
+    "runs/test2-c/plots/tic_275065219_fold.png",
+    "runs/test2-c/plots/tic_114596844_fold.png",
+    "runs/test2-c/plots/tic_135478510_fold.png",
+    "runs/test2-c/plots/tic_114244672_fold.png",
+    "runs/test2-c/plots/tic_323150730_fold.png",
+    "runs/test2-c/plots/tic_118578830_fold.png"
+  ],
+  "candidates_csv": "runs/test2-c/candidates.csv"
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-08",
+  "toi_csv": "toi-2026-12-08.csv",
+  "toi_tics": 7841,
+  "confirmed_tics": 4569,
+  "pilot_tics": 100,
+  "pool_size": 4012,
+  "pool_after_exclusions": 3988,
+  "sampled": 900,
+  "dwarf_cuts": {
+    "teff_k": [
+      4000.0,
+      7000.0
+    ],
+    "logg_min": 4.0,
+    "rad_rsun_max": 1.5
+  },
+  "tmag_range": [
+    9.5,
+    12.0
+  ],
+  "random_seed": 44,
+  "verified": 500,
+  "verified_total_found": 798,
+  "rejected_no_data_or_search_failed": 0,
+  "rejected_too_few_sectors": 45,
+  "rejected_sector_span_too_small": 57,
+  "workers": 6,
+  "output": "test2_500.csv"
+}

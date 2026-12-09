@@ -1,0 +1,33 @@
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+Downloading TOI table from ExoFOP ...
+TOI table: 7841 unique TICs
+Querying NASA Exoplanet Archive for confirmed-planet TICs ...
+Confirmed planets: 4569 unique TICs
+Pilot stars to exclude: 100
+  patch RA=0 Dec=-60: 199 stars
+  patch RA=0 Dec=-20: 171 stars
+  patch RA=0 Dec=20: 218 stars
+  patch RA=0 Dec=60: 254 stars
+  patch RA=90 Dec=-60: 255 stars
+  patch RA=90 Dec=-20: 311 stars
+  patch RA=90 Dec=20: 380 stars
+  patch RA=90 Dec=60: 230 stars
+  patch RA=180 Dec=-60: 296 stars
+  patch RA=180 Dec=-20: 214 stars
+  patch RA=180 Dec=20: 159 stars
+  patch RA=180 Dec=60: 188 stars
+  patch RA=270 Dec=-60: 365 stars
+  patch RA=270 Dec=-20: 181 stars
+  patch RA=270 Dec=20: 326 stars
+  patch RA=270 Dec=60: 265 stars
+Pool: 4012 unique stars
+Python-side dwarf re-check: 0 pool stars fail is_dwarf (excluded)
+Pool after dwarf + TOI + confirmed + pilot exclusions: 3988 stars
+Sampled 900 stars for sector verification
+  [1/900] TIC 267913458: OK sectors=[10, 11, 37, 99, 100] (verified 1/500)
+  [2/900] TIC 307054924: OK sectors=[12, 13, 39, 66, 93, 100, 102, 103, 104] (verified 2/500)
+  [3/900] TIC 316935844: OK sectors=[1, 28, 68, 95, 96, 102, 103, 104] (verified 3/500)
+  [4/900] TIC 379538530: OK sectors=[10, 11, 37, 38, 64, 99, 100, 101] (verified 4/500)
+  [5/900] TIC 45120887: OK sectors=[43, 44, 71, 72, 1751] (verified 5/500)
+  [6/900] TIC 123660375: OK sectors=[6, 33, 87, 98] (verified 6/500)

@@ -1,0 +1,2924 @@
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+Test 1: 166 targets, 0 already done
+[1/166] TIC 267913458 (Tmag 11.1482) ...
+Found 15 light curve(s) for TIC 267913458; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: SPOC (120.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=7.2970 d depth=2013 ppm combined_SNR=22.0 (8s; total 0.1 min)
+[2/166] TIC 307054924 (Tmag 11.344) ...
+Found 19 light curve(s) for TIC 307054924; keeping one per sector:
+  sector 12: TESS-SPOC (1800.0 s)
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=6.2733 d depth=3045 ppm combined_SNR=291.5 (9s; total 0.3 min)
+[3/166] TIC 316935844 (Tmag 11.3809) ...
+Found 22 light curve(s) for TIC 316935844; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 28: SPOC (120.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 1.87e+01); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 5.32e+02); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 6.63e+02); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 6.45e+01); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=0.6393 d depth=447734 ppm combined_SNR=6487.0 (17s; total 0.6 min)
+[4/166] TIC 379538530 (Tmag 10.9095) ...
+Found 18 light curve(s) for TIC 379538530; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+  -> ok verdict=watch P=6.2783 d depth=1309 ppm combined_SNR=40.0 (20s; total 0.9 min)
+[5/166] TIC 45120887 (Tmag 10.5648) ...
+Found 13 light curve(s) for TIC 45120887; keeping one per sector:
+  sector 43: TESS-SPOC (600.0 s)
+  sector 44: TESS-SPOC (600.0 s)
+  sector 71: TESS-SPOC (200.0 s)
+  sector 72: TESS-SPOC (200.0 s)
+  sector 1751: TESS-SPOC (200.0 s)
+  -> ok verdict=suspect P=3.5902 d depth=3051 ppm combined_SNR=29.5 (12s; total 1.1 min)
+[6/166] TIC 123660375 (Tmag 10.8866) ...
+Found 14 light curve(s) for TIC 123660375; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 87: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=7.2927 d depth=1155 ppm combined_SNR=22.0 (17s; total 1.4 min)
+[7/166] TIC 137800343 (Tmag 11.3628) ...
+Found 22 light curve(s) for TIC 137800343; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  -> ok verdict=watch P=10.0052 d depth=800 ppm combined_SNR=23.1 (16s; total 1.6 min)
+[8/166] TIC 238300853 (Tmag 11.8113) ...
+Found 4 light curve(s) for TIC 238300853; keeping one per sector:
+  sector 57: TESS-SPOC (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  -> ok verdict=noise P=7.2900 d depth=1108 ppm combined_SNR=4.3 (6s; total 1.7 min)
+[9/166] TIC 152070702 (Tmag 11.8845) ...
+Found 6 light curve(s) for TIC 152070702; keeping one per sector:
+  sector 69: SPOC (120.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=5.7264 d depth=4444 ppm combined_SNR=10.8 (14s; total 2.0 min)
+[10/166] TIC 20881112 (Tmag 9.65374) ...
+Found 16 light curve(s) for TIC 20881112; keeping one per sector:
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.4269 d depth=1748 ppm combined_SNR=18.0 (11s; total 2.1 min)
+[11/166] TIC 152070205 (Tmag 10.8345) ...
+Found 16 light curve(s) for TIC 152070205; keeping one per sector:
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=8.4326 d depth=4935 ppm combined_SNR=134.8 (15s; total 2.4 min)
+[12/166] TIC 89563702 (Tmag 11.3156) ...
+Found 6 light curve(s) for TIC 89563702; keeping one per sector:
+  sector 69: SPOC (120.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=5.6226 d depth=2655 ppm combined_SNR=38.4 (11s; total 2.6 min)
+[13/166] TIC 327994812 (Tmag 11.3499) ...
+Found 17 light curve(s) for TIC 327994812; keeping one per sector:
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 29: SPOC (120.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=9.6174 d depth=7513 ppm combined_SNR=274.5 (18s; total 2.9 min)
+[14/166] TIC 119391642 (Tmag 11.6198) ...
+Found 11 light curve(s) for TIC 119391642; keeping one per sector:
+  sector 43: TESS-SPOC (600.0 s)
+  sector 44: QLP (600.0 s)
+  sector 45: QLP (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=pass P=0.6957 d depth=1987 ppm combined_SNR=43.5 (13s; total 3.1 min)
+[15/166] TIC 124029015 (Tmag 10.7754) ...
+Found 13 light curve(s) for TIC 124029015; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 87: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 5.54e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=0.9976 d depth=26545 ppm combined_SNR=130.9 (14s; total 3.3 min)
+[16/166] TIC 411952203 (Tmag 11.439) ...
+Found 13 light curve(s) for TIC 411952203; keeping one per sector:
+  sector 13: QLP (1800.0 s)
+  sector 39: QLP (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+  -> ok verdict=suspect P=8.1844 d depth=792 ppm combined_SNR=69.5 (12s; total 3.5 min)
+[17/166] TIC 306407473 (Tmag 11.7029) ...
+Found 13 light curve(s) for TIC 306407473; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/astropy/units/quantity.py:1861: RuntimeWarning: All-NaN slice encountered
+  result = super().__array_function__(function, types, args, kwargs)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/astropy/units/quantity.py:1852: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  return super().__array_function__(function, types, args, kwargs)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=9.99e-01 +/- 2.48e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+  sector 10: clean/flatten failed (only 0 points after removing NaNs (need >= 50)); skipping sector
+  -> ok verdict=suspect P=3.9582 d depth=899002 ppm combined_SNR=2028.5 (17s; total 3.8 min)
+[18/166] TIC 375828213 (Tmag 11.0711) ...
+Found 16 light curve(s) for TIC 375828213; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+  -> ok verdict=watch P=0.7895 d depth=5176 ppm combined_SNR=196.0 (19s; total 4.1 min)
+[19/166] TIC 376484065 (Tmag 11.7319) ...
+Found 18 light curve(s) for TIC 376484065; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+  -> ok verdict=likely_eb P=6.9200 d depth=3407 ppm combined_SNR=51.4 (17s; total 4.4 min)
+[20/166] TIC 350822166 (Tmag 11.2716) ...
+Found 169 light curve(s) for TIC 350822166; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: QLP (1800.0 s)
+  sector 3: GSFC-ELEANOR-LITE (1800.0 s)
+  sector 4: QLP (1800.0 s)
+  sector 5: QLP (1800.0 s)
+  sector 6: QLP (1800.0 s)
+  sector 7: QLP (1800.0 s)
+  sector 8: QLP (1800.0 s)
+  sector 9: QLP (1800.0 s)
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 12: QLP (1800.0 s)
+  sector 13: QLP (1800.0 s)
+  sector 27: SPOC (120.0 s)
+  sector 28: SPOC (120.0 s)
+  sector 29: SPOC (120.0 s)
+  sector 30: SPOC (120.0 s)
+  sector 31: SPOC (120.0 s)
+  sector 32: SPOC (120.0 s)
+  sector 33: SPOC (120.0 s)
+  sector 34: SPOC (120.0 s)
+  sector 35: SPOC (120.0 s)
+  sector 37: SPOC (120.0 s)
+  sector 38: SPOC (120.0 s)
+  sector 39: SPOC (120.0 s)
+  sector 61: SPOC (120.0 s)
+  sector 62: SPOC (120.0 s)
+  sector 63: SPOC (120.0 s)
+  sector 64: SPOC (120.0 s)
+  sector 65: SPOC (120.0 s)
+  sector 66: SPOC (120.0 s)
+  sector 67: SPOC (120.0 s)
+  sector 68: SPOC (120.0 s)
+  sector 69: SPOC (120.0 s)
+  sector 87: SPOC (120.0 s)
+  sector 88: SPOC (120.0 s)
+  sector 89: SPOC (120.0 s)
+  sector 90: QLP (200.0 s)
+  sector 93: SPOC (120.0 s)
+  sector 94: SPOC (120.0 s)
+  sector 95: SPOC (120.0 s)
+  sector 96: SPOC (120.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+Warning: 38% (490/1288) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.6410 d depth=9488 ppm combined_SNR=242.9 (65s; total 5.5 min)
+[21/166] TIC 238300308 (Tmag 11.9221) ...
+Found 4 light curve(s) for TIC 238300308; keeping one per sector:
+  sector 57: TESS-SPOC (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  -> ok verdict=noise P=7.3043 d depth=1081 ppm combined_SNR=4.4 (12s; total 5.7 min)
+[22/166] TIC 341817712 (Tmag 11.6458) ...
+Found 124 light curve(s) for TIC 341817712; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 16: TESS-SPOC (1800.0 s)
+  sector 17: TESS-SPOC (1800.0 s)
+  sector 18: TESS-SPOC (1800.0 s)
+  sector 20: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 23: TESS-SPOC (1800.0 s)
+  sector 24: TESS-SPOC (1800.0 s)
+  sector 25: TESS-SPOC (1800.0 s)
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 50: TESS-SPOC (600.0 s)
+  sector 51: TESS-SPOC (600.0 s)
+  sector 52: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: QLP (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  sector 85: TESS-SPOC (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=pass P=6.5816 d depth=1180 ppm combined_SNR=111.7 (45s; total 6.4 min)
+[23/166] TIC 260128553 (Tmag 11.8287) ...
+Found 110 light curve(s) for TIC 260128553; keeping one per sector:
+  sector 1: QLP (1800.0 s)
+  sector 2: QLP (1800.0 s)
+  sector 4: QLP (1800.0 s)
+  sector 5: QLP (1800.0 s)
+  sector 6: QLP (1800.0 s)
+  sector 7: QLP (1800.0 s)
+  sector 8: QLP (1800.0 s)
+  sector 9: QLP (1800.0 s)
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 12: QLP (1800.0 s)
+  sector 27: QLP (600.0 s)
+  sector 28: QLP (600.0 s)
+  sector 29: QLP (600.0 s)
+  sector 30: QLP (600.0 s)
+  sector 31: QLP (600.0 s)
+  sector 32: QLP (600.0 s)
+  sector 34: QLP (600.0 s)
+  sector 35: QLP (600.0 s)
+  sector 36: QLP (600.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: QLP (600.0 s)
+  sector 39: QLP (600.0 s)
+  sector 61: QLP (200.0 s)
+  sector 62: QLP (200.0 s)
+  sector 63: QLP (200.0 s)
+  sector 64: QLP (200.0 s)
+  sector 65: QLP (200.0 s)
+  sector 66: QLP (200.0 s)
+  sector 67: QLP (200.0 s)
+  sector 68: QLP (200.0 s)
+  sector 69: QLP (200.0 s)
+  sector 87: QLP (200.0 s)
+  sector 88: QLP (200.0 s)
+  sector 89: QLP (200.0 s)
+  sector 90: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+  -> ok verdict=watch P=9.3118 d depth=2583 ppm combined_SNR=207.4 (45s; total 7.2 min)
+[24/166] TIC 398702874 (Tmag 10.5314) ...
+Found 22 light curve(s) for TIC 398702874; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 11: TESS-SPOC (1800.0 s)
+  sector 37: TESS-SPOC (600.0 s)
+  sector 38: TESS-SPOC (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=4.0337 d depth=2962 ppm combined_SNR=113.8 (16s; total 7.4 min)
+[25/166] TIC 376103961 (Tmag 11.539) ...
+Found 16 light curve(s) for TIC 376103961; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+  -> ok verdict=watch P=6.5895 d depth=9494 ppm combined_SNR=42.6 (18s; total 7.7 min)
+[26/166] TIC 357596668 (Tmag 11.0212) ...
+Found 153 light curve(s) for TIC 357596668; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 49: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+  -> ok verdict=noise P=9.6395 d depth=1182 ppm combined_SNR=82.7 (83s; total 9.1 min)
+[27/166] TIC 230269524 (Tmag 10.6004) ...
+Found 14 light curve(s) for TIC 230269524; keeping one per sector:
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  -> ok verdict=watch P=6.0115 d depth=585 ppm combined_SNR=15.0 (15s; total 9.4 min)
+[28/166] TIC 233088667 (Tmag 11.2479) ...
+Found 124 light curve(s) for TIC 233088667; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 16: TESS-SPOC (1800.0 s)
+  sector 17: TESS-SPOC (1800.0 s)
+  sector 18: TESS-SPOC (1800.0 s)
+  sector 19: TESS-SPOC (1800.0 s)
+  sector 20: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 24: TESS-SPOC (1800.0 s)
+  sector 25: TESS-SPOC (1800.0 s)
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 49: TESS-SPOC (600.0 s)
+  sector 50: TESS-SPOC (600.0 s)
+  sector 51: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: QLP (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: QLP (200.0 s)
+  sector 85: TESS-SPOC (200.0 s)
+  sector 86: TESS-SPOC (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=9.3063 d depth=696 ppm combined_SNR=114.7 (45s; total 10.1 min)
+[29/166] TIC 118322982 (Tmag 11.5611) ...
+Found 12 light curve(s) for TIC 118322982; keeping one per sector:
+  sector 13: QLP (1800.0 s)
+  sector 39: QLP (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+  -> ok verdict=suspect P=1.6799 d depth=8973 ppm combined_SNR=359.0 (30s; total 10.6 min)
+[30/166] TIC 233051098 (Tmag 9.711) ...
+Found 153 light curve(s) for TIC 233051098; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: SPOC (120.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: SPOC (120.0 s)
+  sector 54: SPOC (120.0 s)
+  sector 55: SPOC (120.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  -> ok verdict=likely_eb P=9.6393 d depth=675 ppm combined_SNR=82.2 (69s; total 11.8 min)
+[31/166] TIC 202377657 (Tmag 10.7704) ...
+Found 6 light curve(s) for TIC 202377657; keeping one per sector:
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 49: TESS-SPOC (600.0 s)
+  -> ok verdict=noise P=3.0983 d depth=526 ppm combined_SNR=8.2 (11s; total 11.9 min)
+[32/166] TIC 347305785 (Tmag 11.4436) ...
+Found 18 light curve(s) for TIC 347305785; keeping one per sector:
+  sector 17: QLP (1800.0 s)
+  sector 18: QLP (1800.0 s)
+  sector 24: QLP (1800.0 s)
+  sector 57: QLP (200.0 s)
+  sector 58: QLP (200.0 s)
+  sector 77: QLP (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 84: QLP (200.0 s)
+  sector 85: QLP (200.0 s)
+  -> ok verdict=pass P=0.5576 d depth=1365 ppm combined_SNR=65.9 (22s; total 12.3 min)
+[33/166] TIC 124083212 (Tmag 11.9256) ...
+Found 10 light curve(s) for TIC 124083212; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  -> ok verdict=watch P=2.7711 d depth=841 ppm combined_SNR=8.1 (14s; total 12.6 min)
+[34/166] TIC 123626777 (Tmag 11.2005) ...
+Found 15 light curve(s) for TIC 123626777; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: SPOC (120.0 s)
+  sector 87: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=4.8139 d depth=1152 ppm combined_SNR=18.5 (16s; total 12.8 min)
+[35/166] TIC 306162049 (Tmag 11.6673) ...
+Found 6 light curve(s) for TIC 306162049; keeping one per sector:
+  sector 19: QLP (1800.0 s)
+  sector 59: QLP (200.0 s)
+  sector 73: QLP (200.0 s)
+  -> ok verdict=likely_eb P=6.7363 d depth=10014 ppm combined_SNR=14.7 (17s; total 13.1 min)
+[36/166] TIC 118196224 (Tmag 11.7167) ...
+Found 9 light curve(s) for TIC 118196224; keeping one per sector:
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: QLP (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=0.5421 d depth=3043 ppm combined_SNR=213.0 (30s; total 13.6 min)
+[37/166] TIC 339578529 (Tmag 11.8385) ...
+Found 29 light curve(s) for TIC 339578529; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 4.96e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.5750 d depth=6683 ppm combined_SNR=847.1 (20s; total 14.0 min)
+[38/166] TIC 119253008 (Tmag 11.2636) ...
+Found 13 light curve(s) for TIC 119253008; keeping one per sector:
+  sector 43: TESS-SPOC (600.0 s)
+  sector 44: TESS-SPOC (600.0 s)
+  sector 45: TESS-SPOC (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=noise P=8.9853 d depth=1051 ppm combined_SNR=19.4 (24s; total 14.4 min)
+[39/166] TIC 201249545 (Tmag 11.6578) ...
+Found 31 light curve(s) for TIC 201249545; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 3.05e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 5.40e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 3.09e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.4563 d depth=5940 ppm combined_SNR=1003.1 (38s; total 15.0 min)
+[40/166] TIC 76676806 (Tmag 11.352) ...
+Found 13 light curve(s) for TIC 76676806; keeping one per sector:
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: QLP (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=0.5003 d depth=2593 ppm combined_SNR=343.5 (37s; total 15.6 min)
+[41/166] TIC 22393132 (Tmag 9.75406) ...
+Found 11 light curve(s) for TIC 22393132; keeping one per sector:
+  sector 10: SPOC (120.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=8.9696 d depth=380 ppm combined_SNR=13.3 (43s; total 16.3 min)
+[42/166] TIC 123571705 (Tmag 11.8906) ...
+Found 12 light curve(s) for TIC 123571705; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=0.9624 d depth=2293 ppm combined_SNR=49.3 (25s; total 16.7 min)
+[43/166] TIC 75609395 (Tmag 11.5268) ...
+Found 14 light curve(s) for TIC 75609395; keeping one per sector:
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 2.37e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=0.7124 d depth=2988 ppm combined_SNR=288.3 (32s; total 17.3 min)
+[44/166] TIC 350654290 (Tmag 9.9082) ...
+Found 185 light curve(s) for TIC 350654290; keeping one per sector:
+  sector 1: SPOC (120.0 s)
+  sector 2: SPOC (120.0 s)
+  sector 3: SPOC (120.0 s)
+  sector 4: SPOC (120.0 s)
+  sector 5: SPOC (120.0 s)
+  sector 6: SPOC (120.0 s)
+  sector 7: SPOC (120.0 s)
+  sector 8: SPOC (120.0 s)
+  sector 10: SPOC (120.0 s)
+  sector 11: SPOC (120.0 s)
+  sector 12: SPOC (120.0 s)
+  sector 13: SPOC (120.0 s)
+  sector 27: SPOC (120.0 s)
+  sector 28: SPOC (120.0 s)
+  sector 29: SPOC (120.0 s)
+  sector 30: SPOC (120.0 s)
+  sector 31: SPOC (120.0 s)
+  sector 32: SPOC (120.0 s)
+  sector 33: SPOC (120.0 s)
+  sector 34: SPOC (120.0 s)
+  sector 35: SPOC (120.0 s)
+  sector 36: SPOC (120.0 s)
+  sector 37: SPOC (120.0 s)
+  sector 38: SPOC (120.0 s)
+  sector 61: TESS-SPOC (200.0 s)
+  sector 62: TESS-SPOC (200.0 s)
+  sector 64: TESS-SPOC (200.0 s)
+  sector 65: TESS-SPOC (200.0 s)
+  sector 67: TESS-SPOC (200.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 87: SPOC (120.0 s)
+  sector 88: SPOC (120.0 s)
+  sector 89: SPOC (120.0 s)
+  sector 90: SPOC (120.0 s)
+  sector 94: SPOC (120.0 s)
+  sector 95: SPOC (120.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+Warning: 30% (5875/19412) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.9970 d depth=1526 ppm combined_SNR=110.9 (82s; total 18.6 min)
+[45/166] TIC 429499384 (Tmag 11.2908) ...
+Found 8 light curve(s) for TIC 429499384; keeping one per sector:
+  sector 43: QLP (600.0 s)
+  sector 44: QLP (600.0 s)
+  sector 45: QLP (600.0 s)
+  sector 72: QLP (200.0 s)
+  -> ok verdict=likely_eb P=0.7357 d depth=46510 ppm combined_SNR=49.1 (15s; total 18.9 min)
+[46/166] TIC 89545649 (Tmag 10.2292) ...
+Found 6 light curve(s) for TIC 89545649; keeping one per sector:
+  sector 69: SPOC (120.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=noise P=8.9768 d depth=2337 ppm combined_SNR=8.5 (9s; total 19.0 min)
+[47/166] TIC 233060692 (Tmag 9.6786) ...
+Found 145 light curve(s) for TIC 233060692; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 40: SPOC (120.0 s)
+  sector 41: SPOC (120.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 49: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: SPOC (120.0 s)
+  sector 54: SPOC (120.0 s)
+  sector 55: SPOC (120.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+  -> ok verdict=likely_eb P=9.6457 d depth=543 ppm combined_SNR=76.4 (65s; total 20.1 min)
+[48/166] TIC 238304498 (Tmag 11.6069) ...
+Found 7 light curve(s) for TIC 238304498; keeping one per sector:
+  sector 57: SPOC (120.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  -> ok verdict=noise P=0.5621 d depth=301 ppm combined_SNR=3.8 (11s; total 20.3 min)
+[49/166] TIC 119256886 (Tmag 11.7412) ...
+Found 13 light curve(s) for TIC 119256886; keeping one per sector:
+  sector 43: TESS-SPOC (600.0 s)
+  sector 44: TESS-SPOC (600.0 s)
+  sector 45: TESS-SPOC (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=noise P=4.5651 d depth=2897 ppm combined_SNR=18.5 (17s; total 20.6 min)
+[50/166] TIC 283822531 (Tmag 11.6692) ...
+Found 6 light curve(s) for TIC 283822531; keeping one per sector:
+  sector 57: TESS-SPOC (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  -> ok verdict=noise P=2.6720 d depth=754 ppm combined_SNR=4.2 (15s; total 20.8 min)
+[51/166] TIC 67131935 (Tmag 11.9712) ...
+Found 18 light curve(s) for TIC 67131935; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+  -> ok verdict=likely_eb P=6.7479 d depth=4252 ppm combined_SNR=39.8 (19s; total 21.1 min)
+[52/166] TIC 138661139 (Tmag 11.2299) ...
+Found 22 light curve(s) for TIC 138661139; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  -> ok verdict=watch P=8.7182 d depth=811 ppm combined_SNR=22.7 (11s; total 21.3 min)
+[53/166] TIC 138651909 (Tmag 11.7169) ...
+Found 24 light curve(s) for TIC 138651909; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 22: QLP (1800.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.9961 d depth=1482 ppm combined_SNR=29.7 (16s; total 21.6 min)
+[54/166] TIC 123760315 (Tmag 10.6645) ...
+Found 14 light curve(s) for TIC 123760315; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 87: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=7.1102 d depth=924 ppm combined_SNR=17.8 (14s; total 21.8 min)
+[55/166] TIC 160300860 (Tmag 10.0746) ...
+Found 14 light curve(s) for TIC 160300860; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=0.9844 d depth=240 ppm combined_SNR=19.7 (9s; total 22.0 min)
+[56/166] TIC 38625684 (Tmag 10.9666) ...
+Found 11 light curve(s) for TIC 38625684; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 36: SPOC (120.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.4246 d depth=1229 ppm combined_SNR=13.9 (10s; total 22.1 min)
+[57/166] TIC 157328184 (Tmag 11.4178) ...
+Found 25 light curve(s) for TIC 157328184; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  -> ok verdict=watch P=4.0229 d depth=685 ppm combined_SNR=28.1 (12s; total 22.3 min)
+[58/166] TIC 416392419 (Tmag 11.4225) ...
+Found 8 light curve(s) for TIC 416392419; keeping one per sector:
+  sector 19: TESS-SPOC (1800.0 s)
+  sector 59: QLP (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=noise P=9.9951 d depth=1074 ppm combined_SNR=7.6 (17s; total 22.6 min)
+[59/166] TIC 114600820 (Tmag 11.6325) ...
+Found 13 light curve(s) for TIC 114600820; keeping one per sector:
+  sector 43: TESS-SPOC (600.0 s)
+  sector 44: TESS-SPOC (600.0 s)
+  sector 45: TESS-SPOC (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=9.0161 d depth=1910 ppm combined_SNR=21.4 (11s; total 22.8 min)
+[60/166] TIC 114246523 (Tmag 10.8821) ...
+Found 11 light curve(s) for TIC 114246523; keeping one per sector:
+  sector 44: TESS-SPOC (600.0 s)
+  sector 45: TESS-SPOC (600.0 s)
+  sector 71: TESS-SPOC (200.0 s)
+  sector 72: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=10.0324 d depth=590 ppm combined_SNR=15.6 (18s; total 23.1 min)
+[61/166] TIC 359388503 (Tmag 9.54846) ...
+Found 148 light curve(s) for TIC 359388503; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 50: TESS-SPOC (600.0 s)
+  sector 51: TESS-SPOC (600.0 s)
+  sector 52: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+  -> ok verdict=watch P=6.9208 d depth=342 ppm combined_SNR=124.2 (62s; total 24.1 min)
+[62/166] TIC 429441099 (Tmag 11.3726) ...
+Found 11 light curve(s) for TIC 429441099; keeping one per sector:
+  sector 43: TESS-SPOC (600.0 s)
+  sector 44: TESS-SPOC (600.0 s)
+  sector 45: TESS-SPOC (600.0 s)
+  sector 72: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=1.5356 d depth=903 ppm combined_SNR=34.6 (12s; total 24.3 min)
+[63/166] TIC 365364015 (Tmag 11.5487) ...
+Found 14 light curve(s) for TIC 365364015; keeping one per sector:
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 2.03e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.9247 d depth=3654 ppm combined_SNR=66.3 (14s; total 24.6 min)
+[64/166] TIC 275153021 (Tmag 11.9355) ...
+Found 10 light curve(s) for TIC 275153021; keeping one per sector:
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 79: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.6589 d depth=4487 ppm combined_SNR=14.6 (9s; total 24.7 min)
+[65/166] TIC 380457518 (Tmag 11.8998) ...
+Found 13 light curve(s) for TIC 380457518; keeping one per sector:
+  sector 13: QLP (1800.0 s)
+  sector 39: QLP (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 7.34e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 7.69e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 3.87e+01); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 8.88e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.3015 d depth=76997 ppm combined_SNR=178.5 (15s; total 25.0 min)
+[66/166] TIC 38582326 (Tmag 10.8627) ...
+Found 14 light curve(s) for TIC 38582326; keeping one per sector:
+  sector 10: SPOC (120.0 s)
+  sector 36: SPOC (120.0 s)
+  sector 90: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.2708 d depth=1376 ppm combined_SNR=18.9 (13s; total 25.2 min)
+[67/166] TIC 380666529 (Tmag 10.5581) ...
+Found 16 light curve(s) for TIC 380666529; keeping one per sector:
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 66: TESS-SPOC (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.5634 d depth=3179 ppm combined_SNR=101.1 (14s; total 25.4 min)
+[68/166] TIC 376751148 (Tmag 10.2164) ...
+Found 22 light curve(s) for TIC 376751148; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 11: TESS-SPOC (1800.0 s)
+  sector 37: TESS-SPOC (600.0 s)
+  sector 38: TESS-SPOC (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=6.5981 d depth=1508 ppm combined_SNR=45.9 (15s; total 25.7 min)
+[69/166] TIC 38580029 (Tmag 11.9305) ...
+Found 15 light curve(s) for TIC 38580029; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 63: TESS-SPOC (200.0 s)
+  sector 90: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=6.4260 d depth=3138 ppm combined_SNR=26.2 (10s; total 25.8 min)
+[70/166] TIC 445720471 (Tmag 11.46) ...
+Found 11 light curve(s) for TIC 445720471; keeping one per sector:
+  sector 19: TESS-SPOC (1800.0 s)
+  sector 59: QLP (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.3045 d depth=2004 ppm combined_SNR=10.3 (22s; total 26.2 min)
+[71/166] TIC 353991318 (Tmag 10.2272) ...
+Found 161 light curve(s) for TIC 353991318; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: SPOC (120.0 s)
+  sector 41: SPOC (120.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 49: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: SPOC (120.0 s)
+  sector 54: SPOC (120.0 s)
+  sector 55: SPOC (120.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+  -> ok verdict=noise P=9.9981 d depth=428 ppm combined_SNR=72.9 (70s; total 27.4 min)
+[72/166] TIC 428674878 (Tmag 10.6989) ...
+Found 10 light curve(s) for TIC 428674878; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.2905 d depth=1946 ppm combined_SNR=24.2 (12s; total 27.6 min)
+[73/166] TIC 230278964 (Tmag 11.6523) ...
+Found 14 light curve(s) for TIC 230278964; keeping one per sector:
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  -> ok verdict=noise P=4.9010 d depth=1045 ppm combined_SNR=12.0 (13s; total 27.8 min)
+[74/166] TIC 237115309 (Tmag 10.7947) ...
+Found 152 light curve(s) for TIC 237115309; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: TESS-SPOC (1800.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 49: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+  -> ok verdict=watch P=7.1092 d depth=1699 ppm combined_SNR=196.4 (64s; total 28.8 min)
+[75/166] TIC 433187456 (Tmag 11.3739) ...
+Found 18 light curve(s) for TIC 433187456; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+  -> ok verdict=watch P=6.4284 d depth=2868 ppm combined_SNR=46.0 (12s; total 29.0 min)
+[76/166] TIC 283789985 (Tmag 11.5098) ...
+Found 6 light curve(s) for TIC 283789985; keeping one per sector:
+  sector 57: TESS-SPOC (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  -> ok verdict=noise P=6.2761 d depth=1380 ppm combined_SNR=4.8 (8s; total 29.2 min)
+[77/166] TIC 350764964 (Tmag 11.3865) ...
+Found 163 light curve(s) for TIC 350764964; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 3: TESS-SPOC (1800.0 s)
+  sector 4: TESS-SPOC (1800.0 s)
+  sector 5: TESS-SPOC (1800.0 s)
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 7: TESS-SPOC (1800.0 s)
+  sector 8: TESS-SPOC (1800.0 s)
+  sector 9: TESS-SPOC (1800.0 s)
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 11: TESS-SPOC (1800.0 s)
+  sector 12: TESS-SPOC (1800.0 s)
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 27: TESS-SPOC (600.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 30: TESS-SPOC (600.0 s)
+  sector 31: TESS-SPOC (600.0 s)
+  sector 32: TESS-SPOC (600.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 34: TESS-SPOC (600.0 s)
+  sector 35: TESS-SPOC (600.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 37: TESS-SPOC (600.0 s)
+  sector 38: TESS-SPOC (600.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 61: TESS-SPOC (200.0 s)
+  sector 62: TESS-SPOC (200.0 s)
+  sector 63: TESS-SPOC (200.0 s)
+  sector 64: TESS-SPOC (200.0 s)
+  sector 65: TESS-SPOC (200.0 s)
+  sector 66: TESS-SPOC (200.0 s)
+  sector 67: TESS-SPOC (200.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 87: QLP (200.0 s)
+  sector 88: QLP (200.0 s)
+  sector 89: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 94: QLP (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+Warning: 32% (408/1288) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.7532 d depth=1885 ppm combined_SNR=202.2 (50s; total 30.0 min)
+[78/166] TIC 275432078 (Tmag 10.7011) ...
+Found 15 light curve(s) for TIC 275432078; keeping one per sector:
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  -> ok verdict=watch P=9.6433 d depth=503 ppm combined_SNR=14.0 (8s; total 30.1 min)
+[79/166] TIC 341813451 (Tmag 10.924) ...
+Found 159 light curve(s) for TIC 341813451; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: SPOC (120.0 s)
+  sector 74: SPOC (120.0 s)
+  sector 75: SPOC (120.0 s)
+  sector 76: SPOC (120.0 s)
+  sector 77: SPOC (120.0 s)
+  sector 78: SPOC (120.0 s)
+  sector 79: SPOC (120.0 s)
+  sector 80: SPOC (120.0 s)
+  sector 81: SPOC (120.0 s)
+  sector 82: SPOC (120.0 s)
+  sector 83: SPOC (120.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  -> ok verdict=likely_eb P=9.9914 d depth=782 ppm combined_SNR=108.3 (61s; total 31.2 min)
+[80/166] TIC 428643629 (Tmag 11.6694) ...
+Found 9 light curve(s) for TIC 428643629; keeping one per sector:
+  sector 36: TESS-SPOC (600.0 s)
+  sector 63: TESS-SPOC (200.0 s)
+  sector 90: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.5709 d depth=3253 ppm combined_SNR=23.9 (13s; total 31.4 min)
+[81/166] TIC 311527780 (Tmag 10.0621) ...
+Found 14 light curve(s) for TIC 311527780; keeping one per sector:
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  -> ok verdict=likely_eb P=6.5797 d depth=420 ppm combined_SNR=15.2 (18s; total 31.7 min)
+[82/166] TIC 123930530 (Tmag 11.9171) ...
+Found 11 light curve(s) for TIC 123930530; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 87: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=7.4966 d depth=1746 ppm combined_SNR=19.1 (16s; total 31.9 min)
+[83/166] TIC 156985476 (Tmag 11.0446) ...
+Found 7 light curve(s) for TIC 156985476; keeping one per sector:
+  sector 22: SPOC (120.0 s)
+  sector 49: TESS-SPOC (600.0 s)
+  -> ok verdict=likely_eb P=7.1077 d depth=583 ppm combined_SNR=7.6 (12s; total 32.1 min)
+[84/166] TIC 300688466 (Tmag 11.3374) ...
+Found 18 light curve(s) for TIC 300688466; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: TESS-SPOC (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.6475 d depth=1494 ppm combined_SNR=30.9 (18s; total 32.4 min)
+[85/166] TIC 27956739 (Tmag 11.2411) ...
+Found 17 light curve(s) for TIC 27956739; keeping one per sector:
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 29: SPOC (120.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=5.7356 d depth=926 ppm combined_SNR=11.0 (11s; total 32.6 min)
+[86/166] TIC 425907893 (Tmag 11.7442) ...
+Found 30 light curve(s) for TIC 425907893; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 95: SPOC (120.0 s)
+  sector 96: SPOC (120.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 7.77e+01); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 1.48e+01); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=0.5061 d depth=223919 ppm combined_SNR=1121.3 (16s; total 32.9 min)
+[87/166] TIC 38580011 (Tmag 11.9601) ...
+Found 15 light curve(s) for TIC 38580011; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 63: TESS-SPOC (200.0 s)
+  sector 90: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.2751 d depth=3116 ppm combined_SNR=24.7 (11s; total 33.1 min)
+[88/166] TIC 374859785 (Tmag 11.7501) ...
+Found 193 light curve(s) for TIC 374859785; keeping one per sector:
+  sector 1: SPOC (120.0 s)
+  sector 2: SPOC (120.0 s)
+  sector 3: SPOC (120.0 s)
+  sector 4: SPOC (120.0 s)
+  sector 5: SPOC (120.0 s)
+  sector 6: SPOC (120.0 s)
+  sector 7: SPOC (120.0 s)
+  sector 8: SPOC (120.0 s)
+  sector 10: SPOC (120.0 s)
+  sector 11: SPOC (120.0 s)
+  sector 12: SPOC (120.0 s)
+  sector 13: SPOC (120.0 s)
+  sector 27: SPOC (120.0 s)
+  sector 28: SPOC (120.0 s)
+  sector 29: SPOC (120.0 s)
+  sector 30: SPOC (120.0 s)
+  sector 31: SPOC (120.0 s)
+  sector 32: SPOC (120.0 s)
+  sector 33: SPOC (120.0 s)
+  sector 34: SPOC (120.0 s)
+  sector 35: SPOC (120.0 s)
+  sector 36: SPOC (120.0 s)
+  sector 37: SPOC (120.0 s)
+  sector 38: SPOC (120.0 s)
+  sector 39: SPOC (120.0 s)
+  sector 61: TESS-SPOC (200.0 s)
+  sector 62: TESS-SPOC (200.0 s)
+  sector 63: QLP (200.0 s)
+  sector 64: TESS-SPOC (200.0 s)
+  sector 65: TESS-SPOC (200.0 s)
+  sector 66: QLP (200.0 s)
+  sector 67: TESS-SPOC (200.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 87: SPOC (120.0 s)
+  sector 88: SPOC (120.0 s)
+  sector 89: SPOC (120.0 s)
+  sector 93: SPOC (120.0 s)
+  sector 94: SPOC (120.0 s)
+  sector 95: SPOC (120.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+Warning: 30% (5871/19412) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=9.3178 d depth=2120 ppm combined_SNR=85.3 (67s; total 34.2 min)
+[89/166] TIC 233061961 (Tmag 11.1306) ...
+Found 150 light curve(s) for TIC 233061961; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 49: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+  -> ok verdict=likely_eb P=9.6278 d depth=1503 ppm combined_SNR=104.3 (61s; total 35.2 min)
+[90/166] TIC 347304110 (Tmag 10.6579) ...
+Found 21 light curve(s) for TIC 347304110; keeping one per sector:
+  sector 17: TESS-SPOC (1800.0 s)
+  sector 18: TESS-SPOC (1800.0 s)
+  sector 24: TESS-SPOC (1800.0 s)
+  sector 57: QLP (200.0 s)
+  sector 58: QLP (200.0 s)
+  sector 77: QLP (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 84: QLP (200.0 s)
+  sector 85: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=3.6522 d depth=1654 ppm combined_SNR=55.3 (17s; total 35.5 min)
+[91/166] TIC 429494528 (Tmag 10.2527) ...
+Found 16 light curve(s) for TIC 429494528; keeping one per sector:
+  sector 43: TESS-SPOC (600.0 s)
+  sector 44: TESS-SPOC (600.0 s)
+  sector 45: TESS-SPOC (600.0 s)
+  sector 72: TESS-SPOC (200.0 s)
+  sector 1751: TESS-SPOC (200.0 s)
+  -> ok verdict=likely_eb P=1.9288 d depth=14742 ppm combined_SNR=1081.5 (15s; total 35.7 min)
+[92/166] TIC 38580398 (Tmag 11.7035) ...
+Found 11 light curve(s) for TIC 38580398; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=6.0195 d depth=2146 ppm combined_SNR=18.8 (14s; total 36.0 min)
+[93/166] TIC 114353121 (Tmag 10.3817) ...
+Found 8 light curve(s) for TIC 114353121; keeping one per sector:
+  sector 44: QLP (600.0 s)
+  sector 45: QLP (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+  -> ok verdict=watch P=0.9259 d depth=6768 ppm combined_SNR=79.9 (13s; total 36.2 min)
+[94/166] TIC 124030225 (Tmag 11.7941) ...
+Found 11 light curve(s) for TIC 124030225; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 87: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.9199 d depth=1238 ppm combined_SNR=18.3 (10s; total 36.4 min)
+[95/166] TIC 152069499 (Tmag 11.3249) ...
+Found 16 light curve(s) for TIC 152069499; keeping one per sector:
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.7724 d depth=1461 ppm combined_SNR=15.8 (11s; total 36.6 min)
+[96/166] TIC 53086284 (Tmag 11.9145) ...
+Found 9 light curve(s) for TIC 53086284; keeping one per sector:
+  sector 19: TESS-SPOC (1800.0 s)
+  sector 59: QLP (200.0 s)
+  sector 60: QLP (200.0 s)
+  sector 73: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.2870 d depth=3244 ppm combined_SNR=24.3 (12s; total 36.8 min)
+[97/166] TIC 337107983 (Tmag 11.8034) ...
+Found 13 light curve(s) for TIC 337107983; keeping one per sector:
+  sector 13: QLP (1800.0 s)
+  sector 39: QLP (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 2.03e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+  -> ok verdict=suspect P=4.9915 d depth=2018 ppm combined_SNR=155.6 (18s; total 37.0 min)
+[98/166] TIC 398241882 (Tmag 11.7517) ...
+Found 15 light curve(s) for TIC 398241882; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 63: TESS-SPOC (200.0 s)
+  sector 90: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=6.7558 d depth=2122 ppm combined_SNR=22.4 (14s; total 37.3 min)
+[99/166] TIC 345784199 (Tmag 11.3212) ...
+Found 18 light curve(s) for TIC 345784199; keeping one per sector:
+  sector 17: TESS-SPOC (1800.0 s)
+  sector 24: TESS-SPOC (1800.0 s)
+  sector 57: QLP (200.0 s)
+  sector 58: QLP (200.0 s)
+  sector 77: QLP (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 84: QLP (200.0 s)
+  sector 85: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=7.1170 d depth=8703 ppm combined_SNR=72.9 (14s; total 37.5 min)
+[100/166] TIC 353895991 (Tmag 10.3346) ...
+Found 144 light curve(s) for TIC 353895991; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 49: TESS-SPOC (600.0 s)
+  sector 50: TESS-SPOC (600.0 s)
+  sector 51: TESS-SPOC (600.0 s)
+  sector 52: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+  -> ok verdict=likely_eb P=9.2992 d depth=1083 ppm combined_SNR=105.5 (52s; total 38.4 min)
+[101/166] TIC 323964436 (Tmag 11.7207) ...
+Found 17 light curve(s) for TIC 323964436; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  -> ok verdict=likely_eb P=8.9967 d depth=3496 ppm combined_SNR=30.5 (16s; total 38.7 min)
+[102/166] TIC 316967624 (Tmag 11.1554) ...
+Found 21 light curve(s) for TIC 316967624; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 2.35e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=1.2658 d depth=4167 ppm combined_SNR=1137.9 (15s; total 38.9 min)
+[103/166] TIC 202377127 (Tmag 11.3278) ...
+Found 7 light curve(s) for TIC 202377127; keeping one per sector:
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 49: SPOC (120.0 s)
+  -> ok verdict=noise P=3.4325 d depth=593 ppm combined_SNR=8.6 (12s; total 39.1 min)
+[104/166] TIC 75917581 (Tmag 11.9465) ...
+Found 12 light curve(s) for TIC 75917581; keeping one per sector:
+  sector 13: QLP (1800.0 s)
+  sector 39: QLP (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+  -> ok verdict=suspect P=6.9099 d depth=12134 ppm combined_SNR=479.2 (14s; total 39.3 min)
+[105/166] TIC 233087655 (Tmag 11.7195) ...
+Found 119 light curve(s) for TIC 233087655; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 16: TESS-SPOC (1800.0 s)
+  sector 17: TESS-SPOC (1800.0 s)
+  sector 18: TESS-SPOC (1800.0 s)
+  sector 19: TESS-SPOC (1800.0 s)
+  sector 20: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 24: TESS-SPOC (1800.0 s)
+  sector 25: TESS-SPOC (1800.0 s)
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 49: TESS-SPOC (600.0 s)
+  sector 50: TESS-SPOC (600.0 s)
+  sector 51: TESS-SPOC (600.0 s)
+  sector 52: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: QLP (200.0 s)
+  sector 57: QLP (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: QLP (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: QLP (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: QLP (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: QLP (200.0 s)
+  sector 84: QLP (200.0 s)
+  sector 85: TESS-SPOC (200.0 s)
+  sector 86: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.3073 d depth=4173 ppm combined_SNR=128.2 (39s; total 40.0 min)
+[106/166] TIC 326793817 (Tmag 11.2252) ...
+Found 21 light curve(s) for TIC 326793817; keeping one per sector:
+  sector 17: TESS-SPOC (1800.0 s)
+  sector 18: TESS-SPOC (1800.0 s)
+  sector 24: TESS-SPOC (1800.0 s)
+  sector 57: QLP (200.0 s)
+  sector 58: QLP (200.0 s)
+  sector 77: QLP (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 84: QLP (200.0 s)
+  sector 85: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.6440 d depth=6011 ppm combined_SNR=39.7 (14s; total 40.2 min)
+[107/166] TIC 149902411 (Tmag 9.5043) ...
+Found 186 light curve(s) for TIC 149902411; keeping one per sector:
+  sector 1: SPOC (120.0 s)
+  sector 2: SPOC (120.0 s)
+  sector 3: SPOC (120.0 s)
+  sector 4: SPOC (120.0 s)
+  sector 5: SPOC (120.0 s)
+  sector 6: SPOC (120.0 s)
+  sector 7: SPOC (120.0 s)
+  sector 8: SPOC (120.0 s)
+  sector 10: SPOC (120.0 s)
+  sector 11: SPOC (120.0 s)
+  sector 12: SPOC (120.0 s)
+  sector 13: SPOC (120.0 s)
+  sector 27: SPOC (120.0 s)
+  sector 28: SPOC (120.0 s)
+  sector 30: SPOC (120.0 s)
+  sector 31: SPOC (120.0 s)
+  sector 32: SPOC (120.0 s)
+  sector 33: SPOC (120.0 s)
+  sector 34: SPOC (120.0 s)
+  sector 35: SPOC (120.0 s)
+  sector 36: SPOC (120.0 s)
+  sector 37: SPOC (120.0 s)
+  sector 38: SPOC (120.0 s)
+  sector 61: TESS-SPOC (200.0 s)
+  sector 62: TESS-SPOC (200.0 s)
+  sector 63: QLP (200.0 s)
+  sector 64: TESS-SPOC (200.0 s)
+  sector 65: TESS-SPOC (200.0 s)
+  sector 66: TESS-SPOC (200.0 s)
+  sector 67: TESS-SPOC (200.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 87: SPOC (120.0 s)
+  sector 88: SPOC (120.0 s)
+  sector 89: SPOC (120.0 s)
+  sector 94: SPOC (120.0 s)
+  sector 95: SPOC (120.0 s)
+  sector 96: SPOC (120.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+Warning: 30% (5871/19412) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=9.3103 d depth=943 ppm combined_SNR=93.1 (65s; total 41.3 min)
+[108/166] TIC 260128280 (Tmag 11.9241) ...
+Found 155 light curve(s) for TIC 260128280; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 3: TESS-SPOC (1800.0 s)
+  sector 4: TESS-SPOC (1800.0 s)
+  sector 5: TESS-SPOC (1800.0 s)
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 7: TESS-SPOC (1800.0 s)
+  sector 8: TESS-SPOC (1800.0 s)
+  sector 9: TESS-SPOC (1800.0 s)
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 11: TESS-SPOC (1800.0 s)
+  sector 12: TESS-SPOC (1800.0 s)
+  sector 27: TESS-SPOC (600.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 30: TESS-SPOC (600.0 s)
+  sector 31: TESS-SPOC (600.0 s)
+  sector 32: TESS-SPOC (600.0 s)
+  sector 34: TESS-SPOC (600.0 s)
+  sector 35: TESS-SPOC (600.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 37: TESS-SPOC (600.0 s)
+  sector 38: TESS-SPOC (600.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 61: TESS-SPOC (200.0 s)
+  sector 62: QLP (200.0 s)
+  sector 63: QLP (200.0 s)
+  sector 64: TESS-SPOC (200.0 s)
+  sector 65: QLP (200.0 s)
+  sector 66: QLP (200.0 s)
+  sector 67: TESS-SPOC (200.0 s)
+  sector 68: QLP (200.0 s)
+  sector 69: QLP (200.0 s)
+  sector 87: QLP (200.0 s)
+  sector 88: QLP (200.0 s)
+  sector 89: QLP (200.0 s)
+  sector 90: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 94: QLP (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+Warning: 32% (408/1288) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.0052 d depth=4652 ppm combined_SNR=171.8 (47s; total 42.1 min)
+[109/166] TIC 123625993 (Tmag 11.393) ...
+Found 14 light curve(s) for TIC 123625993; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 87: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.9281 d depth=1339 ppm combined_SNR=18.7 (11s; total 42.3 min)
+[110/166] TIC 233098914 (Tmag 10.2096) ...
+Found 154 light curve(s) for TIC 233098914; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: TARS (600.0 s)
+  sector 41: SPOC (120.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 49: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: SPOC (120.0 s)
+  sector 54: SPOC (120.0 s)
+  sector 55: SPOC (120.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+  sector 40: download/read failed (Error in reading Data product /Users/sonamsaxena/ml/planet-hunt/data/mastDownload/HLSP/hlsp_tars_tess_ffi_s0040-0000000233098914_tess/hlsp_tars_tess_ffi_s0040-0000000233098914_tess_v01_lc.fits of type generic .
+This file may be corrupt due to an interrupted download. Please remove it from your disk and try again.); skipping sector
+  -> ok verdict=noise P=9.6414 d depth=405 ppm combined_SNR=70.6 (63s; total 43.3 min)
+[111/166] TIC 233051835 (Tmag 10.9081) ...
+Found 151 light curve(s) for TIC 233051835; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: SPOC (120.0 s)
+  sector 41: SPOC (120.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 49: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: SPOC (120.0 s)
+  sector 54: SPOC (120.0 s)
+  sector 55: SPOC (120.0 s)
+  sector 56: SPOC (120.0 s)
+  sector 57: SPOC (120.0 s)
+  sector 58: SPOC (120.0 s)
+  sector 60: SPOC (120.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 75: QLP (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=noise P=9.6471 d depth=779 ppm combined_SNR=85.3 (69s; total 44.5 min)
+[112/166] TIC 123627448 (Tmag 11.4106) ...
+Found 12 light curve(s) for TIC 123627448; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=4.8182 d depth=816 ppm combined_SNR=15.2 (12s; total 44.7 min)
+[113/166] TIC 152069688 (Tmag 11.7192) ...
+Found 16 light curve(s) for TIC 152069688; keeping one per sector:
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=0.5111 d depth=1874 ppm combined_SNR=181.4 (12s; total 44.9 min)
+[114/166] TIC 346301172 (Tmag 9.77768) ...
+Found 24 light curve(s) for TIC 346301172; keeping one per sector:
+  sector 17: TESS-SPOC (1800.0 s)
+  sector 24: TESS-SPOC (1800.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  sector 85: TESS-SPOC (200.0 s)
+  -> ok verdict=watch P=3.4581 d depth=952 ppm combined_SNR=52.8 (18s; total 45.2 min)
+[115/166] TIC 380780267 (Tmag 11.0397) ...
+Found 15 light curve(s) for TIC 380780267; keeping one per sector:
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=6.2742 d depth=3543 ppm combined_SNR=138.8 (12s; total 45.4 min)
+[116/166] TIC 114804870 (Tmag 11.3487) ...
+Found 16 light curve(s) for TIC 114804870; keeping one per sector:
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=8.6781 d depth=6364 ppm combined_SNR=51.1 (13s; total 45.6 min)
+[117/166] TIC 275146880 (Tmag 11.894) ...
+Found 10 light curve(s) for TIC 275146880; keeping one per sector:
+  sector 26: QLP (1800.0 s)
+  sector 53: QLP (600.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: QLP (200.0 s)
+  -> ok verdict=pass P=0.8609 d depth=2265 ppm combined_SNR=54.0 (8s; total 45.8 min)
+[118/166] TIC 398327706 (Tmag 11.4823) ...
+Found 15 light curve(s) for TIC 398327706; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 63: TESS-SPOC (200.0 s)
+  sector 90: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.4303 d depth=2933 ppm combined_SNR=24.5 (15s; total 46.0 min)
+[119/166] TIC 114594645 (Tmag 9.52338) ...
+Found 15 light curve(s) for TIC 114594645; keeping one per sector:
+  sector 43: QLP (600.0 s)
+  sector 44: TESS-SPOC (600.0 s)
+  sector 45: TESS-SPOC (600.0 s)
+  sector 71: TESS-SPOC (200.0 s)
+  sector 72: TESS-SPOC (200.0 s)
+  sector 1751: TESS-SPOC (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=6.1380 d depth=450 ppm combined_SNR=35.1 (17s; total 46.3 min)
+[120/166] TIC 363757928 (Tmag 11.4203) ...
+Found 18 light curve(s) for TIC 363757928; keeping one per sector:
+  sector 17: QLP (1800.0 s)
+  sector 18: QLP (1800.0 s)
+  sector 24: QLP (1800.0 s)
+  sector 57: QLP (200.0 s)
+  sector 58: QLP (200.0 s)
+  sector 77: QLP (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 84: QLP (200.0 s)
+  sector 85: QLP (200.0 s)
+  -> ok verdict=likely_eb P=9.6494 d depth=3454 ppm combined_SNR=35.4 (13s; total 46.5 min)
+[121/166] TIC 350620469 (Tmag 11.8963) ...
+Found 148 light curve(s) for TIC 350620469; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 3: TESS-SPOC (1800.0 s)
+  sector 4: TESS-SPOC (1800.0 s)
+  sector 5: TESS-SPOC (1800.0 s)
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 7: TESS-SPOC (1800.0 s)
+  sector 8: TESS-SPOC (1800.0 s)
+  sector 9: GSFC-ELEANOR-LITE (1800.0 s)
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 11: TESS-SPOC (1800.0 s)
+  sector 12: TESS-SPOC (1800.0 s)
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 27: TESS-SPOC (600.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 30: TESS-SPOC (600.0 s)
+  sector 31: TESS-SPOC (600.0 s)
+  sector 32: TESS-SPOC (600.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 34: TESS-SPOC (600.0 s)
+  sector 35: TESS-SPOC (600.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 37: TESS-SPOC (600.0 s)
+  sector 38: TESS-SPOC (600.0 s)
+  sector 61: TESS-SPOC (200.0 s)
+  sector 62: QLP (200.0 s)
+  sector 64: TESS-SPOC (200.0 s)
+  sector 65: TESS-SPOC (200.0 s)
+  sector 67: TESS-SPOC (200.0 s)
+  sector 68: QLP (200.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 87: QLP (200.0 s)
+  sector 88: QLP (200.0 s)
+  sector 89: QLP (200.0 s)
+  sector 90: QLP (200.0 s)
+  sector 94: QLP (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+Warning: 32% (408/1288) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=2.44e+02 electron / s +/- 1.06e+17 electron / s); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=10.0088 d depth=1894 ppm combined_SNR=152.0 (41s; total 47.2 min)
+[122/166] TIC 123725758 (Tmag 11.2783) ...
+Found 15 light curve(s) for TIC 123725758; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: SPOC (120.0 s)
+  sector 87: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=pass P=9.6588 d depth=973 ppm combined_SNR=16.8 (12s; total 47.4 min)
+[123/166] TIC 123896704 (Tmag 10.8137) ...
+Found 12 light curve(s) for TIC 123896704; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=pass P=4.6604 d depth=531 ppm combined_SNR=13.9 (10s; total 47.5 min)
+[124/166] TIC 137810336 (Tmag 11.0457) ...
+Found 25 light curve(s) for TIC 137810336; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  -> ok verdict=likely_eb P=6.5782 d depth=705 ppm combined_SNR=26.7 (16s; total 47.8 min)
+[125/166] TIC 70993285 (Tmag 11.7042) ...
+Found 9 light curve(s) for TIC 70993285; keeping one per sector:
+  sector 19: TESS-SPOC (1800.0 s)
+  sector 59: QLP (200.0 s)
+  sector 60: QLP (200.0 s)
+  sector 73: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=0.7499 d depth=5233 ppm combined_SNR=103.0 (12s; total 48.0 min)
+[126/166] TIC 353807229 (Tmag 11.7857) ...
+Found 121 light curve(s) for TIC 353807229; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 16: TESS-SPOC (1800.0 s)
+  sector 17: TESS-SPOC (1800.0 s)
+  sector 18: TESS-SPOC (1800.0 s)
+  sector 19: TESS-SPOC (1800.0 s)
+  sector 20: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 23: TESS-SPOC (1800.0 s)
+  sector 25: TESS-SPOC (1800.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 49: TESS-SPOC (600.0 s)
+  sector 50: TESS-SPOC (600.0 s)
+  sector 51: TESS-SPOC (600.0 s)
+  sector 52: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: QLP (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: QLP (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: QLP (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: QLP (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  sector 85: TESS-SPOC (200.0 s)
+  sector 86: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=7.7239 d depth=8164 ppm combined_SNR=128.4 (47s; total 48.8 min)
+[127/166] TIC 385672460 (Tmag 11.8159) ...
+Found 10 light curve(s) for TIC 385672460; keeping one per sector:
+  sector 43: QLP (600.0 s)
+  sector 44: QLP (600.0 s)
+  sector 45: QLP (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+  -> ok verdict=likely_eb P=6.6018 d depth=3171 ppm combined_SNR=23.4 (17s; total 49.1 min)
+[128/166] TIC 350272897 (Tmag 11.4879) ...
+Found 21 light curve(s) for TIC 350272897; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 3.23e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=1.3187 d depth=5212 ppm combined_SNR=965.3 (19s; total 49.4 min)
+[129/166] TIC 353937063 (Tmag 11.2058) ...
+Found 143 light curve(s) for TIC 353937063; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 19: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 49: TESS-SPOC (600.0 s)
+  sector 50: TESS-SPOC (600.0 s)
+  sector 51: TESS-SPOC (600.0 s)
+  sector 52: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: QLP (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=8.9955 d depth=1186 ppm combined_SNR=98.6 (54s; total 50.3 min)
+[130/166] TIC 20897542 (Tmag 11.6228) ...
+Found 16 light curve(s) for TIC 20897542; keeping one per sector:
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 96: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=8.9784 d depth=2058 ppm combined_SNR=18.1 (17s; total 50.6 min)
+[131/166] TIC 70659662 (Tmag 11.5071) ...
+Found 8 light curve(s) for TIC 70659662; keeping one per sector:
+  sector 19: TESS-SPOC (1800.0 s)
+  sector 59: QLP (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=6.7506 d depth=5271 ppm combined_SNR=15.6 (9s; total 50.7 min)
+[132/166] TIC 353854081 (Tmag 11.8962) ...
+Found 100 light curve(s) for TIC 353854081; keeping one per sector:
+  sector 14: QLP (1800.0 s)
+  sector 15: QLP (1800.0 s)
+  sector 16: QLP (1800.0 s)
+  sector 17: QLP (1800.0 s)
+  sector 18: QLP (1800.0 s)
+  sector 19: QLP (1800.0 s)
+  sector 20: QLP (1800.0 s)
+  sector 21: QLP (1800.0 s)
+  sector 22: QLP (1800.0 s)
+  sector 23: QLP (1800.0 s)
+  sector 24: QLP (1800.0 s)
+  sector 25: QLP (1800.0 s)
+  sector 26: QLP (1800.0 s)
+  sector 40: QLP (600.0 s)
+  sector 41: QLP (600.0 s)
+  sector 47: QLP (600.0 s)
+  sector 48: QLP (600.0 s)
+  sector 49: QLP (600.0 s)
+  sector 50: QLP (600.0 s)
+  sector 51: QLP (600.0 s)
+  sector 52: QLP (600.0 s)
+  sector 54: QLP (600.0 s)
+  sector 55: QLP (600.0 s)
+  sector 56: QLP (200.0 s)
+  sector 57: QLP (200.0 s)
+  sector 58: QLP (200.0 s)
+  sector 59: QLP (200.0 s)
+  sector 60: QLP (200.0 s)
+  sector 74: SPOC (120.0 s)
+  sector 76: SPOC (120.0 s)
+  sector 77: SPOC (120.0 s)
+  sector 78: SPOC (120.0 s)
+  sector 79: SPOC (120.0 s)
+  sector 81: SPOC (120.0 s)
+  sector 82: SPOC (120.0 s)
+  sector 83: SPOC (120.0 s)
+  sector 84: QLP (200.0 s)
+  sector 85: QLP (200.0 s)
+  sector 86: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=5.1798 d depth=16296 ppm combined_SNR=809.2 (40s; total 51.4 min)
+[133/166] TIC 114809638 (Tmag 11.5374) ...
+Found 14 light curve(s) for TIC 114809638; keeping one per sector:
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  -> ok verdict=noise P=6.7648 d depth=536 ppm combined_SNR=10.4 (9s; total 51.5 min)
+[134/166] TIC 201252313 (Tmag 11.5161) ...
+Found 37 light curve(s) for TIC 201252313; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 28: SPOC (120.0 s)
+  sector 29: SPOC (120.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 2.17e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 2.23e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=2.7366 d depth=6128 ppm combined_SNR=676.8 (20s; total 51.9 min)
+[135/166] TIC 118436134 (Tmag 11.9242) ...
+Found 13 light curve(s) for TIC 118436134; keeping one per sector:
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: QLP (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=0.5194 d depth=4466 ppm combined_SNR=482.9 (13s; total 52.1 min)
+[136/166] TIC 275152195 (Tmag 11.4669) ...
+Found 8 light curve(s) for TIC 275152195; keeping one per sector:
+  sector 26: QLP (1800.0 s)
+  sector 53: QLP (600.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: QLP (200.0 s)
+  -> ok verdict=likely_eb P=7.5232 d depth=2654 ppm combined_SNR=23.7 (10s; total 52.3 min)
+[137/166] TIC 201285711 (Tmag 11.466) ...
+Found 26 light curve(s) for TIC 201285711; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 29: QLP (600.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 3.03e+00); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=5.4032 d depth=5754 ppm combined_SNR=999.2 (20s; total 52.6 min)
+[138/166] TIC 137809980 (Tmag 11.0002) ...
+Found 25 light curve(s) for TIC 137809980; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  -> ok verdict=likely_eb P=4.0273 d depth=710 ppm combined_SNR=21.4 (17s; total 52.9 min)
+[139/166] TIC 375733765 (Tmag 11.0496) ...
+Found 15 light curve(s) for TIC 375733765; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  -> ok verdict=likely_eb P=6.2863 d depth=2611 ppm combined_SNR=36.3 (11s; total 53.1 min)
+[140/166] TIC 307231202 (Tmag 10.5121) ...
+Found 21 light curve(s) for TIC 307231202; keeping one per sector:
+  sector 12: SPOC (120.0 s)
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 66: TESS-SPOC (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=6.0195 d depth=4437 ppm combined_SNR=648.2 (19s; total 53.4 min)
+[141/166] TIC 350712064 (Tmag 11.4273) ...
+Found 155 light curve(s) for TIC 350712064; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 3: TESS-SPOC (1800.0 s)
+  sector 4: TESS-SPOC (1800.0 s)
+  sector 5: TESS-SPOC (1800.0 s)
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 7: TESS-SPOC (1800.0 s)
+  sector 8: TESS-SPOC (1800.0 s)
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 11: TESS-SPOC (1800.0 s)
+  sector 12: TESS-SPOC (1800.0 s)
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 27: TESS-SPOC (600.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 30: TESS-SPOC (600.0 s)
+  sector 31: TESS-SPOC (600.0 s)
+  sector 32: TESS-SPOC (600.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 34: TESS-SPOC (600.0 s)
+  sector 35: TESS-SPOC (600.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 37: TESS-SPOC (600.0 s)
+  sector 38: TESS-SPOC (600.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 61: TESS-SPOC (200.0 s)
+  sector 62: TESS-SPOC (200.0 s)
+  sector 64: TESS-SPOC (200.0 s)
+  sector 65: TESS-SPOC (200.0 s)
+  sector 66: TESS-SPOC (200.0 s)
+  sector 67: TESS-SPOC (200.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 87: QLP (200.0 s)
+  sector 88: QLP (200.0 s)
+  sector 89: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 94: QLP (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+Warning: 32% (408/1288) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=6.4311 d depth=2987 ppm combined_SNR=156.8 (43s; total 54.1 min)
+[142/166] TIC 365361185 (Tmag 11.4054) ...
+Found 15 light curve(s) for TIC 365361185; keeping one per sector:
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=3.1004 d depth=6132 ppm combined_SNR=171.2 (13s; total 54.3 min)
+[143/166] TIC 138712125 (Tmag 11.9665) ...
+Found 11 light curve(s) for TIC 138712125; keeping one per sector:
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  -> ok verdict=noise P=2.5185 d depth=1000 ppm combined_SNR=9.9 (14s; total 54.6 min)
+[144/166] TIC 44936347 (Tmag 10.6751) ...
+Found 15 light curve(s) for TIC 44936347; keeping one per sector:
+  sector 43: TESS-SPOC (600.0 s)
+  sector 44: TESS-SPOC (600.0 s)
+  sector 71: TESS-SPOC (200.0 s)
+  sector 72: TESS-SPOC (200.0 s)
+  sector 1751: TESS-SPOC (200.0 s)
+  -> ok verdict=watch P=8.9872 d depth=2364 ppm combined_SNR=22.9 (14s; total 54.8 min)
+[145/166] TIC 433187642 (Tmag 10.4978) ...
+Found 22 light curve(s) for TIC 433187642; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 11: TESS-SPOC (1800.0 s)
+  sector 37: TESS-SPOC (600.0 s)
+  sector 38: TESS-SPOC (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=pass P=0.5541 d depth=3004 ppm combined_SNR=362.3 (18s; total 55.1 min)
+[146/166] TIC 114805452 (Tmag 9.7709) ...
+Found 19 light curve(s) for TIC 114805452; keeping one per sector:
+  sector 2: SPOC (120.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 69: TESS-SPOC (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 107: SPOC (120.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=7.3018 d depth=929 ppm combined_SNR=16.3 (15s; total 55.3 min)
+[147/166] TIC 202364189 (Tmag 11.9524) ...
+Found 3 light curve(s) for TIC 202364189; keeping one per sector:
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 49: QLP (600.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/astropy/units/quantity.py:1861: RuntimeWarning: All-NaN slice encountered
+  result = super().__array_function__(function, types, args, kwargs)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/astropy/units/quantity.py:1852: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  return super().__array_function__(function, types, args, kwargs)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  sector 49: clean/flatten failed (only 0 points after removing NaNs (need >= 50)); skipping sector
+  -> ok verdict=noise P=2.4100 d depth=933 ppm combined_SNR=4.2 (13s; total 55.5 min)
+[148/166] TIC 298805244 (Tmag 11.9705) ...
+Found 12 light curve(s) for TIC 298805244; keeping one per sector:
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=8.7096 d depth=3998 ppm combined_SNR=18.5 (14s; total 55.8 min)
+[149/166] TIC 165550566 (Tmag 11.9553) ...
+Found 152 light curve(s) for TIC 165550566; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: SPOC (120.0 s)
+  sector 41: SPOC (120.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 49: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: SPOC (120.0 s)
+  sector 54: SPOC (120.0 s)
+  sector 55: SPOC (120.0 s)
+  sector 56: QLP (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: QLP (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: QLP (200.0 s)
+  sector 83: QLP (200.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  sector 86: SPOC (120.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=noise P=8.7079 d depth=2305 ppm combined_SNR=71.1 (59s; total 56.8 min)
+[150/166] TIC 118055540 (Tmag 10.4011) ...
+Found 16 light curve(s) for TIC 118055540; keeping one per sector:
+  sector 13: SPOC (120.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 66: TESS-SPOC (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=7.2861 d depth=4281 ppm combined_SNR=422.0 (17s; total 57.1 min)
+[151/166] TIC 306212959 (Tmag 11.859) ...
+Found 7 light curve(s) for TIC 306212959; keeping one per sector:
+  sector 19: TESS-SPOC (1800.0 s)
+  sector 59: QLP (200.0 s)
+  sector 73: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=7.2699 d depth=2312 ppm combined_SNR=9.7 (11s; total 57.2 min)
+[152/166] TIC 390070040 (Tmag 11.2781) ...
+Found 18 light curve(s) for TIC 390070040; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/lightcurve.py:1261: LightkurveWarning: The light curve appears to be zero-centered (median=1.00e+00 +/- 7.76e+02); `normalize()` will divide the light curve by a value close to zero, which is probably not what you want.
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.2963 d depth=2864 ppm combined_SNR=43.7 (14s; total 57.5 min)
+[153/166] TIC 45288723 (Tmag 10.1505) ...
+Found 13 light curve(s) for TIC 45288723; keeping one per sector:
+  sector 43: TESS-SPOC (600.0 s)
+  sector 44: TESS-SPOC (600.0 s)
+  sector 71: TESS-SPOC (200.0 s)
+  sector 72: TESS-SPOC (200.0 s)
+  sector 1751: TESS-SPOC (200.0 s)
+  -> ok verdict=suspect P=9.9986 d depth=2769 ppm combined_SNR=32.8 (39s; total 58.1 min)
+[154/166] TIC 424430666 (Tmag 11.9459) ...
+Found 10 light curve(s) for TIC 424430666; keeping one per sector:
+  sector 40: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=pass P=4.7262 d depth=3337 ppm combined_SNR=22.0 (13s; total 58.3 min)
+[155/166] TIC 342057563 (Tmag 10.11) ...
+Found 16 light curve(s) for TIC 342057563; keeping one per sector:
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  -> ok verdict=watch P=0.9972 d depth=299 ppm combined_SNR=18.7 (13s; total 58.6 min)
+[156/166] TIC 232617070 (Tmag 11.6726) ...
+Found 90 light curve(s) for TIC 232617070; keeping one per sector:
+  sector 14: QLP (1800.0 s)
+  sector 15: QLP (1800.0 s)
+  sector 16: QLP (1800.0 s)
+  sector 17: QLP (1800.0 s)
+  sector 18: QLP (1800.0 s)
+  sector 19: QLP (1800.0 s)
+  sector 20: QLP (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 22: QLP (1800.0 s)
+  sector 23: QLP (1800.0 s)
+  sector 24: QLP (1800.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: QLP (600.0 s)
+  sector 47: TESS-SPOC (600.0 s)
+  sector 48: QLP (600.0 s)
+  sector 50: QLP (600.0 s)
+  sector 51: QLP (600.0 s)
+  sector 52: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: QLP (600.0 s)
+  sector 55: QLP (600.0 s)
+  sector 56: QLP (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: QLP (200.0 s)
+  sector 60: QLP (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 75: QLP (200.0 s)
+  sector 76: QLP (200.0 s)
+  sector 77: QLP (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: QLP (200.0 s)
+  sector 82: QLP (200.0 s)
+  sector 83: QLP (200.0 s)
+  sector 84: QLP (200.0 s)
+  sector 85: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=9.3120 d depth=2746 ppm combined_SNR=174.3 (43s; total 59.3 min)
+[157/166] TIC 322347340 (Tmag 11.9673) ...
+Found 8 light curve(s) for TIC 322347340; keeping one per sector:
+  sector 19: QLP (1800.0 s)
+  sector 59: QLP (200.0 s)
+  sector 60: QLP (200.0 s)
+  sector 73: QLP (200.0 s)
+  -> ok verdict=likely_eb P=6.7178 d depth=2938 ppm combined_SNR=23.5 (12s; total 59.5 min)
+[158/166] TIC 426822453 (Tmag 10.1587) ...
+Found 14 light curve(s) for TIC 426822453; keeping one per sector:
+  sector 43: SPOC (120.0 s)
+  sector 44: TESS-SPOC (600.0 s)
+  sector 45: TESS-SPOC (600.0 s)
+  sector 72: TESS-SPOC (200.0 s)
+  sector 1751: TESS-SPOC (200.0 s)
+  -> ok verdict=noise P=8.9873 d depth=392 ppm combined_SNR=16.4 (14s; total 59.7 min)
+[159/166] TIC 301438749 (Tmag 11.9337) ...
+Found 11 light curve(s) for TIC 301438749; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  -> ok verdict=likely_eb P=6.9360 d depth=3958 ppm combined_SNR=32.6 (13s; total 59.9 min)
+[160/166] TIC 118056498 (Tmag 11.6337) ...
+Found 14 light curve(s) for TIC 118056498; keeping one per sector:
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=suspect P=1.9484 d depth=2204 ppm combined_SNR=236.8 (16s; total 60.2 min)
+[161/166] TIC 202378057 (Tmag 11.0236) ...
+Found 6 light curve(s) for TIC 202378057; keeping one per sector:
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 49: TESS-SPOC (600.0 s)
+  -> ok verdict=noise P=1.5193 d depth=295 ppm combined_SNR=8.4 (8s; total 60.4 min)
+[162/166] TIC 301787920 (Tmag 10.726) ...
+Found 7 light curve(s) for TIC 301787920; keeping one per sector:
+  sector 57: SPOC (120.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  -> ok verdict=likely_eb P=6.2614 d depth=515 ppm combined_SNR=4.9 (6s; total 60.5 min)
+[163/166] TIC 219820991 (Tmag 9.7484) ...
+Found 158 light curve(s) for TIC 219820991; keeping one per sector:
+  sector 14: SPOC (120.0 s)
+  sector 15: SPOC (120.0 s)
+  sector 16: SPOC (120.0 s)
+  sector 17: SPOC (120.0 s)
+  sector 18: SPOC (120.0 s)
+  sector 20: SPOC (120.0 s)
+  sector 21: SPOC (120.0 s)
+  sector 22: SPOC (120.0 s)
+  sector 23: SPOC (120.0 s)
+  sector 24: SPOC (120.0 s)
+  sector 25: SPOC (120.0 s)
+  sector 26: SPOC (120.0 s)
+  sector 40: SPOC (120.0 s)
+  sector 41: SPOC (120.0 s)
+  sector 47: SPOC (120.0 s)
+  sector 48: SPOC (120.0 s)
+  sector 50: SPOC (120.0 s)
+  sector 51: SPOC (120.0 s)
+  sector 52: SPOC (120.0 s)
+  sector 53: SPOC (120.0 s)
+  sector 54: SPOC (120.0 s)
+  sector 55: SPOC (120.0 s)
+  sector 56: SPOC (120.0 s)
+  sector 57: SPOC (120.0 s)
+  sector 58: SPOC (120.0 s)
+  sector 59: SPOC (120.0 s)
+  sector 60: SPOC (120.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: TESS-SPOC (200.0 s)
+  sector 84: SPOC (120.0 s)
+  sector 85: SPOC (120.0 s)
+  -> ok verdict=watch P=9.6347 d depth=719 ppm combined_SNR=112.1 (63s; total 61.5 min)
+[164/166] TIC 260043153 (Tmag 11.9269) ...
+Found 112 light curve(s) for TIC 260043153; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: TESS-SPOC (1800.0 s)
+  sector 3: TESS-SPOC (1800.0 s)
+  sector 4: TESS-SPOC (1800.0 s)
+  sector 5: TESS-SPOC (1800.0 s)
+  sector 7: TESS-SPOC (1800.0 s)
+  sector 8: TESS-SPOC (1800.0 s)
+  sector 9: TESS-SPOC (1800.0 s)
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 11: TESS-SPOC (1800.0 s)
+  sector 12: TESS-SPOC (1800.0 s)
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 27: TESS-SPOC (600.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 29: TESS-SPOC (600.0 s)
+  sector 30: TESS-SPOC (600.0 s)
+  sector 31: TESS-SPOC (600.0 s)
+  sector 32: TESS-SPOC (600.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 34: TESS-SPOC (600.0 s)
+  sector 35: TESS-SPOC (600.0 s)
+  sector 36: TESS-SPOC (600.0 s)
+  sector 37: TESS-SPOC (600.0 s)
+  sector 38: TESS-SPOC (600.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 61: TESS-SPOC (200.0 s)
+  sector 62: QLP (200.0 s)
+  sector 63: QLP (200.0 s)
+  sector 64: TESS-SPOC (200.0 s)
+  sector 65: QLP (200.0 s)
+  sector 66: QLP (200.0 s)
+  sector 67: TESS-SPOC (200.0 s)
+  sector 68: QLP (200.0 s)
+  sector 69: QLP (200.0 s)
+  sector 87: QLP (200.0 s)
+  sector 88: QLP (200.0 s)
+  sector 89: QLP (200.0 s)
+  sector 90: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 94: QLP (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+Warning: 32% (408/1288) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=watch P=9.3065 d depth=1446 ppm combined_SNR=161.1 (131s; total 63.7 min)
+[165/166] TIC 260076675 (Tmag 11.4563) ...
+Found 139 light curve(s) for TIC 260076675; keeping one per sector:
+  sector 1: QLP (1800.0 s)
+  sector 2: QLP (1800.0 s)
+  sector 3: GSFC-ELEANOR-LITE (1800.0 s)
+  sector 4: QLP (1800.0 s)
+  sector 5: QLP (1800.0 s)
+  sector 6: QLP (1800.0 s)
+  sector 7: QLP (1800.0 s)
+  sector 8: QLP (1800.0 s)
+  sector 9: QLP (1800.0 s)
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 12: QLP (1800.0 s)
+  sector 13: QLP (1800.0 s)
+  sector 27: QLP (600.0 s)
+  sector 28: SPOC (120.0 s)
+  sector 29: SPOC (120.0 s)
+  sector 30: QLP (600.0 s)
+  sector 31: QLP (600.0 s)
+  sector 32: SPOC (120.0 s)
+  sector 33: QLP (600.0 s)
+  sector 34: SPOC (120.0 s)
+  sector 35: SPOC (120.0 s)
+  sector 36: SPOC (120.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: SPOC (120.0 s)
+  sector 39: SPOC (120.0 s)
+  sector 61: QLP (200.0 s)
+  sector 62: QLP (200.0 s)
+  sector 63: QLP (200.0 s)
+  sector 64: QLP (200.0 s)
+  sector 65: QLP (200.0 s)
+  sector 66: QLP (200.0 s)
+  sector 67: QLP (200.0 s)
+  sector 68: QLP (200.0 s)
+  sector 69: QLP (200.0 s)
+  sector 87: QLP (200.0 s)
+  sector 88: QLP (200.0 s)
+  sector 89: QLP (200.0 s)
+  sector 90: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 94: QLP (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 97: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+Warning: 38% (490/1288) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/astropy/units/quantity.py:1861: RuntimeWarning: All-NaN slice encountered
+  result = super().__array_function__(function, types, args, kwargs)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/astropy/units/quantity.py:1852: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  return super().__array_function__(function, types, args, kwargs)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  sector 33: clean/flatten failed (only 0 points after removing NaNs (need >= 50)); skipping sector
+  -> ok verdict=likely_eb P=10.0074 d depth=9691 ppm combined_SNR=235.8 (49s; total 64.5 min)
+[166/166] TIC 322400939 (Tmag 11.4157) ...
+Found 11 light curve(s) for TIC 322400939; keeping one per sector:
+  sector 19: TESS-SPOC (1800.0 s)
+  sector 59: QLP (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+  -> ok verdict=likely_eb P=6.9211 d depth=1594 ppm combined_SNR=13.3 (9s; total 64.7 min)
+Found 22 light curve(s) for TIC 433187642; keeping one per sector:
+  sector 10: TESS-SPOC (1800.0 s)
+  sector 11: TESS-SPOC (1800.0 s)
+  sector 37: TESS-SPOC (600.0 s)
+  sector 38: TESS-SPOC (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  sector 101: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+Plot: runs/test2-a/plots/tic_433187642_fold.png
+Found 124 light curve(s) for TIC 341817712; keeping one per sector:
+  sector 14: TESS-SPOC (1800.0 s)
+  sector 15: TESS-SPOC (1800.0 s)
+  sector 16: TESS-SPOC (1800.0 s)
+  sector 17: TESS-SPOC (1800.0 s)
+  sector 18: TESS-SPOC (1800.0 s)
+  sector 20: TESS-SPOC (1800.0 s)
+  sector 21: TESS-SPOC (1800.0 s)
+  sector 22: TESS-SPOC (1800.0 s)
+  sector 23: TESS-SPOC (1800.0 s)
+  sector 24: TESS-SPOC (1800.0 s)
+  sector 25: TESS-SPOC (1800.0 s)
+  sector 26: TESS-SPOC (1800.0 s)
+  sector 40: TESS-SPOC (600.0 s)
+  sector 41: TESS-SPOC (600.0 s)
+  sector 47: TESS-SPOC (600.0 s)
+  sector 48: TESS-SPOC (600.0 s)
+  sector 50: TESS-SPOC (600.0 s)
+  sector 51: TESS-SPOC (600.0 s)
+  sector 52: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 54: TESS-SPOC (600.0 s)
+  sector 55: TESS-SPOC (600.0 s)
+  sector 56: TESS-SPOC (200.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 59: TESS-SPOC (200.0 s)
+  sector 60: TESS-SPOC (200.0 s)
+  sector 73: TESS-SPOC (200.0 s)
+  sector 74: TESS-SPOC (200.0 s)
+  sector 75: TESS-SPOC (200.0 s)
+  sector 76: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 79: TESS-SPOC (200.0 s)
+  sector 80: TESS-SPOC (200.0 s)
+  sector 81: TESS-SPOC (200.0 s)
+  sector 82: TESS-SPOC (200.0 s)
+  sector 83: QLP (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  sector 85: TESS-SPOC (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+Plot: runs/test2-a/plots/tic_341817712_fold.png
+Found 18 light curve(s) for TIC 347305785; keeping one per sector:
+  sector 17: QLP (1800.0 s)
+  sector 18: QLP (1800.0 s)
+  sector 24: QLP (1800.0 s)
+  sector 57: QLP (200.0 s)
+  sector 58: QLP (200.0 s)
+  sector 77: QLP (200.0 s)
+  sector 78: QLP (200.0 s)
+  sector 84: QLP (200.0 s)
+  sector 85: QLP (200.0 s)
+Plot: runs/test2-a/plots/tic_347305785_fold.png
+Found 10 light curve(s) for TIC 275146880; keeping one per sector:
+  sector 26: QLP (1800.0 s)
+  sector 53: QLP (600.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: QLP (200.0 s)
+Plot: runs/test2-a/plots/tic_275146880_fold.png
+Found 11 light curve(s) for TIC 119391642; keeping one per sector:
+  sector 43: TESS-SPOC (600.0 s)
+  sector 44: QLP (600.0 s)
+  sector 45: QLP (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+Plot: runs/test2-a/plots/tic_119391642_fold.png
+Found 10 light curve(s) for TIC 424430666; keeping one per sector:
+  sector 40: TESS-SPOC (600.0 s)
+  sector 53: TESS-SPOC (600.0 s)
+  sector 79: QLP (200.0 s)
+  sector 80: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+Plot: runs/test2-a/plots/tic_424430666_fold.png
+Found 15 light curve(s) for TIC 123725758; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: SPOC (120.0 s)
+  sector 87: QLP (200.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+Plot: runs/test2-a/plots/tic_123725758_fold.png
+Found 12 light curve(s) for TIC 123896704; keeping one per sector:
+  sector 6: TESS-SPOC (1800.0 s)
+  sector 33: TESS-SPOC (600.0 s)
+  sector 98: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+Plot: runs/test2-a/plots/tic_123896704_fold.png
+Found 16 light curve(s) for TIC 118055540; keeping one per sector:
+  sector 13: SPOC (120.0 s)
+  sector 39: TESS-SPOC (600.0 s)
+  sector 66: TESS-SPOC (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+Plot: runs/test2-a/plots/tic_118055540_fold.png
+Found 13 light curve(s) for TIC 76676806; keeping one per sector:
+  sector 13: TESS-SPOC (1800.0 s)
+  sector 39: QLP (600.0 s)
+  sector 66: QLP (200.0 s)
+  sector 93: QLP (200.0 s)
+  sector 100: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg_err', 'sap_bkg'}
+  warnings.warn(
+Plot: runs/test2-a/plots/tic_76676806_fold.png
+{
+  "n_targets": 166,
+  "n_searched": 166,
+  "n_ok": 166,
+  "verdict_counts": {
+    "watch": 34,
+    "suspect": 50,
+    "noise": 22,
+    "pass": 8,
+    "likely_eb": 52
+  },
+  "total_elapsed_min": 64.72150068680445,
+  "top_10_tics": [
+    433187642,
+    341817712,
+    347305785,
+    275146880,
+    119391642,
+    424430666,
+    123725758,
+    123896704,
+    118055540,
+    76676806
+  ],
+  "plots": [
+    "runs/test2-a/plots/tic_433187642_fold.png",
+    "runs/test2-a/plots/tic_341817712_fold.png",
+    "runs/test2-a/plots/tic_347305785_fold.png",
+    "runs/test2-a/plots/tic_275146880_fold.png",
+    "runs/test2-a/plots/tic_119391642_fold.png",
+    "runs/test2-a/plots/tic_424430666_fold.png",
+    "runs/test2-a/plots/tic_123725758_fold.png",
+    "runs/test2-a/plots/tic_123896704_fold.png",
+    "runs/test2-a/plots/tic_118055540_fold.png",
+    "runs/test2-a/plots/tic_76676806_fold.png"
+  ],
+  "candidates_csv": "runs/test2-a/candidates.csv"
+}
+TEST 2 DONE (test2-a)
