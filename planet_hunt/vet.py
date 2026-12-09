@@ -92,16 +92,19 @@ def catalog_recheck(tics):
     # uppercase REQUEST/LANG/FORMAT/QUERY come back HTTP 400.
     try:
         for row in _parse_csv(
-            _tap_query(NEA_TAP, f"SELECT tid, toi, disposition FROM toi WHERE tid IN ({ids})", lower=True)
+            _tap_query(NEA_TAP, f"SELECT tid, toi, tfopwg_disp FROM toi WHERE tid IN ({ids})", lower=True)
         ):
             out["toi"].append(
-                {"tic": int(row["tid"]), "toi": row.get("toi"), "disposition": row.get("disposition")}
+                {"tic": int(row["tid"]), "toi": row.get("toi"), "disposition": row.get("tfopwg_disp")}
             )
     except Exception as exc:  # noqa: BLE001 - record, don't crash the batch
         out["errors"].append(f"TOI query failed: {exc}")
     try:
+        # tic_id is VARCHAR in the ps table: unquoted numbers raise
+        # ORA-01722 (invalid number), so quote the IDs.
+        quoted = ",".join(f"'{int(t)}'" for t in tics)
         for row in _parse_csv(
-            _tap_query(NEA_TAP, f"SELECT tic_id FROM ps WHERE tic_id IN ({ids})", lower=True)
+            _tap_query(NEA_TAP, f"SELECT tic_id FROM ps WHERE tic_id IN ({quoted})", lower=True)
         ):
             out["confirmed"].append({"tic": int(row["tic_id"])})
     except Exception as exc:  # noqa: BLE001
