@@ -711,11 +711,16 @@ def write_dashboard_data(root=PROJECT_ROOT, summary=None):
     for a in alerts:
         b = dict(a)
         plot = a.get("fold_plot") or ""
-        if plot.startswith("plots/"):
-            b["fold_plot"] = plot
-        elif "/" in plot:
-            b["fold_plot"] = "plots/%s/%s" % (
-                a.get("run_id", ""), plot.rsplit("/", 1)[-1])
+        if plot:
+            # Always normalize to plots/<run-id>/<basename>: a stored
+            # "plots/<file>.png" has no run-id dir, so keeping it as-is
+            # (the old first branch) 404s on the site.
+            run_id = a.get("run_id", "")
+            if run_id:
+                b["fold_plot"] = "plots/%s/%s" % (
+                    run_id, plot.rsplit("/", 1)[-1])
+            elif plot.startswith("plots/"):
+                b["fold_plot"] = plot
         dash_alerts.append(b)
     data = {
         "generated": utcnow_iso(),
