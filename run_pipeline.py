@@ -35,11 +35,13 @@ from planet_hunt.pipeline import (
     ensure_queue,
     find_other_runs,
     load_status,
+    publish_dashboard,
     refill_queue,
     release_lock,
     run_batch,
     save_status,
     utcnow_iso,
+    write_dashboard_data,
 )
 
 
@@ -92,6 +94,7 @@ def main():
                 print("Queue at %d stars; no refill needed" % len(queue),
                       flush=True)
         if args.refill_only:
+            write_dashboard_data()
             status = load_status()
             status["current_state"] = "idle"
             status["last_run_finished"] = utcnow_iso()
@@ -107,6 +110,13 @@ def main():
         status["runs_completed"] = status.get("runs_completed", 0) + 1
         status["last_run"] = summary
         save_status(status)
+        if not args.dry_run:
+            ok, msg = publish_dashboard()
+            print("Dashboard publish: %s" % msg, flush=True)
+            if not ok:
+                status = load_status()
+                status["last_error"] = "dashboard publish failed: %s" % msg
+                save_status(status)
         print("PIPELINE RUN DONE (%.1f min)"
               % ((time.time() - started) / 60.0), flush=True)
         print(json.dumps(summary, indent=2), flush=True)
