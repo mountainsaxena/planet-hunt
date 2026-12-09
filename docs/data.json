@@ -1,1 +1,307 @@
-{"alerts":[],"generated":"2026-12-08T18:00:00","latest_batch":{"n_new_alerts":0,"n_ok":100,"n_targets":100,"n_vetted":7,"new_alert_tics":[],"note":"Test 1 pilot (manual run, before the autonomous pipeline). 5 of the 12 passes were geometrically implausible; vetting of the 7 plausible ones gave 0 survivors. The autonomous pipeline takes over from here.","run_id":"test1-pilot","total_elapsed_min":56.7,"verdict_counts":{"likely_eb":36,"noise":7,"pass":12,"suspect":19,"watch":26},"vetting_verdicts":{"KEEP":0,"REJECT":5,"UNCERTAIN":2}},"method":{"note":"Validated Test 0 pipeline: per-sector BLS, MAD clip, odd/even test; dwarf-only targets; section 5 vetting. A run with no ping-worthy candidate is a normal pass.","repo":"https://github.com/mountainsaxena/planet-hunt"},"queue_depth":0,"recent_candidates":[{"combined_snr":111.6,"depth_ppm":1874,"duration_hours":3.84,"fold_plot":"plots/test1/tic_380132439_fold.png","n_sectors":8,"note":"Geometrically implausible (duration/period 0.16): stellar modulation, not a planet.","odd_even_ratio":1.09,"per_sector_depth_ratio":1.61,"period_days":0.9726,"tic":380132439,"verdict":"pass","vetting_verdict":""},{"combined_snr":49.1,"depth_ppm":846,"duration_hours":3.84,"fold_plot":"plots/test1/tic_327005210_fold.png","n_sectors":9,"note":"Geometrically implausible (duration/period 0.24): stellar modulation, not a planet.","odd_even_ratio":1.15,"per_sector_depth_ratio":1.56,"period_days":0.6573,"tic":327005210,"verdict":"pass","vetting_verdict":""},{"combined_snr":41.8,"depth_ppm":4669,"duration_hours":1.92,"fold_plot":"plots/test1/tic_238487061_fold.png","n_sectors":5,"note":"Vetting UNCERTAIN: V-shaped fold, crowded aperture, grazing duration, one sector shows a 3.7-sigma secondary. Needs a centroid/neighbour check. Not ping-worthy: marginal secondary eclipse.","odd_even_ratio":1.02,"per_sector_depth_ratio":1.23,"period_days":2.5196,"tic":238487061,"verdict":"pass","vetting_verdict":"UNCERTAIN"},{"combined_snr":36.3,"depth_ppm":480,"duration_hours":1.92,"fold_plot":"plots/test1/tic_346927081_fold.png","n_sectors":9,"note":"Vetting REJECT: giant host (R 17.9 R_sun); implied planet radius 42.8 R_earth.","odd_even_ratio":1.86,"per_sector_depth_ratio":1.34,"period_days":0.7631,"tic":346927081,"verdict":"pass","vetting_verdict":"REJECT"},{"combined_snr":34.2,"depth_ppm":1521,"duration_hours":3.84,"fold_plot":"plots/test1/tic_238454182_fold.png","n_sectors":5,"note":"Geometrically implausible (duration/period 0.18): stellar modulation, not a planet.","odd_even_ratio":1.7,"per_sector_depth_ratio":1.7,"period_days":0.8808,"tic":238454182,"verdict":"pass","vetting_verdict":""},{"combined_snr":33.0,"depth_ppm":508,"duration_hours":3.84,"fold_plot":"plots/test1/tic_119393260_fold.png","n_sectors":5,"note":"Geometrically implausible (duration/period 0.28): stellar modulation, not a planet.","odd_even_ratio":1.02,"per_sector_depth_ratio":1.75,"period_days":0.5707,"tic":119393260,"verdict":"pass","vetting_verdict":""},{"combined_snr":32.1,"depth_ppm":3717,"duration_hours":0.96,"fold_plot":"plots/test1/tic_324842897_fold.png","n_sectors":7,"note":"Vetting REJECT: giant host (R 91.9 R_sun); implied planet radius 612 R_earth. Also fails the non-repeating-transit check.","odd_even_ratio":1.16,"per_sector_depth_ratio":1.63,"period_days":7.7129,"tic":324842897,"verdict":"pass","vetting_verdict":"REJECT"},{"combined_snr":23.9,"depth_ppm":247,"duration_hours":3.84,"fold_plot":"plots/test1/tic_322573930_fold.png","n_sectors":4,"note":"Geometrically implausible (duration/period 0.31): stellar modulation, not a planet.","odd_even_ratio":1.41,"per_sector_depth_ratio":1.74,"period_days":0.5109,"tic":322573930,"verdict":"pass","vetting_verdict":""},{"combined_snr":22.2,"depth_ppm":849,"duration_hours":0.96,"fold_plot":"plots/test1/tic_238560388_fold.png","n_sectors":5,"note":"Vetting REJECT: giant host (R 8.0 R_sun, Teff 9746 K); implied planet radius 25.6 R_earth. The cleanest pilot numbers were on a giant.","odd_even_ratio":1.01,"per_sector_depth_ratio":1.12,"period_days":0.5981,"tic":238560388,"verdict":"pass","vetting_verdict":"REJECT"},{"combined_snr":21.0,"depth_ppm":2890,"duration_hours":0.96,"fold_plot":"plots/test1/tic_114684259_fold.png","n_sectors":5,"note":"Vetting UNCERTAIN: noisy fold, aperture dominated by neighbours (contratio 1.09), grazing duration. Needs a centroid/neighbour check. Not ping-worthy: crowded aperture.","odd_even_ratio":1.73,"per_sector_depth_ratio":1.24,"period_days":7.0892,"tic":114684259,"verdict":"pass","vetting_verdict":"UNCERTAIN"}],"runs_completed":0,"site":"planet-hunt autonomous pipeline","stars_searched_total":100,"status":{"current_state":"idle","last_error":null,"last_run_finished":"2026-12-08T17:45:00","last_run_started":null,"queue_depth":0}}
+{
+  "generated": "2026-12-08T21:40:20",
+  "site": "planet-hunt autonomous pipeline",
+  "status": {
+    "current_state": "running",
+    "last_run_started": "2026-12-08T19:58:39",
+    "last_run_finished": "2026-12-08T18:14:48",
+    "queue_depth": 200,
+    "last_error": null
+  },
+  "queue_depth": 200,
+  "stars_searched_total": 201,
+  "runs_completed": 2,
+  "latest_batch": {
+    "run_id": "2026-12-08T1958",
+    "n_targets": 200,
+    "n_ok": 196,
+    "verdict_counts": {
+      "suspect": 44,
+      "pass": 11,
+      "watch": 39,
+      "noise": 42,
+      "likely_eb": 60,
+      "fetch_failed": 4
+    },
+    "n_vetted": 10,
+    "vetting_verdicts": {
+      "KEEP": 0,
+      "REJECT": 6,
+      "UNCERTAIN": 4
+    },
+    "n_new_alerts": 2,
+    "new_alert_tics": [
+      121062475,
+      186762280
+    ],
+    "total_elapsed_min": 101.65674648682277,
+    "plots": [
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/plots/tic_190387071_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/plots/tic_188467794_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/plots/tic_195149014_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/plots/tic_7909484_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/plots/tic_152361819_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/plots/tic_194686170_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/plots/tic_121062475_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/plots/tic_186762280_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/plots/tic_186598914_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/plots/tic_328226479_fold.png"
+    ],
+    "candidates_json": "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-08T1958/candidates.json"
+  },
+  "alerts": [
+    {
+      "tic": 121062475,
+      "period_days": 5.858231021832678,
+      "depth_ppm": 1699.5984538062933,
+      "duration_hours": 3.84,
+      "combined_snr": 21.867157320433765,
+      "sectors": [
+        11,
+        38,
+        65,
+        102,
+        103
+      ],
+      "n_sectors": 5,
+      "vetting_verdict": "UNCERTAIN",
+      "vetting_reasons": [
+        "per-transit depths too noisy to judge individually (median SE 320 ppm vs median depth 512 ppm)",
+        "ramp(s) in raw transit windows",
+        "crowded aperture (contratio 0.27)"
+      ],
+      "implied_radius_rearth": 5.697109130301518,
+      "odd_even_ratio": 1.170990410352047,
+      "per_sector_depth_ratio": 1.07337928080662,
+      "fold_plot": "plots/tic_121062475_fold.png",
+      "first_seen": "2026-12-08",
+      "run_id": "2026-12-08T1958",
+      "why_ping_worthy": "UNCERTAIN with strong numbers (SNR 21.9, depth 1700 ppm, depth ratio 1.07, no secondary, Rp 5.7 R_earth)"
+    },
+    {
+      "tic": 186762280,
+      "period_days": 9.014329112708605,
+      "depth_ppm": 1835.3158362852369,
+      "duration_hours": 3.84,
+      "combined_snr": 20.044647565460046,
+      "sectors": [
+        18,
+        58,
+        85
+      ],
+      "n_sectors": 3,
+      "vetting_verdict": "UNCERTAIN",
+      "vetting_reasons": [
+        "fold shape ambiguous (no detail)",
+        "ramp(s) in raw transit windows",
+        "crowded aperture (contratio 0.12)"
+      ],
+      "implied_radius_rearth": 5.041219738140551,
+      "odd_even_ratio": 1.88034802887094,
+      "per_sector_depth_ratio": 1.1199377507296033,
+      "fold_plot": "plots/tic_186762280_fold.png",
+      "first_seen": "2026-12-08",
+      "run_id": "2026-12-08T1958",
+      "why_ping_worthy": "UNCERTAIN with strong numbers (SNR 20.0, depth 1835 ppm, depth ratio 1.12, no secondary, Rp 5.0 R_earth)"
+    }
+  ],
+  "recent_candidates": [
+    {
+      "tic": 190387071,
+      "period_days": 6.724586616835651,
+      "depth_ppm": 3272.6265634953697,
+      "duration_hours": 3.84,
+      "combined_snr": 76.20570980458768,
+      "n_sectors": 4,
+      "sectors": [
+        8,
+        9,
+        62,
+        89
+      ],
+      "verdict": "pass",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.5678254003843026,
+      "per_sector_depth_ratio": 1.1109943949885592,
+      "fold_plot": "plots/2026-12-08T1958/tic_190387071_fold.png"
+    },
+    {
+      "tic": 188467794,
+      "period_days": 1.4278869352555466,
+      "depth_ppm": 1753.2774655904764,
+      "duration_hours": 3.84,
+      "combined_snr": 46.511736840735054,
+      "n_sectors": 2,
+      "sectors": [
+        21,
+        47
+      ],
+      "verdict": "pass",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.1738818852954007,
+      "per_sector_depth_ratio": 1.367318648637221,
+      "fold_plot": "plots/2026-12-08T1958/tic_188467794_fold.png"
+    },
+    {
+      "tic": 195149014,
+      "period_days": 0.596997054710964,
+      "depth_ppm": 137.43496203954373,
+      "duration_hours": 0.96,
+      "combined_snr": 27.244318585754765,
+      "n_sectors": 7,
+      "sectors": [
+        15,
+        41,
+        55,
+        56,
+        75,
+        76,
+        82
+      ],
+      "verdict": "pass",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.2069688175015865,
+      "per_sector_depth_ratio": 1.3057524218415515,
+      "fold_plot": "plots/2026-12-08T1958/tic_195149014_fold.png"
+    },
+    {
+      "tic": 7909484,
+      "period_days": 4.356879374922264,
+      "depth_ppm": 653.2078802824363,
+      "duration_hours": 3.84,
+      "combined_snr": 26.955755406262497,
+      "n_sectors": 5,
+      "sectors": [
+        8,
+        34,
+        61,
+        88,
+        99
+      ],
+      "verdict": "pass",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.3617481728667606,
+      "per_sector_depth_ratio": 1.4537119099517775,
+      "fold_plot": "plots/2026-12-08T1958/tic_7909484_fold.png"
+    },
+    {
+      "tic": 152361819,
+      "period_days": 8.429791314848515,
+      "depth_ppm": 1880.3852127020223,
+      "duration_hours": 3.84,
+      "combined_snr": 26.913608104628786,
+      "n_sectors": 5,
+      "sectors": [
+        3,
+        4,
+        30,
+        31,
+        97
+      ],
+      "verdict": "pass",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.041028512073744,
+      "per_sector_depth_ratio": 1.3690155022469868,
+      "fold_plot": "plots/2026-12-08T1958/tic_152361819_fold.png"
+    },
+    {
+      "tic": 194686170,
+      "period_days": 1.2115790912901145,
+      "depth_ppm": 817.9481757479522,
+      "duration_hours": 3.84,
+      "combined_snr": 23.617504996153095,
+      "n_sectors": 7,
+      "sectors": [
+        15,
+        41,
+        55,
+        56,
+        75,
+        76,
+        82
+      ],
+      "verdict": "pass",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.581719128799908,
+      "per_sector_depth_ratio": 1.006216234019255,
+      "fold_plot": "plots/2026-12-08T1958/tic_194686170_fold.png"
+    },
+    {
+      "tic": 121062475,
+      "period_days": 5.858231021832678,
+      "depth_ppm": 1699.5984538062933,
+      "duration_hours": 3.84,
+      "combined_snr": 21.867157320433765,
+      "n_sectors": 5,
+      "sectors": [
+        11,
+        38,
+        65,
+        102,
+        103
+      ],
+      "verdict": "pass",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.170990410352047,
+      "per_sector_depth_ratio": 1.07337928080662,
+      "fold_plot": "plots/2026-12-08T1958/tic_121062475_fold.png"
+    },
+    {
+      "tic": 186762280,
+      "period_days": 9.014329112708605,
+      "depth_ppm": 1835.3158362852369,
+      "duration_hours": 3.84,
+      "combined_snr": 20.044647565460046,
+      "n_sectors": 3,
+      "sectors": [
+        18,
+        58,
+        85
+      ],
+      "verdict": "pass",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.88034802887094,
+      "per_sector_depth_ratio": 1.1199377507296033,
+      "fold_plot": "plots/2026-12-08T1958/tic_186762280_fold.png"
+    },
+    {
+      "tic": 186598914,
+      "period_days": 6.1364261823480115,
+      "depth_ppm": 917.1666978689046,
+      "duration_hours": 3.84,
+      "combined_snr": 18.40666178513353,
+      "n_sectors": 3,
+      "sectors": [
+        18,
+        58,
+        85
+      ],
+      "verdict": "pass",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.2176674441245425,
+      "per_sector_depth_ratio": 1.280456260895959,
+      "fold_plot": "plots/2026-12-08T1958/tic_186598914_fold.png"
+    },
+    {
+      "tic": 328226479,
+      "period_days": 6.121602339632983,
+      "depth_ppm": 1484.774365613592,
+      "duration_hours": 3.84,
+      "combined_snr": 14.569025973284159,
+      "n_sectors": 2,
+      "sectors": [
+        4,
+        31
+      ],
+      "verdict": "pass",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.4399087188719195,
+      "per_sector_depth_ratio": 1.0786243560801414,
+      "fold_plot": "plots/2026-12-08T1958/tic_328226479_fold.png"
+    }
+  ],
+  "method": {
+    "note": "Validated Test 0 pipeline: per-sector BLS, MAD clip, odd/even test; dwarf-only targets; section 5 vetting. A run with no ping-worthy candidate is a normal pass.",
+    "repo": "https://github.com/mountainsaxena/planet-hunt"
+  }
+}
