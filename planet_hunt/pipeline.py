@@ -146,36 +146,42 @@ def utcnow_iso():
 # Exclusions
 # ---------------------------------------------------------------------------
 
-def load_excluded_tics(root=PROJECT_ROOT):
-    """TICs that must never enter the queue: pilot/Test 1/Test 2 target
-    lists, anything already searched, and anything already queued."""
+def _tics_from_csv(path):
+    out = set()
+    for row in load_csv_rows(path):
+        try:
+            out.add(int(row["tic"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def load_runtime_exclusions(root=PROJECT_ROOT):
+    """TICs the batch must skip at run time: the pilot/Test 1/Test 2
+    target lists and the searched ledger. NOTE: this deliberately does
+    NOT include the live queue itself -- every queued star is in the
+    queue by construction, so including it would drop the whole batch
+    (found the hard way in the first dry run)."""
     root = Path(root)
     excluded = set()
     for name in (
         "pilot_100.csv", "pilot_100_random.csv", "vetted_20.csv",
         "rerun_12.csv", "retry_234299464.csv", "smoke_2.csv",
     ):
-        for row in load_csv_rows(root / "targets" / name):
-            try:
-                excluded.add(int(row["tic"]))
-            except (KeyError, TypeError, ValueError):
-                continue
+        excluded |= _tics_from_csv(root / "targets" / name)
     for path in sorted((root / "targets").glob("test2_*.csv")):
-        for row in load_csv_rows(path):
-            try:
-                excluded.add(int(row["tic"]))
-            except (KeyError, TypeError, ValueError):
-                continue
-    for row in load_csv_rows(root / "targets" / "searched.csv"):
-        try:
-            excluded.add(int(row["tic"]))
-        except (KeyError, TypeError, ValueError):
-            continue
-    for row in load_csv_rows(root / "targets" / "queue.csv"):
-        try:
-            excluded.add(int(row["tic"]))
-        except (KeyError, TypeError, ValueError):
-            continue
+        excluded |= _tics_from_csv(path)
+    excluded |= _tics_from_csv(root / "targets" / "searched.csv")
+    return excluded
+
+
+def load_excluded_tics(root=PROJECT_ROOT):
+    """TICs that must never enter the queue: the runtime exclusions
+    above, plus anything already queued (refill must not re-add a star
+    that is already waiting)."""
+    root = Path(root)
+    excluded = load_runtime_exclusions(root)
+    excluded |= _tics_from_csv(root / "targets" / "queue.csv")
     return excluded
 
 
@@ -827,7 +833,7 @@ def run_batch(root=PROJECT_ROOT, limit=BATCH_SIZE, run_id=None,
         tmag = float(row["tmag"])
         # Re-check exclusions at run time: a Test 2 target list may have
         # appeared since this star was queued.
-        if tic in load_excluded_tics(root):
+        if tic in load_runtime_exclusions(root):
             print("[%d] TIC %d: now excluded; dropping from queue"
                   % (n_done + 1, tic), flush=True)
             save_csv_atomic(QUEUE_PATH, queue[1:], QUEUE_FIELDS)
