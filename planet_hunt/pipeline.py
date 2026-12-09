@@ -941,7 +941,9 @@ def run_batch(root=PROJECT_ROOT, limit=BATCH_SIZE, run_id=None,
                 alerts.append(alert)
                 alert_tics.add(tic)
                 new_alerts.append(alert)
-        save_alerts(alerts)
+    # Always persist alerts.json, even when nothing was vetted: the
+    # watcher reads this file, and it must exist after every run.
+    save_alerts(alerts)
 
     # Ranked table + top-10 plots, as in Test 1.
     ranked = sorted(results, key=rank_key)
