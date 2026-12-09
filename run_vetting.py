@@ -257,6 +257,14 @@ def vet_candidate(tic, pilot_rec, catalog, root, plots_dir):
             out["transit_summary"]["even_median_ppm"] = float(np.median(even))
     print(f"  transits: {out.get('transit_summary', {})}", flush=True)
 
+    # Shallow-transit check against each sector's own pilot depth.
+    sector_depths = {
+        row["sector"]: row["depth_ppm"]
+        for row in pilot_rec.get("per_sector", [])
+        if row.get("depth_ppm")
+    }
+    out["shallow_transits"] = vet.shallow_transit_check(transits, sector_depths)
+
     # Stellar parameters and implied planet size.
     try:
         stellar = vet.stellar_params(tic)
@@ -314,15 +322,17 @@ def write_report(results, catalog, out_dir):
              "Section 5 vetting of the 7 geometrically plausible Test 1 passes. "
              "A survivor is a candidate for further follow-up, never a discovery.",
              "",
-             "Second run (v2). The first run had three bugs, all fixed here: "
-             "the sector phase offset used fixed 50-bin folds that dilute "
-             "short transits at long periods; the TIC catalog reply is a "
-             "VOTable, not CSV, so stellar parameters came back empty; and "
-             "the NASA Exoplanet Archive TAP rejects uppercase parameter "
-             "names, so the TOI/confirmed re-check errored. The "
-             "missing-transit test is now noise-aware (a transit only counts "
-             "as missing if its own error bar is small enough to tell), and "
-             "a V-shaped fold now needs the triangle to actually fit better.",
+             "Final run. Earlier runs found and fixed four bugs in the vetting "
+             "code itself: the sector phase offset used fixed 50-bin folds "
+             "that dilute short transits at long periods; the TIC catalog "
+             "reply is a VOTable, not CSV; the NASA Exoplanet Archive TAP "
+             "rejects uppercase parameter names and the TOI table has no "
+             "'disposition' column (it is tfopwg_disp) while ps.tic_id is "
+             "VARCHAR; and per-transit re-centring picked the single deepest "
+             "point, which is a noise outlier for shallow transits. The "
+             "missing-transit test is noise-aware, a V-shaped fold needs the "
+             "triangle to actually fit better, and the shallow-transit test "
+             "compares each transit with its own sector's depth.",
              "", "## Summary", "",
              "| TIC | P (d) | Depth (ppm) | Shape | Secondary | Transits | Rp (R_earth) | Verdict |",
              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
@@ -379,6 +389,11 @@ def write_report(results, catalog, out_dir):
             f"std {ts.get('depth_std_ppm')} ppm, naive missing count {ts.get('n_missing')}, "
             f"flares {ts.get('n_flare')}, ramps {ts.get('n_ramp')}; "
             f"odd median {ts.get('odd_median_ppm')} ppm, even median {ts.get('even_median_ppm')} ppm."
+        )
+        sh = r.get("shallow_transits") or {}
+        lines.append(
+            f"Shallow transits vs own sector depth: {sh.get('n_shallow')} of "
+            f"{sh.get('n_well_measured')} well-measured transits >3 sigma shallow."
         )
         st = r.get("stellar") or {}
         lines.append(

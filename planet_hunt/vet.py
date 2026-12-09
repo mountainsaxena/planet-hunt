@@ -420,6 +420,41 @@ def per_transit_check(collection, period, duration_days):
     return results
 
 
+def shallow_transit_check(transits, sector_depths):
+    """Transits that are far shallower than their own sector's pilot depth.
+
+    A planet repeats at the same depth every orbit; a spotted rotating
+    star's dip comes and goes as spots evolve. Counts well-measured
+    transits (SE < half the sector depth) that sit >3 sigma below their
+    own sector's depth -- the sector comparison matters, because depth
+    differences *between* sectors can be a pipeline/aperture effect
+    (e.g. TIC 238487061's TESS-SPOC sector 45), while differences
+    *within* a sector cannot be.
+    """
+    from collections import defaultdict
+
+    by_sector = defaultdict(list)
+    for t in transits:
+        if t.get("depth_se_ppm") and t["sector"] in sector_depths:
+            by_sector[t["sector"]].append(t)
+    total = 0
+    shallow = 0
+    for sector, ts in by_sector.items():
+        sd = sector_depths[sector]
+        if not sd or sd <= 0:
+            continue
+        for t in ts:
+            if t["depth_se_ppm"] < 0.5 * sd:
+                total += 1
+                if t["depth_ppm"] + 3.0 * t["depth_se_ppm"] < sd:
+                    shallow += 1
+    return {
+        "n_well_measured": total,
+        "n_shallow": shallow,
+        "fraction": (shallow / total) if total else None,
+    }
+
+
 def decide(checks):
     """Verdict from the vetting checks. Returns (verdict, reasons list).
 
@@ -469,6 +504,12 @@ def decide(checks):
 
     transits = checks.get("transits", [])
     measured = [t for t in transits if t.get("depth_ppm") is not None]
+    sh = checks.get("shallow_transits", {})
+    if sh.get("n_shallow", 0) >= 3 and sh.get("fraction") is not None and sh["fraction"] >= 0.4:
+        fails.append(
+            f"{sh['n_shallow']} of {sh['n_well_measured']} well-measured transits are >3 sigma "
+            f"shallower than their own sector's depth -- the dip does not repeat every orbit"
+        )
     if measured:
         depths = np.array([t["depth_ppm"] for t in measured])
         med = float(np.median(depths))
