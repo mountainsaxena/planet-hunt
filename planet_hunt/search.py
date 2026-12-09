@@ -11,7 +11,20 @@ def clean_and_flatten(lc, window_length=401, sigma=5.0):
     compared with a ~2 h transit, so the transit survives flattening.
     Returns a flattened LightCurve with flux ~1 outside transits.
     """
-    lc = lc.remove_nans().remove_outliers(sigma=sigma)
+    lc = lc.remove_nans()
+    # A sector whose usable data is nearly all NaN (QLP sector 10 of TIC
+    # 380121738) is unusable for a transit search and must be skipped,
+    # not allowed to crash the star. Also guards lightkurve's
+    # remove_outliers, which fails with a scalar-mask error
+    # ("Illegal type <class 'numpy.bool_'>") on a degenerate curve.
+    if len(lc) < 50:
+        raise ValueError(f"only {len(lc)} points after removing NaNs (need >= 50)")
+    try:
+        lc = lc.remove_outliers(sigma=sigma)
+    except ValueError as exc:
+        raise ValueError(f"remove_outliers failed on a degenerate light curve: {exc}")
+    if len(lc) < 50:
+        raise ValueError(f"only {len(lc)} points after outlier clipping (need >= 50)")
     flat = lc.flatten(window_length=window_length)
     # Robust MAD clip after flattening: a small fraction of points (orbit
     # edges, scattered light) can sit many MADs out and dominate BLS, while
@@ -71,6 +84,26 @@ def bin_for_search(flat_lc, bin_minutes=10.0):
     return safe.bin(time_bin_size=bin_minutes * u.min)
 
 
+def _clean_arrays(time, flux, flux_err, min_points=50):
+    """Drop points unusable by BLS: non-finite time/flux, or a flux error
+    that is non-finite or <= 0.
+
+    QLP light curves can carry flux errors that are all NaN (sectors 102
+    and 103 of TIC 307052077) or zero; astropy BLS divides by dy**2, so a
+    zero error makes the whole sector's power -inf and poisons the summed
+    power (10 pilot stars came back with period NaN and combined SNR -inf
+    before this fix). Raises ValueError if too few usable points remain.
+    """
+    finite = np.isfinite(time) & np.isfinite(flux)
+    if flux_err is not None:
+        finite &= np.isfinite(flux_err) & (flux_err > 0)
+    time, flux = time[finite], flux[finite]
+    flux_err = flux_err[finite] if flux_err is not None else None
+    if len(time) < min_points:
+        raise ValueError(f"only {len(time)} usable points (need >= {min_points})")
+    return time, flux, flux_err
+
+
 def run_bls(lc, period_min=0.5, period_max=10.0,
             durations=(0.03, 0.05, 0.08, 0.12, 0.2)):
     """Run BLS over a period grid. Returns the astropy BLS results object.
@@ -82,12 +115,9 @@ def run_bls(lc, period_min=0.5, period_max=10.0,
     flux = lc.flux.value
     flux_err = lc.flux_err.value if lc.flux_err is not None else None
     # BLS cannot handle NaNs (binning leaves empty bins, e.g. across the
-    # TESS downlink gap); drop non-finite points here so every caller is safe.
-    finite = np.isfinite(time) & np.isfinite(flux)
-    if flux_err is not None:
-        finite &= np.isfinite(flux_err)
-    time, flux = time[finite], flux[finite]
-    flux_err = flux_err[finite] if flux_err is not None else None
+    # TESS downlink gap) or zero errors (see _clean_arrays); drop those
+    # points here so every caller is safe.
+    time, flux, flux_err = _clean_arrays(time, flux, flux_err)
     bls = BoxLeastSquares(time, flux, dy=flux_err)
     return bls.autopower(
         duration=durations,
@@ -106,6 +136,9 @@ def _as_float(x):
 
 def best_result(results):
     """Return a dict for the highest-SNR BLS peak."""
+    power = np.asarray(results.power, dtype=float)
+    if not np.isfinite(power).any():
+        raise ValueError("BLS power is not finite (no usable signal)")
     i = int(np.argmax(results.power))
     depth = _as_float(results.depth[i])  # fractional depth
     duration_days = _as_float(results.duration[i])
@@ -126,19 +159,24 @@ def combined_bls_power(binned_lcs, period_grid, durations=(0.03, 0.05, 0.08, 0.1
     Summing across sectors stacks the evidence without requiring the transit
     ephemeris to stay coherent across years of data. Returns
     (period_grid, combined_power, per_sector_powers).
+
+    A sector that yields no usable BLS power (too few clean points, or a
+    degenerate error column) contributes zeros -- neutral evidence -- so
+    one bad sector cannot veto the others by dragging the sum to -inf.
+    Raises RuntimeError if no sector yields usable power.
     """
     per_sector = []
+    n_usable = 0
     for lc in binned_lcs:
         time = lc.time.value
         flux = lc.flux.value
         flux_err = lc.flux_err.value if lc.flux_err is not None else None
-        finite = np.isfinite(time) & np.isfinite(flux)
-        if flux_err is not None:
-            finite &= np.isfinite(flux_err)
-        bls = BoxLeastSquares(
-            time[finite], flux[finite],
-            dy=flux_err[finite] if flux_err is not None else None,
-        )
+        try:
+            time, flux, flux_err = _clean_arrays(time, flux, flux_err)
+        except ValueError:
+            per_sector.append(np.zeros(len(period_grid)))
+            continue
+        bls = BoxLeastSquares(time, flux, dy=flux_err)
         best_over_dur = None
         for dur in durations:
             res = bls.power(period_grid, dur, objective="snr")
@@ -149,7 +187,16 @@ def combined_bls_power(binned_lcs, period_grid, durations=(0.03, 0.05, 0.08, 0.1
                 p = p.max(axis=1)
             elif p.size != len(period_grid):
                 p = p.reshape(len(period_grid), -1).max(axis=1)
+            # Neutralise non-finite power (NaN/-inf from a degenerate fit)
+            # so one bad duration cannot poison the max or the sum.
+            p = np.nan_to_num(p, nan=0.0, posinf=0.0, neginf=0.0)
             best_over_dur = p if best_over_dur is None else np.maximum(best_over_dur, p)
+        if best_over_dur is None or not np.isfinite(best_over_dur).any():
+            per_sector.append(np.zeros(len(period_grid)))
+            continue
+        n_usable += 1
         per_sector.append(best_over_dur)
+    if n_usable == 0:
+        raise RuntimeError("no sector produced usable BLS power")
     combined = np.sum(per_sector, axis=0)
     return period_grid, combined, per_sector
