@@ -352,10 +352,24 @@ def per_transit_check(collection, period, duration_days):
             centre = offset + k * period
             if centre < tmin or centre > tmax:
                 continue
-            # Re-centre on the local flattened minimum.
-            m = np.abs(t_f - centre) < 0.3 * duration_days
-            if m.sum() >= 3:
-                centre = float(t_f[m][np.argmin(f_f[m])])
+            # Re-centre with a matched box slide, not the single deepest
+            # point: for a shallow transit the deepest single point is
+            # usually a noise outlier, and it drags the window off the
+            # real transit (in run 2 this diluted TIC 246904264's
+            # per-transit depths from ~478 ppm to a 54 ppm median).
+            search = np.abs(t_f - centre) < 0.5 * duration_days
+            if search.sum() >= 5:
+                tt = t_f[search]
+                ff = f_f[search]
+                best_c = centre
+                best_m = np.inf
+                for off in np.arange(-0.5, 0.5 + 1e-9, 0.125) * duration_days:
+                    m2 = np.abs(tt - (centre + off)) < duration_days / 2.0
+                    if m2.sum() >= 3:
+                        val = float(np.median(ff[m2]))
+                        if val < best_m:
+                            best_m, best_c = val, float(centre + off)
+                centre = best_c
             inw = np.abs(t_f - centre) < duration_days / 2.0
             outw = (np.abs(t_f - centre) > duration_days) & (np.abs(t_f - centre) < 1.0)
             if inw.sum() < 3 or outw.sum() < 10:
