@@ -1,0 +1,128 @@
+"""Nightly planet-hunt runner (also the manual-run entry point).
+
+Usage (on the Mini):
+    python run_pipeline.py [--limit N] [--dry-run] [--refill-only]
+                          [--no-refill] [--force]
+
+  --limit N     search at most N queued stars (default: BATCH_SIZE = 200)
+  --dry-run     prove the full loop on 5 queued stars, then stop
+  --refill-only only top up the queue, do not search
+  --no-refill   skip the queue refill even if the queue is low
+  --force       run even if another planet-hunt process is active
+                (dry runs only -- the scheduled run never forces)
+
+The runner is guarded by a lock file (runs/pipeline/.lock) and by a
+check for other planet-hunt processes: if a run is already in progress
+when the schedule fires, this run exits gracefully without touching
+any state. Status lives in runs/pipeline/status.json; ping-worthy
+candidates in runs/pipeline/alerts.json.
+"""
+
+import argparse
+import json
+import sys
+import time
+import traceback
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from planet_hunt.pipeline import (
+    BATCH_SIZE,
+    QUEUE_REFILL_THRESHOLD,
+    acquire_lock,
+    ensure_queue,
+    find_other_runs,
+    load_status,
+    refill_queue,
+    release_lock,
+    run_batch,
+    save_status,
+    utcnow_iso,
+)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Autonomous planet-hunt run")
+    parser.add_argument("--limit", type=int, default=BATCH_SIZE)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--refill-only", action="store_true")
+    parser.add_argument("--no-refill", action="store_true")
+    parser.add_argument("--force", action="store_true")
+    args = parser.parse_args()
+
+    limit = 5 if args.dry_run else args.limit
+    if args.dry_run:
+        args.force = True  # a 5-star proof run is small; log the override
+
+    if not acquire_lock():
+        print("Another pipeline run holds the lock; skipping gracefully.",
+              flush=True)
+        return 2
+    try:
+        others = find_other_runs()
+        if others and not args.force:
+            print("Another planet-hunt run is active; skipping gracefully:",
+                  flush=True)
+            for line in others:
+                print("  " + line, flush=True)
+            return 3
+        if others:
+            print("WARNING: forcing a run while these are active:",
+                  flush=True)
+            for line in others:
+                print("  " + line, flush=True)
+
+        ensure_queue()
+        status = load_status()
+        status["current_state"] = "running"
+        status["last_run_started"] = utcnow_iso()
+        status["last_error"] = None
+        save_status(status)
+        started = time.time()
+
+        if not args.no_refill:
+            queue = ensure_queue()
+            if len(queue) < QUEUE_REFILL_THRESHOLD:
+                print("Queue at %d stars (< %d); refilling ..."
+                      % (len(queue), QUEUE_REFILL_THRESHOLD), flush=True)
+                refill_queue()
+            else:
+                print("Queue at %d stars; no refill needed" % len(queue),
+                      flush=True)
+        if args.refill_only:
+            status = load_status()
+            status["current_state"] = "idle"
+            status["last_run_finished"] = utcnow_iso()
+            save_status(status)
+            print("Refill-only run done (%.1f min)"
+                  % ((time.time() - started) / 60.0), flush=True)
+            return 0
+
+        summary = run_batch(limit=limit)
+        status = load_status()
+        status["current_state"] = "idle"
+        status["last_run_finished"] = utcnow_iso()
+        status["runs_completed"] = status.get("runs_completed", 0) + 1
+        status["last_run"] = summary
+        save_status(status)
+        print("PIPELINE RUN DONE (%.1f min)"
+              % ((time.time() - started) / 60.0), flush=True)
+        print(json.dumps(summary, indent=2), flush=True)
+        return 0
+    except Exception:
+        status = load_status()
+        status["current_state"] = "idle"
+        status["last_error"] = traceback.format_exc()[-2000:]
+        status["last_run_finished"] = utcnow_iso()
+        save_status(status)
+        print("PIPELINE RUN FAILED:\n%s" % traceback.format_exc(),
+              flush=True)
+        return 1
+    finally:
+        release_lock()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
