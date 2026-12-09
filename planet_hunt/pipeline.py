@@ -31,6 +31,9 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 TARGETS_DIR = PROJECT_ROOT / "targets"
 RUNS_DIR = PROJECT_ROOT / "runs" / "pipeline"
+DOCS_DIR = PROJECT_ROOT / "docs"
+DASHBOARD_DATA_PATH = DOCS_DIR / "data.json"
+DASHBOARD_PLOTS_DIR = DOCS_DIR / "plots"
 QUEUE_PATH = TARGETS_DIR / "queue.csv"
 QUEUE_SEED_PATH = TARGETS_DIR / "queue_seed.csv"
 SEARCHED_PATH = TARGETS_DIR / "searched.csv"
@@ -596,6 +599,179 @@ def is_ping_worthy(vet_out, search_result):
 
 
 # ---------------------------------------------------------------------------
+# Dashboard (docs/data.json + docs/plots/) -- the public website
+# ---------------------------------------------------------------------------
+
+def _latest_run_dir(root=PROJECT_ROOT):
+    """Most recent runs/pipeline/runs/<run-id> directory, or None."""
+    base = Path(root) / "runs" / "pipeline" / "runs"
+    if not base.exists():
+        return None
+    dirs = [d for d in base.iterdir() if d.is_dir()]
+    if not dirs:
+        return None
+    return sorted(dirs)[-1]
+
+
+def write_dashboard_data(root=PROJECT_ROOT, summary=None):
+    """Rewrite docs/data.json from the live pipeline state, and copy the
+    latest run's plots into docs/plots/<run-id>/ so the GitHub Pages
+    site (which serves docs/ as its root) can show them.
+
+    data.json schema (also documented in docs/index.html):
+      generated, status (as in runs/pipeline/status.json), queue_depth,
+      stars_searched_total, runs_completed, latest_batch (the most
+      recent run summary + verdict counts), alerts (ping-worthy
+      candidates, with fold-plot paths relative to docs/), and
+      recent_candidates (top 10 of the latest run, ranked as in
+      batch.rank_key, with fold-plot paths relative to docs/).
+    """
+    import shutil
+
+    root = Path(root)
+    status = load_status()
+    alerts = load_alerts()
+    run_dir = _latest_run_dir(root)
+    latest_batch = None
+    recent = []
+    if run_dir is not None:
+        latest_batch = load_json(run_dir / "summary.json", None)
+        candidates = load_json(run_dir / "candidates.json", [])
+        if candidates:
+            from planet_hunt.batch import rank_key
+
+            ranked = sorted(candidates, key=rank_key)[:10]
+            run_id = run_dir.name
+            plots_out = DASHBOARD_PLOTS_DIR / run_id
+            plots_out.mkdir(parents=True, exist_ok=True)
+            for src in (run_dir / "plots").glob("*.png"):
+                shutil.copy2(src, plots_out / src.name)
+            for r in ranked:
+                best = r.get("best") or {}
+                plot = None
+                if r.get("status") == "ok" and best:
+                    name = "tic_%d_fold.png" % r["tic"]
+                    if (plots_out / name).exists():
+                        plot = "plots/%s/%s" % (run_id, name)
+                recent.append({
+                    "tic": r.get("tic"),
+                    "period_days": best.get("period_days"),
+                    "depth_ppm": best.get("depth_ppm"),
+                    "duration_hours": best.get("duration_hours"),
+                    "combined_snr": r.get("coarse_combined_snr"),
+                    "n_sectors": len(r.get("sectors") or []),
+                    "sectors": r.get("sectors"),
+                    "verdict": r.get("verdict", r.get("status", "")),
+                    "vetting_verdict": "",
+                    "odd_even_ratio": r.get("odd_even_ratio"),
+                    "per_sector_depth_ratio": r.get("per_sector_depth_ratio"),
+                    "fold_plot": plot,
+                })
+    # Attach vetting verdicts from the latest run's vetting, if any.
+    if run_dir is not None:
+        vetting_path = run_dir / "vetting.json"
+        if vetting_path.exists():
+            for v in load_json(vetting_path, []):
+                for row in recent:
+                    if row["tic"] == v.get("tic"):
+                        row["vetting_verdict"] = v.get("verdict", "")
+    # Alerts carry fold plots from their own run dirs; re-point them at
+    # the docs/ copies (same filenames, under docs/plots/<run-id>/).
+    dash_alerts = []
+    for a in alerts:
+        b = dict(a)
+        plot = a.get("fold_plot") or ""
+        if plot.startswith("plots/"):
+            b["fold_plot"] = plot
+        elif "/" in plot:
+            b["fold_plot"] = "plots/%s/%s" % (
+                a.get("run_id", ""), plot.rsplit("/", 1)[-1])
+        dash_alerts.append(b)
+    data = {
+        "generated": utcnow_iso(),
+        "site": "planet-hunt autonomous pipeline",
+        "status": {
+            "current_state": status.get("current_state"),
+            "last_run_started": status.get("last_run_started"),
+            "last_run_finished": status.get("last_run_finished"),
+            "queue_depth": status.get("queue_depth"),
+            "last_error": status.get("last_error"),
+        },
+        "queue_depth": status.get("queue_depth"),
+        "stars_searched_total": status.get("stars_searched_total"),
+        "runs_completed": status.get("runs_completed"),
+        "latest_batch": latest_batch,
+        "alerts": dash_alerts,
+        "recent_candidates": recent,
+        "method": {
+            "note": "Validated Test 0 pipeline: per-sector BLS, MAD clip, "
+                    "odd/even test; dwarf-only targets; section 5 vetting. "
+                    "A run with no ping-worthy candidate is a normal pass.",
+            "repo": "https://github.com/mountainsaxena/planet-hunt",
+        },
+    }
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    save_json_atomic(DASHBOARD_DATA_PATH, data)
+    print("Dashboard data written: %s (%d alerts, %d recent candidates)"
+          % (DASHBOARD_DATA_PATH, len(dash_alerts), len(recent)),
+          flush=True)
+    return data
+
+
+def publish_dashboard(root=PROJECT_ROOT, run_id=None):
+    """Commit and push the public site data for one run (docs/data.json,
+    the run's plots under docs/plots/, and the run's candidates/summary
+    JSON). Best effort: a failed publish never fails the run itself --
+    the commit stays local and the next run retries. Returns
+    (ok, message)."""
+    root = Path(root)
+    run_dir = (root / "runs" / "pipeline" / "runs" / run_id
+               if run_id else _latest_run_dir(root))
+    if run_dir is None:
+        return False, "no run directory to publish"
+
+    def git(*args, timeout=120):
+        return subprocess.run(["git"] + list(args), cwd=str(root),
+                              capture_output=True, text=True,
+                              timeout=timeout)
+
+    paths = ["docs/data.json", "docs/plots/%s" % run_dir.name]
+    for name in ("candidates.json", "summary.json"):
+        p = run_dir / name
+        if p.exists():
+            paths.append(str(p.relative_to(root)))
+    add = git("add", *paths)
+    if add.returncode != 0:
+        return False, "git add failed: %s" % add.stderr.strip()[-300:]
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return True, "nothing new to publish"
+    msg = ("Pipeline run %s: %s"
+           % (run_dir.name, (load_json(run_dir / "summary.json", {}) or {})
+              .get("verdict_counts", {})))
+    commit = git("commit", "-m", msg)
+    if commit.returncode != 0:
+        return False, "git commit failed: %s" % commit.stderr.strip()[-300:]
+    push = git("push", "origin", "main")
+    if push.returncode == 0:
+        return True, "published run %s" % run_dir.name
+    # Push failed (usually the remote moved): retry once after a rebase,
+    # but only if the working tree is otherwise clean -- never touch
+    # another agent's uncommitted work.
+    dirty = git("status", "--porcelain").stdout.strip()
+    if dirty:
+        return False, ("push failed and working tree is dirty; leaving "
+                       "the commit local to retry next run: %s"
+                       % push.stderr.strip()[-200:])
+    rebase = git("pull", "--rebase")
+    if rebase.returncode != 0:
+        return False, "pull --rebase failed: %s" % rebase.stderr.strip()[-300:]
+    push2 = git("push", "origin", "main")
+    if push2.returncode == 0:
+        return True, "published run %s (after rebase)" % run_dir.name
+    return False, "push failed after rebase: %s" % push2.stderr.strip()[-300:]
+
+
+# ---------------------------------------------------------------------------
 # The nightly batch
 # ---------------------------------------------------------------------------
 
@@ -801,4 +977,5 @@ def run_batch(root=PROJECT_ROOT, limit=BATCH_SIZE, run_id=None,
     }
     save_json_atomic(run_dir / "summary.json", summary)
     print(json.dumps(summary, indent=2), flush=True)
+    write_dashboard_data(root, summary)
     return summary
