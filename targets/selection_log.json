@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-08",
+  "toi_csv": "toi-2026-12-08.csv",
+  "toi_tics": 7841,
+  "patches": [
+    [
+      0,
+      -60
+    ],
+    [
+      0,
+      -20
+    ],
+    [
+      0,
+      20
+    ],
+    [
+      0,
+      60
+    ],
+    [
+      90,
+      -60
+    ],
+    [
+      90,
+      -20
+    ],
+    [
+      90,
+      20
+    ],
+    [
+      90,
+      60
+    ],
+    [
+      180,
+      -60
+    ],
+    [
+      180,
+      -20
+    ],
+    [
+      180,
+      20
+    ],
+    [
+      180,
+      60
+    ],
+    [
+      270,
+      -60
+    ],
+    [
+      270,
+      -20
+    ],
+    [
+      270,
+      20
+    ],
+    [
+      270,
+      60
+    ]
+  ],
+  "patch_radius_deg": 2.0,
+  "tmag_range": [
+    9.5,
+    12.0
+  ],
+  "pool_size": 31887,
+  "pool_after_toi_exclusion": 31863,
+  "sampled": 300,
+  "verified": 100,
+  "rejected_no_data_or_too_few_sectors": 11,
+  "rejected_sector_span_too_small": 27,
+  "random_seed": 42,
+  "output": "pilot_100.csv"
+}

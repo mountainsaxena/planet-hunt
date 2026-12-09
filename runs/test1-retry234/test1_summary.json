@@ -1,0 +1,16 @@
+{
+  "n_targets": 1,
+  "n_searched": 1,
+  "n_ok": 1,
+  "verdict_counts": {
+    "likely_eb": 1
+  },
+  "total_elapsed_min": 0.31783058245976764,
+  "top_10_tics": [
+    234299464
+  ],
+  "plots": [
+    "runs/test1-retry234/plots/tic_234299464_fold.png"
+  ],
+  "candidates_csv": "runs/test1-retry234/candidates.csv"
+}

@@ -1,0 +1,36 @@
+{
+  "n_targets": 12,
+  "n_searched": 12,
+  "n_ok": 11,
+  "verdict_counts": {
+    "watch": 2,
+    "suspect": 9,
+    "fetch_failed": 1
+  },
+  "total_elapsed_min": 9.94070748090744,
+  "top_10_tics": [
+    27955722,
+    375058105,
+    201254338,
+    304020651,
+    118060656,
+    307052077,
+    75609146,
+    381047711,
+    380781983,
+    303620794
+  ],
+  "plots": [
+    "runs/test1-rerun/plots/tic_27955722_fold.png",
+    "runs/test1-rerun/plots/tic_375058105_fold.png",
+    "runs/test1-rerun/plots/tic_201254338_fold.png",
+    "runs/test1-rerun/plots/tic_304020651_fold.png",
+    "runs/test1-rerun/plots/tic_118060656_fold.png",
+    "runs/test1-rerun/plots/tic_307052077_fold.png",
+    "runs/test1-rerun/plots/tic_75609146_fold.png",
+    "runs/test1-rerun/plots/tic_381047711_fold.png",
+    "runs/test1-rerun/plots/tic_380781983_fold.png",
+    "runs/test1-rerun/plots/tic_303620794_fold.png"
+  ],
+  "candidates_csv": "runs/test1-rerun/candidates.csv"
+}

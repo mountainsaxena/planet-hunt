@@ -1,0 +1,47 @@
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+Test 1: 1 targets, 0 already done
+[1/1] TIC 234299464 (Tmag 10.3164) ...
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_bkg', 'sap_flux'}
+  warnings.warn(
+Found 26 light curve(s) for TIC 234299464; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: QLP (1800.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+  -> ok verdict=likely_eb P=4.5141 d depth=3735 ppm combined_SNR=1144.1 (19s; total 0.3 min)
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_bkg', 'sap_flux'}
+  warnings.warn(
+Found 26 light curve(s) for TIC 234299464; keeping one per sector:
+  sector 1: TESS-SPOC (1800.0 s)
+  sector 2: QLP (1800.0 s)
+  sector 28: TESS-SPOC (600.0 s)
+  sector 68: TESS-SPOC (200.0 s)
+  sector 95: QLP (200.0 s)
+  sector 96: QLP (200.0 s)
+  sector 102: QLP (200.0 s)
+  sector 103: QLP (200.0 s)
+  sector 104: QLP (200.0 s)
+Plot: runs/test1-retry234/plots/tic_234299464_fold.png
+{
+  "n_targets": 1,
+  "n_searched": 1,
+  "n_ok": 1,
+  "verdict_counts": {
+    "likely_eb": 1
+  },
+  "total_elapsed_min": 0.31783058245976764,
+  "top_10_tics": [
+    234299464
+  ],
+  "plots": [
+    "runs/test1-retry234/plots/tic_234299464_fold.png"
+  ],
+  "candidates_csv": "runs/test1-retry234/candidates.csv"
+}
+TEST 1 DONE
