@@ -24,10 +24,16 @@ RSUN_IN_REARTH = 109.2
 RJUP_IN_REARTH = 11.2
 
 
-def _tap_query(url, adql, timeout=120):
-    """POST an ADQL query to a TAP sync endpoint; return CSV text."""
+def _tap_query(url, adql, timeout=120, lower=False):
+    """POST an ADQL query to a TAP sync endpoint; return CSV text.
+
+    ``lower`` sends lowercase parameter names -- the NASA Exoplanet
+    Archive TAP rejects the uppercase forms with HTTP 400, while MAST
+    accepts the uppercase forms.
+    """
+    keys = ("request", "lang", "format", "query") if lower else ("REQUEST", "LANG", "FORMAT", "QUERY")
     body = urllib.parse.urlencode(
-        {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql}
+        {keys[0]: "doQuery", keys[1]: "ADQL", keys[2]: "csv", keys[3]: adql}
     ).encode()
     req = urllib.request.Request(url, data=body)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -39,22 +45,31 @@ def _parse_csv(text):
 
 
 def stellar_params(tic):
-    """Teff, log g, radius, mass and contamination ratio from the TIC catalog."""
-    rows = _parse_csv(
-        _tap_query(
-            MAST_TIC_TAP,
-            f"SELECT id, teff, logg, rad, mass, contratio "
-            f"FROM dbo.catalogrecord WHERE id = {int(tic)}",
-        )
-    )
-    if not rows:
+    """Teff, log g, radius, mass and contamination ratio from the TIC catalog.
+
+    MAST TAP returns a VOTable even when FORMAT=csv is requested, so
+    parse it with astropy instead of assuming CSV.
+    """
+    from astropy.io.votable import parse as _vot_parse
+
+    body = urllib.parse.urlencode(
+        {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv",
+         "QUERY": f"SELECT id, teff, logg, rad, mass, contratio "
+                  f"FROM dbo.catalogrecord WHERE id = {int(tic)}"}
+    ).encode()
+    req = urllib.request.Request(MAST_TIC_TAP, data=body)
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        raw = resp.read()
+    table = _vot_parse(io.BytesIO(raw)).get_first_table().to_table()
+    if len(table) == 0:
         raise RuntimeError(f"TIC {tic} not found in TIC catalog")
-    row = rows[0]
+    row = table[0]
 
     def _f(key):
-        v = row.get(key)
+        v = row[key]
         try:
-            return float(v) if v not in (None, "") else None
+            fv = float(v)
+            return fv if np.isfinite(fv) else None
         except (TypeError, ValueError):
             return None
 
@@ -73,9 +88,11 @@ def catalog_recheck(tics):
     match found."""
     ids = ",".join(str(int(t)) for t in tics)
     out = {"toi": [], "confirmed": [], "ctoi": [], "errors": []}
+    # NASA Exoplanet Archive TAP requires lowercase parameter names;
+    # uppercase REQUEST/LANG/FORMAT/QUERY come back HTTP 400.
     try:
         for row in _parse_csv(
-            _tap_query(NEA_TAP, f"SELECT tid, toi, disposition FROM toi WHERE tid IN ({ids})")
+            _tap_query(NEA_TAP, f"SELECT tid, toi, disposition FROM toi WHERE tid IN ({ids})", lower=True)
         ):
             out["toi"].append(
                 {"tic": int(row["tid"]), "toi": row.get("toi"), "disposition": row.get("disposition")}
@@ -84,7 +101,7 @@ def catalog_recheck(tics):
         out["errors"].append(f"TOI query failed: {exc}")
     try:
         for row in _parse_csv(
-            _tap_query(NEA_TAP, f"SELECT tic_id FROM ps WHERE tic_id IN ({ids})")
+            _tap_query(NEA_TAP, f"SELECT tic_id FROM ps WHERE tic_id IN ({ids})", lower=True)
         ):
             out["confirmed"].append({"tic": int(row["tic_id"])})
     except Exception as exc:  # noqa: BLE001
@@ -123,34 +140,44 @@ def implied_radius_rearth(depth_ppm, rad_rsun):
     return rad_rsun * math.sqrt(depth_ppm * 1e-6) * RSUN_IN_REARTH
 
 
-def sector_fold_offset(time, flux, period):
-    """Find the phase (days within one period) of the deepest binned dip
-    when the sector's curve is folded at ``period``.
+def sector_fold_offset(time, flux, period, duration_days):
+    """Find the phase (days within one period) of the deepest transit-like
+    dip when the sector's curve is folded at ``period``.
 
     The global ephemeris does not stay coherent across years, so each
     sector needs its own phase offset before its individual transits can
-    be located. Returns (phase_days, depth_ppm, significance) or
-    (None, None, 0.0) if no significant dip is found.
+    be located. This is a matched filter: a box of the transit width is
+    slid across phase in quarter-duration steps and the most significant
+    dip wins. (A fixed 50-bin fold dilutes short transits at long
+    periods -- a 0.96 h transit in a 7 d period is 0.28 bins wide, so
+    the dip vanishes into the bin median.) Returns
+    (phase_days, depth_ppm, significance) or (None, None, best_sig) if
+    no dip reaches 3 sigma.
     """
     ph = np.mod(time, period)
-    nb = 50
-    idx = np.minimum((ph / period * nb).astype(int), nb - 1)
-    means = np.full(nb, np.nan)
-    ses = np.full(nb, np.nan)
-    for b in range(nb):
-        vals = flux[idx == b]
-        if len(vals) >= 5:
-            means[b] = np.median(vals)
-            ses[b] = 1.4826 * np.median(np.abs(vals - means[b])) / math.sqrt(len(vals))
-    if not np.isfinite(means).any():
-        return None, None, 0.0
-    baseline = np.nanmedian(means)
-    bmin = int(np.nanargmin(means))
-    depth = (baseline - means[bmin]) * 1e6
-    sig = depth / (ses[bmin] * 1e6) if np.isfinite(ses[bmin]) and ses[bmin] > 0 else 0.0
-    if sig < 3.0:
-        return None, None, float(sig)
-    return float((bmin + 0.5) / nb * period), float(depth), float(sig)
+    step = duration_days / 4.0
+    n_steps = max(8, int(round(period / step)))
+    step = period / n_steps
+    best_sig = 0.0
+    best_phase = None
+    best_depth = None
+    for i in range(n_steps):
+        centre = (i + 0.5) * step
+        d = np.abs(ph - centre)
+        d = np.minimum(d, period - d)
+        inw = d < duration_days / 2.0
+        outw = (d > duration_days) & (d < 3.0 * duration_days)
+        if inw.sum() < 3 or outw.sum() < 10:
+            continue
+        depth = 1.0 - float(np.median(flux[inw])) / float(np.median(flux[outw]))
+        scatter = 1.4826 * np.median(np.abs(flux[outw] - np.median(flux[outw])))
+        se = scatter / math.sqrt(inw.sum())
+        sig = depth / se if se > 0 else 0.0
+        if sig > best_sig:
+            best_sig, best_phase, best_depth = float(sig), float(centre), float(depth * 1e6)
+    if best_phase is None or best_sig < 3.0:
+        return None, None, float(best_sig)
+    return best_phase, best_depth, best_sig
 
 
 def fold_shape(flat_lc, period, t0, duration_days):
@@ -171,8 +198,12 @@ def fold_shape(flat_lc, period, t0, duration_days):
     if len(phase) < 50:
         return {"shape": "ambiguous", "reason": "too few points in fold window"}
 
-    # Fine bins across the window for the fits.
-    bin_w = duration_days / 8.0
+    # Fine bins across the window for the fits. The bin width is at
+    # least twice the median cadence, so bins stay populated at 600 s
+    # cadence (a duration/8 bin is narrower than one cadence there and
+    # most bins come out empty).
+    dt = np.median(np.diff(np.sort(time))) if len(time) > 2 else 0.0
+    bin_w = max(duration_days / 8.0, 2.0 * dt)
     edges = np.arange(-3.0 * duration_days, 3.0 * duration_days + bin_w, bin_w)
     centres = 0.5 * (edges[:-1] + edges[1:])
     binned, binned_se = [], []
@@ -298,7 +329,7 @@ def per_transit_check(collection, period, duration_days):
             continue
         t_f = flat.time.value
         f_f = flat.flux.value
-        offset, _off_depth, off_sig = sector_fold_offset(t_f, f_f, period)
+        offset, _off_depth, off_sig = sector_fold_offset(t_f, f_f, period, duration_days)
         raw = lc.remove_nans()
         t_raw = raw.time.value
         f_raw = raw.flux.value
@@ -327,7 +358,18 @@ def per_transit_check(collection, period, duration_days):
             if inw.sum() < 3 or outw.sum() < 10:
                 continue
             depth = 1.0 - float(np.median(f_f[inw])) / float(np.median(f_f[outw]))
-            # Raw-curve inspection in a +/-1 d window.
+            # Standard error of this single-transit depth, from the local
+            # out-of-transit scatter: short transits at 600 s cadence
+            # have only a few in-transit points, so one transit alone
+            # cannot resolve a ~500 ppm dip, and that must be said
+            # explicitly rather than counted as a "missing" transit.
+            scatter = 1.4826 * np.median(np.abs(f_f[outw] - np.median(f_f[outw])))
+            depth_se = scatter * math.sqrt(1.0 / inw.sum() + 1.0 / outw.sum())
+            # Raw-curve inspection. The flare test looks only inside the
+            # transit window itself (a spike elsewhere in the +/-1 d
+            # window does not corrupt this transit's depth); the ramp
+            # test fits the slope on out-of-transit points only, so the
+            # dip itself cannot masquerade as a trend.
             rm = np.abs(t_raw - centre) < 1.0
             flare = False
             ramp = False
@@ -337,15 +379,20 @@ def per_transit_check(collection, period, duration_days):
                 med = float(np.nanmedian(local))
                 mad = float(np.nanmedian(np.abs(local - med)))
                 if mad > 0:
-                    flare = bool(np.nanmax(local) > med + 5 * 1.4826 * mad)
-                    slope = float(np.polyfit(lt - centre, local, 1)[0])
-                    ramp = bool(abs(slope) * 2.0 > 5 * 1.4826 * mad)
+                    in_raw = np.abs(lt - centre) < duration_days / 2.0
+                    if in_raw.sum() >= 1:
+                        flare = bool(np.nanmax(local[in_raw]) > med + 5 * 1.4826 * mad)
+                    out_raw = (np.abs(lt - centre) > duration_days) & (np.abs(lt - centre) < 1.0)
+                    if out_raw.sum() >= 10:
+                        slope = float(np.polyfit(lt[out_raw] - centre, local[out_raw], 1)[0])
+                        ramp = bool(abs(slope) * 2.0 > 5 * 1.4826 * mad)
             results.append(
                 {
                     "sector": sector,
                     "epoch": int(k),
                     "centre_btjd": float(centre),
                     "depth_ppm": float(depth * 1e6),
+                    "depth_se_ppm": float(depth_se * 1e6),
                     "n_in": int(inw.sum()),
                     "offset_trusted": offset_trusted,
                     "offset_significance": float(off_sig),
@@ -366,10 +413,26 @@ def decide(checks):
     warns = []
 
     shape = checks.get("fold_shape", {})
-    if shape.get("shape") == "V":
+    ratio = shape.get("shape_ratio")
+    box_chi2 = shape.get("box_chi2")
+    tri_chi2 = shape.get("triangle_chi2")
+    # A V call needs both a deep centre relative to the shoulders AND a
+    # triangle that actually fits better: a centre/shoulder ratio alone
+    # is fragile when the fitted width is off (the first vetting run
+    # flagged TIC 238487061 as V with ratio 1.65 while the box fit beat
+    # the triangle, 190 vs 239 -- that is not a V).
+    if shape.get("shape") == "V" and (
+        (ratio is not None and ratio > 2.0)
+        or (ratio is not None and ratio > 1.5 and tri_chi2 is not None and box_chi2 is not None and tri_chi2 < box_chi2 * 0.8)
+    ):
         fails.append(
-            f"V-shaped fold (shape ratio {shape.get('shape_ratio')}, "
-            f"box chi2 {shape.get('box_chi2'):.0f} vs triangle {shape.get('triangle_chi2'):.0f})"
+            f"V-shaped fold (shape ratio {ratio}, "
+            f"box chi2 {box_chi2:.0f} vs triangle {tri_chi2:.0f})"
+        )
+    elif shape.get("shape") == "V":
+        warns.append(
+            f"fold centre deeper than shoulders (ratio {ratio}) but the "
+            f"box fit is not worse than the triangle -- shape not decisive"
         )
     elif shape.get("shape") == "ambiguous":
         warns.append(f"fold shape ambiguous ({shape.get('reason', 'no detail')})")
@@ -392,16 +455,33 @@ def decide(checks):
     if measured:
         depths = np.array([t["depth_ppm"] for t in measured])
         med = float(np.median(depths))
-        missing = [t for t in measured if t["depth_ppm"] < 0.2 * med] if med > 0 else []
-        if len(missing) >= max(2, len(measured) // 2):
+        # A transit only counts as "missing" if its own measurement is
+        # precise enough to tell: short transits at 600 s cadence have a
+        # per-transit error larger than the dip itself, so most of them
+        # scatter below any fixed fraction of the median by noise alone.
+        informative = [
+            t for t in measured
+            if t.get("depth_se_ppm") is not None and t["depth_se_ppm"] < 0.5 * med
+        ] if med > 0 else []
+        if med > 0 and len(informative) < len(measured) // 2:
+            warns.append(
+                "per-transit depths too noisy to judge individually "
+                f"(median SE {float(np.median([t['depth_se_ppm'] for t in measured if t.get('depth_se_ppm') is not None])):.0f} ppm "
+                f"vs median depth {med:.0f} ppm)"
+            )
+        missing = [
+            t for t in informative
+            if t["depth_ppm"] + 2.0 * t["depth_se_ppm"] < 0.2 * med
+        ] if med > 0 else []
+        if len(missing) >= max(2, len(informative) // 2):
             fails.append(
-                f"{len(missing)} of {len(measured)} transits missing/shallow "
+                f"{len(missing)} of {len(informative)} well-measured transits missing/shallow "
                 f"(median depth {med:.0f} ppm)"
             )
         elif missing:
-            warns.append(f"{len(missing)} of {len(measured)} transits shallow vs median {med:.0f} ppm")
+            warns.append(f"{len(missing)} of {len(informative)} well-measured transits shallow vs median {med:.0f} ppm")
         if any(t.get("flare") for t in measured):
-            warns.append("flare(s) in raw transit windows")
+            warns.append("flare(s) inside raw transit windows")
         if any(t.get("ramp") for t in measured):
             warns.append("ramp(s) in raw transit windows")
 

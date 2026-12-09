@@ -207,7 +207,7 @@ def vet_candidate(tic, pilot_rec, catalog, root, plots_dir):
 
     # Secondary eclipse: best sector, plus the median across sectors.
     offset_best, _d, _s = vet.sector_fold_offset(
-        flat_best.time.value, flat_best.flux.value, sector_period
+        flat_best.time.value, flat_best.flux.value, sector_period, best["duration_days"]
     )
     if offset_best is not None:
         sec_best = vet.secondary_eclipse(flat_best, sector_period, offset_best, best["duration_days"])
@@ -219,7 +219,7 @@ def vet_candidate(tic, pilot_rec, catalog, root, plots_dir):
             fl = clean_and_flatten(lc)
         except Exception:  # noqa: BLE001 - skip the bad sector
             continue
-        off, _dd, _ss = vet.sector_fold_offset(fl.time.value, fl.flux.value, sector_period)
+        off, _dd, _ss = vet.sector_fold_offset(fl.time.value, fl.flux.value, sector_period, best["duration_days"])
         if off is None:
             continue
         sec_all.append(vet.secondary_eclipse(fl, sector_period, off, best["duration_days"]))
@@ -242,6 +242,7 @@ def vet_candidate(tic, pilot_rec, catalog, root, plots_dir):
         out["transit_summary"] = {
             "n_transits": len(transits),
             "median_depth_ppm": med,
+            "median_depth_se_ppm": float(np.median([t["depth_se_ppm"] for t in transits if t.get("depth_se_ppm") is not None])) if any(t.get("depth_se_ppm") is not None for t in transits) else None,
             "depth_std_ppm": float(np.std(depths)),
             "n_missing": int(np.sum(depths < 0.2 * med)) if med > 0 else 0,
             "n_flare": int(sum(1 for t in transits if t.get("flare"))),
@@ -312,6 +313,16 @@ def write_report(results, catalog, out_dir):
     lines = ["# Test 1 vetting report", "",
              "Section 5 vetting of the 7 geometrically plausible Test 1 passes. "
              "A survivor is a candidate for further follow-up, never a discovery.",
+             "",
+             "Second run (v2). The first run had three bugs, all fixed here: "
+             "the sector phase offset used fixed 50-bin folds that dilute "
+             "short transits at long periods; the TIC catalog reply is a "
+             "VOTable, not CSV, so stellar parameters came back empty; and "
+             "the NASA Exoplanet Archive TAP rejects uppercase parameter "
+             "names, so the TOI/confirmed re-check errored. The "
+             "missing-transit test is now noise-aware (a transit only counts "
+             "as missing if its own error bar is small enough to tell), and "
+             "a V-shaped fold now needs the triangle to actually fit better.",
              "", "## Summary", "",
              "| TIC | P (d) | Depth (ppm) | Shape | Secondary | Transits | Rp (R_earth) | Verdict |",
              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
@@ -363,8 +374,9 @@ def write_report(results, catalog, out_dir):
         ts = r.get("transit_summary") or {}
         lines.append(
             f"Transits measured: {ts.get('n_transits')} across sectors "
-            f"{ts.get('sectors_with_transits')}; median depth {ts.get('median_depth_ppm')} ppm, "
-            f"std {ts.get('depth_std_ppm')} ppm, missing {ts.get('n_missing')}, "
+            f"{ts.get('sectors_with_transits')}; median depth {ts.get('median_depth_ppm')} ppm "
+            f"(median per-transit SE {ts.get('median_depth_se_ppm')} ppm), "
+            f"std {ts.get('depth_std_ppm')} ppm, naive missing count {ts.get('n_missing')}, "
             f"flares {ts.get('n_flare')}, ramps {ts.get('n_ramp')}; "
             f"odd median {ts.get('odd_median_ppm')} ppm, even median {ts.get('even_median_ppm')} ppm."
         )
