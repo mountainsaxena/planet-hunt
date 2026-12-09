@@ -1,0 +1,159 @@
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+Catalog re-check for the 7 candidates...
+  TOI: []; confirmed: []; CTOI: []; errors: []
+=== TIC 238487061 ===
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_bkg', 'sap_flux'}
+  warnings.warn(
+Found 6 light curve(s) for TIC 238487061; keeping one per sector:
+  sector 43: QLP (600.0 s)
+  sector 44: QLP (600.0 s)
+  sector 45: TESS-SPOC (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+  re-run: reproduced=True
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_bkg', 'sap_flux'}
+  warnings.warn(
+Found 6 light curve(s) for TIC 238487061; keeping one per sector:
+  sector 43: QLP (600.0 s)
+  sector 44: QLP (600.0 s)
+  sector 45: TESS-SPOC (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+  fold shape: V (ratio 1.9245578673246069)
+  secondary: 127.19196234056707 ppm at 0.3949975473010255 sigma
+  transits: {'n_transits': 43, 'median_depth_ppm': 3517.1168573365776, 'median_depth_se_ppm': 867.6393679212877, 'depth_std_ppm': 2562.979338852609, 'n_missing': 7, 'n_flare': 0, 'n_ramp': 0, 'sectors_with_transits': [43, 44, 45, 71, 72], 'odd_median_ppm': 3977.979029137102, 'even_median_ppm': 3387.8153144139}
+  stellar: {'teff_k': 8536.0, 'logg': 4.229939937591553, 'rad_rsun': 1.8546099662780762, 'mass_msun': 2.130000114440918, 'contratio': 0.29125797748565674}; Rp=13.838828604021183 R_earth; dur ratio=0.5392389865339487
+  VERDICT: UNCERTAIN -- fold centre deeper than shoulders (ratio 1.9245578673246069) but the box fit is not worse than the triangle -- shape not decisive; 2 of 42 well-measured transits shallow vs median 3517 ppm; crowded aperture (contratio 0.29)
+=== TIC 346927081 ===
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_bkg', 'sap_flux'}
+  warnings.warn(
+Found 15 light curve(s) for TIC 346927081; keeping one per sector:
+  sector 17: QLP (1800.0 s)
+  sector 18: QLP (1800.0 s)
+  sector 24: QLP (1800.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  sector 85: TESS-SPOC (200.0 s)
+  re-run: reproduced=True
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_bkg', 'sap_flux'}
+  warnings.warn(
+Found 15 light curve(s) for TIC 346927081; keeping one per sector:
+  sector 17: QLP (1800.0 s)
+  sector 18: QLP (1800.0 s)
+  sector 24: QLP (1800.0 s)
+  sector 57: TESS-SPOC (200.0 s)
+  sector 58: TESS-SPOC (200.0 s)
+  sector 77: TESS-SPOC (200.0 s)
+  sector 78: TESS-SPOC (200.0 s)
+  sector 84: TESS-SPOC (200.0 s)
+  sector 85: TESS-SPOC (200.0 s)
+  fold shape: U (ratio 0.9367288421517976)
+  secondary: -34.34103117561094 ppm at -0.5197029872109306 sigma
+  transits: {'n_transits': 258, 'median_depth_ppm': 241.372684581076, 'median_depth_se_ppm': 189.89369695853483, 'depth_std_ppm': 358.63873542019843, 'n_missing': 71, 'n_flare': 0, 'n_ramp': 0, 'sectors_with_transits': [17, 18, 24, 57, 58, 77, 78, 84, 85], 'odd_median_ppm': 219.32692531878573, 'even_median_ppm': 261.2695191126502}
+/Users/sonamsaxena/ml/planet-hunt/planet_hunt/vet.py:71: UserWarning: Warning: converting a masked element to nan.
+  fv = float(v)
+  stellar: {'teff_k': 4680.0, 'logg': None, 'rad_rsun': 17.882699966430664, 'mass_msun': None, 'contratio': None}; Rp=42.79377948666619 R_earth; dur ratio=None
+  VERDICT: REJECT -- implied radius 42.8 R_earth exceeds 2 R_jup; per-transit depths too noisy to judge individually (median SE 190 ppm vs median depth 241 ppm)
+=== TIC 324842897 ===
+Found 12 light curve(s) for TIC 324842897; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  re-run: reproduced=True
+Found 12 light curve(s) for TIC 324842897; keeping one per sector:
+  sector 10: QLP (1800.0 s)
+  sector 11: QLP (1800.0 s)
+  sector 37: QLP (600.0 s)
+  sector 38: QLP (600.0 s)
+  sector 64: QLP (200.0 s)
+  sector 99: QLP (600.0 s)
+  sector 100: QLP (200.0 s)
+  fold shape: U (ratio 0.9118835066039623)
+  secondary: 217.15621662954376 ppm at 0.8977883173122952 sigma
+  transits: {'n_transits': 15, 'median_depth_ppm': 1663.72500846812, 'median_depth_se_ppm': 1305.2843517199856, 'depth_std_ppm': 2000.214582941911, 'n_missing': 4, 'n_flare': 0, 'n_ramp': 0, 'sectors_with_transits': [37, 38, 64, 99, 100], 'odd_median_ppm': 678.67238866548, 'even_median_ppm': 2272.3001010503394}
+/Users/sonamsaxena/ml/planet-hunt/planet_hunt/vet.py:71: UserWarning: Warning: converting a masked element to nan.
+  fv = float(v)
+  stellar: {'teff_k': 4061.0, 'logg': None, 'rad_rsun': 91.91549682617188, 'mass_msun': None, 'contratio': None}; Rp=611.9071052008954 R_earth; dur ratio=None
+  VERDICT: REJECT -- 5 of 9 well-measured transits are >3 sigma shallower than their own sector's depth -- the dip does not repeat every orbit; implied radius 611.9 R_earth exceeds 2 R_jup; per-transit depths too noisy to judge individually (median SE 1305 ppm vs median depth 1664 ppm)
+=== TIC 238560388 ===
+Found 5 light curve(s) for TIC 238560388; keeping one per sector:
+  sector 43: QLP (600.0 s)
+  sector 44: QLP (600.0 s)
+  sector 45: QLP (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+  re-run: reproduced=True
+Found 5 light curve(s) for TIC 238560388; keeping one per sector:
+  sector 43: QLP (600.0 s)
+  sector 44: QLP (600.0 s)
+  sector 45: QLP (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+  fold shape: U (ratio 1.040384123691709)
+  secondary: -120.08692613196814 ppm at -0.9072713277682867 sigma
+  transits: {'n_transits': 198, 'median_depth_ppm': 744.5650766907952, 'median_depth_se_ppm': 782.1639617640285, 'depth_std_ppm': 1108.2431968074338, 'n_missing': 56, 'n_flare': 1, 'n_ramp': 9, 'sectors_with_transits': [43, 44, 45, 71, 72], 'odd_median_ppm': 800.6445309468036, 'even_median_ppm': 725.1282187633046}
+/Users/sonamsaxena/ml/planet-hunt/planet_hunt/vet.py:71: UserWarning: Warning: converting a masked element to nan.
+  fv = float(v)
+  stellar: {'teff_k': 9746.0, 'logg': None, 'rad_rsun': 8.041939735412598, 'mass_msun': None, 'contratio': None}; Rp=25.58827131226371 R_earth; dur ratio=None
+  VERDICT: REJECT -- implied radius 25.6 R_earth exceeds 2 R_jup; per-transit depths too noisy to judge individually (median SE 782 ppm vs median depth 745 ppm); flare(s) inside raw transit windows; ramp(s) in raw transit windows
+=== TIC 114684259 ===
+Found 5 light curve(s) for TIC 114684259; keeping one per sector:
+  sector 43: QLP (600.0 s)
+  sector 44: QLP (600.0 s)
+  sector 45: QLP (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+  re-run: reproduced=True
+Found 5 light curve(s) for TIC 114684259; keeping one per sector:
+  sector 43: QLP (600.0 s)
+  sector 44: QLP (600.0 s)
+  sector 45: QLP (600.0 s)
+  sector 71: QLP (200.0 s)
+  sector 72: QLP (200.0 s)
+  fold shape: U (ratio 0.519503936326194)
+  secondary: 360.89298733832374 ppm at 0.5809199775170159 sigma
+  transits: {'n_transits': 16, 'median_depth_ppm': 1207.213382005301, 'median_depth_se_ppm': 910.8645412045084, 'depth_std_ppm': 1370.56134898348, 'n_missing': 3, 'n_flare': 0, 'n_ramp': 1, 'sectors_with_transits': [43, 44, 45, 71, 72], 'odd_median_ppm': 1207.213382005301, 'even_median_ppm': 1326.7139711035102}
+  stellar: {'teff_k': 6533.0, 'logg': 4.098879814147949, 'rad_rsun': 1.7150499820709229, 'mass_msun': 1.347000002861023, 'contratio': 1.0926038026809692}; Rp=10.068976876225989 R_earth; dur ratio=0.17726934511163653
+  VERDICT: UNCERTAIN -- per-transit depths too noisy to judge individually (median SE 911 ppm vs median depth 1207 ppm); ramp(s) in raw transit windows; crowded aperture (contratio 1.09); measured duration 18% of the central-transit expectation (grazing or small star)
+=== TIC 246904264 ===
+Found 18 light curve(s) for TIC 246904264; keeping one per sector:
+  sector 5: SPOC (120.0 s)
+  sector 32: SPOC (120.0 s)
+  sector 98: SPOC (120.0 s)
+  sector 109: SPOC (120.0 s)
+  re-run: reproduced=True
+Found 18 light curve(s) for TIC 246904264; keeping one per sector:
+  sector 5: SPOC (120.0 s)
+  sector 32: SPOC (120.0 s)
+  sector 98: SPOC (120.0 s)
+  sector 109: SPOC (120.0 s)
+  fold shape: U (ratio 0.5232908245780972)
+  secondary: 8.8450946449381 ppm at 0.2581812823662545 sigma
+  transits: {'n_transits': 11, 'median_depth_ppm': 106.6716950531843, 'median_depth_se_ppm': 62.62899663451858, 'depth_std_ppm': 183.33468284931988, 'n_missing': 2, 'n_flare': 0, 'n_ramp': 0, 'sectors_with_transits': [5, 32, 98, 109], 'odd_median_ppm': 116.56679230181987, 'even_median_ppm': 106.6716950531843}
+  stellar: {'teff_k': 4669.0, 'logg': 4.542300224304199, 'rad_rsun': 0.7629539966583252, 'mass_msun': 0.7400000095367432, 'contratio': 0.003793847979977727}; Rp=1.821448294287795 R_earth; dur ratio=1.1926863249667394
+  VERDICT: REJECT -- 6 of 11 well-measured transits are >3 sigma shallower than their own sector's depth -- the dip does not repeat every orbit; per-transit depths too noisy to judge individually (median SE 63 ppm vs median depth 107 ppm)
+=== TIC 157019050 ===
+Found 2 light curve(s) for TIC 157019050; keeping one per sector:
+  sector 22: QLP (1800.0 s)
+  sector 49: QLP (600.0 s)
+  re-run: reproduced=True
+Found 2 light curve(s) for TIC 157019050; keeping one per sector:
+  sector 22: QLP (1800.0 s)
+  sector 49: QLP (600.0 s)
+  fold shape: U (ratio 0.9460862963186393)
+  secondary: 21.4927486630323 ppm at 0.3284884681545715 sigma
+  transits: {'n_transits': 12, 'median_depth_ppm': 326.53825063289065, 'median_depth_se_ppm': 151.05783333570855, 'depth_std_ppm': 282.6086314101268, 'n_missing': 0, 'n_flare': 1, 'n_ramp': 2, 'sectors_with_transits': [22, 49], 'odd_median_ppm': 222.15780963802388, 'even_median_ppm': 448.214205682973}
+/Users/sonamsaxena/ml/planet-hunt/planet_hunt/vet.py:71: UserWarning: Warning: converting a masked element to nan.
+  fv = float(v)
+  stellar: {'teff_k': 5112.0, 'logg': None, 'rad_rsun': 9.568429946899414, 'mass_msun': None, 'contratio': None}; Rp=22.60170719380455 R_earth; dur ratio=None
+  VERDICT: REJECT -- implied radius 22.6 R_earth exceeds 2 R_jup; flare(s) inside raw transit windows; ramp(s) in raw transit windows
+Done. Verdicts: {'UNCERTAIN': 2, 'REJECT': 5}
+Report: /Users/sonamsaxena/ml/planet-hunt/runs/test1-vetting/vetting_report.md

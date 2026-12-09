@@ -90,7 +90,8 @@ at SNR > 5. Full numbers in `runs/test0/test0_summary.json`.
 - **Test 1:** run the same search on unsearched stars — pick TESS targets
   with no known candidate and look for new transit signals, with the same
   validation bar (multi-sector, odd/even, cross-checks against known
-  catalogues) before anything is claimed.
+  catalogues) before anything is claimed. Pilot done Dec 8, 2026: 100 stars, 12 passed the gates, 5 of those geometrically implausible.
+- **Test 1 vetting (Dec 8, 2026):** the 7 plausible passes went through section 5 vetting (planet_hunt/vet.py, run_vetting.py, runs/test1-vetting/). Result: **0 survivors -- 5 REJECT, 2 UNCERTAIN.** Three of the seven orbit giant stars (implied radii 26-612 R_earth); TIC 246904264, the only dwarf-host planet-sized signal, fails because its transits alternate between full depth and absent within a sector (6 of 11 well-measured transits >3 sigma shallower than the sector depth) -- a spotted rotating star, not a repeating transit. The two UNCERTAIN cases (TIC 238487061, TIC 114684259) need a centroid / neighbour check and a closer look at the fold shape; neither is a discovery claim.
 - **Later:** dwarf-planet shift-and-stack search in the Milky Way band, in
   the style of Koblischke's search — a bigger compute job, and only after
   the transit pipeline has proven itself.
