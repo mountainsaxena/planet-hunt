@@ -3,7 +3,7 @@
 Catalog re-check for the 7 candidates...
   TOI: []; confirmed: []; CTOI: []; errors: []
 === TIC 238487061 ===
-/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_bkg', 'sap_flux'}
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg', 'sap_bkg_err'}
   warnings.warn(
 Found 6 light curve(s) for TIC 238487061; keeping one per sector:
   sector 43: QLP (600.0 s)
@@ -12,7 +12,7 @@ Found 6 light curve(s) for TIC 238487061; keeping one per sector:
   sector 71: QLP (200.0 s)
   sector 72: QLP (200.0 s)
   re-run: reproduced=True
-/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_bkg', 'sap_flux'}
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg', 'sap_bkg_err'}
   warnings.warn(
 Found 6 light curve(s) for TIC 238487061; keeping one per sector:
   sector 43: QLP (600.0 s)
@@ -26,7 +26,7 @@ Found 6 light curve(s) for TIC 238487061; keeping one per sector:
   stellar: {'teff_k': 8536.0, 'logg': 4.229939937591553, 'rad_rsun': 1.8546099662780762, 'mass_msun': 2.130000114440918, 'contratio': 0.29125797748565674}; Rp=13.838828604021183 R_earth; dur ratio=0.5392389865339487
   VERDICT: UNCERTAIN -- fold centre deeper than shoulders (ratio 1.9245578673246069) but the box fit is not worse than the triangle -- shape not decisive; 2 of 42 well-measured transits shallow vs median 3517 ppm; crowded aperture (contratio 0.29)
 === TIC 346927081 ===
-/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_bkg', 'sap_flux'}
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg', 'sap_bkg_err'}
   warnings.warn(
 Found 15 light curve(s) for TIC 346927081; keeping one per sector:
   sector 17: QLP (1800.0 s)
@@ -39,7 +39,7 @@ Found 15 light curve(s) for TIC 346927081; keeping one per sector:
   sector 84: TESS-SPOC (200.0 s)
   sector 85: TESS-SPOC (200.0 s)
   re-run: reproduced=True
-/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_bkg_err', 'sap_bkg', 'sap_flux'}
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/collections.py:217: LightkurveWarning: The following columns will be excluded from stitching because the column types are incompatible: {'sap_flux', 'sap_bkg', 'sap_bkg_err'}
   warnings.warn(
 Found 15 light curve(s) for TIC 346927081; keeping one per sector:
   sector 17: QLP (1800.0 s)

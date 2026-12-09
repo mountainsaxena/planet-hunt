@@ -35,7 +35,7 @@
       "centre_depth_ppm": 5867.690316061491,
       "shoulder_depth_ppm": 3048.8510715546145,
       "box_chi2": 92.55587768467468,
-      "triangle_chi2": 114.77070333687305,
+      "triangle_chi2": 84.36949189350872,
       "n_bins": 35
     },
     "secondary": {
@@ -614,7 +614,7 @@
       "2 of 42 well-measured transits shallow vs median 3517 ppm",
       "crowded aperture (contratio 0.29)"
     ],
-    "elapsed_s": 37.91093707084656
+    "elapsed_s": 20.507673978805542
   },
   {
     "tic": 346927081,
@@ -656,7 +656,7 @@
       "centre_depth_ppm": 393.4821808299072,
       "shoulder_depth_ppm": 420.0598541687084,
       "box_chi2": 31.288840519931984,
-      "triangle_chi2": 42.055760673947084,
+      "triangle_chi2": 38.68361195490023,
       "n_bins": 12
     },
     "secondary": {
@@ -3818,7 +3818,7 @@
       "implied radius 42.8 R_earth exceeds 2 R_jup",
       "per-transit depths too noisy to judge individually (median SE 190 ppm vs median depth 241 ppm)"
     ],
-    "elapsed_s": 31.3919939994812
+    "elapsed_s": 25.352610111236572
   },
   {
     "tic": 324842897,
@@ -3858,7 +3858,7 @@
       "centre_depth_ppm": 785.3148452421354,
       "shoulder_depth_ppm": 861.2008436985618,
       "box_chi2": 96.3730121750856,
-      "triangle_chi2": 115.1857902107835,
+      "triangle_chi2": 109.7555172301183,
       "n_bins": 48
     },
     "secondary": {
@@ -4101,7 +4101,7 @@
       "implied radius 611.9 R_earth exceeds 2 R_jup",
       "per-transit depths too noisy to judge individually (median SE 1305 ppm vs median depth 1664 ppm)"
     ],
-    "elapsed_s": 25.450913906097412
+    "elapsed_s": 31.492910146713257
   },
   {
     "tic": 238560388,
@@ -4139,7 +4139,7 @@
       "centre_depth_ppm": 780.0307999645817,
       "shoulder_depth_ppm": 749.7526944151289,
       "box_chi2": 27.381116268022403,
-      "triangle_chi2": 39.42745639577872,
+      "triangle_chi2": 33.30871495751014,
       "n_bins": 18
     },
     "secondary": {
@@ -6579,7 +6579,7 @@
       "flare(s) inside raw transit windows",
       "ramp(s) in raw transit windows"
     ],
-    "elapsed_s": 17.48197078704834
+    "elapsed_s": 23.725309133529663
   },
   {
     "tic": 114684259,
@@ -6617,7 +6617,7 @@
       "centre_depth_ppm": 1452.5875995685667,
       "shoulder_depth_ppm": 2796.105087943923,
       "box_chi2": 37.02653206259118,
-      "triangle_chi2": 66.50626533551853,
+      "triangle_chi2": 62.41481821317887,
       "n_bins": 17
     },
     "secondary": {
@@ -6873,7 +6873,7 @@
       "crowded aperture (contratio 1.09)",
       "measured duration 18% of the central-transit expectation (grazing or small star)"
     ],
-    "elapsed_s": 15.674449920654297
+    "elapsed_s": 25.373064041137695
   },
   {
     "tic": 246904264,
@@ -6910,7 +6910,7 @@
       "centre_depth_ppm": 263.56070584832025,
       "shoulder_depth_ppm": 503.66009390823143,
       "box_chi2": 417.5881621557123,
-      "triangle_chi2": 473.6413545766052,
+      "triangle_chi2": 472.4272273581515,
       "n_bins": 48
     },
     "secondary": {
@@ -7103,7 +7103,7 @@
       "6 of 11 well-measured transits are >3 sigma shallower than their own sector's depth -- the dip does not repeat every orbit",
       "per-transit depths too noisy to judge individually (median SE 63 ppm vs median depth 107 ppm)"
     ],
-    "elapsed_s": 35.491703033447266
+    "elapsed_s": 41.731788873672485
   },
   {
     "tic": 157019050,
@@ -7138,7 +7138,7 @@
       "centre_depth_ppm": 262.3411868364345,
       "shoulder_depth_ppm": 277.2909700280435,
       "box_chi2": 125.26008914683496,
-      "triangle_chi2": 138.76034590735006,
+      "triangle_chi2": 135.71111755669753,
       "n_bins": 48
     },
     "secondary": {
@@ -7342,6 +7342,6 @@
       "flare(s) inside raw transit windows",
       "ramp(s) in raw transit windows"
     ],
-    "elapsed_s": 32.0527708530426
+    "elapsed_s": 21.177119970321655
   }
 ]
