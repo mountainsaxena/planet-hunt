@@ -1,0 +1,7 @@
+{
+  "random_source": "pilot_100_random.csv",
+  "random_kept": 80,
+  "vetted_source": "vetted_20.csv",
+  "vetted_kept": 20,
+  "total": 100
+}
