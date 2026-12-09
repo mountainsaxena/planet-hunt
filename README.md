@@ -103,3 +103,130 @@ at SNR > 5. Full numbers in `runs/test0/test0_summary.json`.
 - A candidate is not a discovery until it survives the validation checks
   and independent confirmation. This repo treats false positives as the
   default hypothesis.
+
+## Autonomous pipeline
+
+The Mini now hunts on its own. Every night at 2:00am PT a launchd job
+(`com.sonam.planethunt`, `~/Library/LaunchAgents/com.sonam.planethunt.plist`)
+runs `run_pipeline.py`, which:
+
+1. **Refills the target queue** (`targets/queue.csv`) when it drops below
+   200 stars, by querying the TIC for dwarf stars (Teff 4000–7000 K,
+   log g ≥ 4.0 when known, R ≤ 1.5 R☉ when known, Tmag 9.5–12) in sky
+   patches offset from the Test 1 pilot patches, excluding the TOI
+   catalog, CTOI entries, the Test 1 pilot list, the Test 2 list, and
+   everything already searched. Each queued star is verified to have
+   light curves in ≥ 2 sectors spanning ≥ 14 sector numbers before it
+   is queued.
+2. **Searches the next 200 queued stars** with the validated pipeline
+   (per-sector BLS, MAD clip, odd/even test), then **vets the
+   geometrically plausible passes** (duration/period ≤ 0.12) with the
+   section 5 checks (fold shape, secondary eclipse, raw transits,
+   stellar parameters, catalog re-check).
+3. **Records ping-worthy candidates** in `runs/pipeline/alerts.json` and
+   updates `runs/pipeline/status.json` (last run, queue depth, total
+   searched, current state, last error). A run with no ping-worthy
+   candidate is a normal, successful run.
+4. **Publishes the dashboard**: rewrites `docs/data.json` and copies the
+   run's plots to `docs/plots/<run-id>/`, then commits and pushes
+   `docs/` plus the run's `candidates.json`/`summary.json`. The public
+   site updates with every run. A failed publish never fails the run —
+   the commit stays local and the next run retries.
+
+### What is ping-worthy
+
+- Vetting verdict **KEEP** (survived every check) — always.
+- Vetting verdict **UNCERTAIN** with strong numbers — combined SNR ≥ 20,
+  depth 100–5000 ppm, per-sector depth ratio ≤ 2.0, no secondary eclipse
+  (max secondary SNR < 3), implied radius ≤ 20 R⊕.
+- Raw BLS passes are **not** ping-worthy: Test 1 produced 12 passes per
+  100 stars with 0 survivors, so alerting on passes would spam.
+
+### Runtime state (on the Mini, not committed)
+
+- `runs/pipeline/status.json` — last run started/finished, stars
+  searched total, queue depth, runs completed, last error, current
+  state (`idle` / `running`), last run summary.
+- `runs/pipeline/alerts.json` — append-only list of ping-worthy
+  candidates (TIC, period, depth, duration, SNR, sectors, vetting
+  verdict and reasons, fold-plot path, first-seen date, run id).
+- `targets/queue.csv` — live queue (runtime state). The committed
+  `targets/queue_seed.csv` is the starting snapshot; the pipeline
+  copies it to `queue.csv` on first run.
+- `targets/searched.csv` — ledger of everything searched (TIC, date,
+  verdict, vetting verdict, run id). Stars that fail (e.g. a MAST
+  flake) are left out of the ledger, so a later refill may retry them.
+- `runs/pipeline/runs/<run-id>/` — per-run candidates, summary, plots.
+- `runs/pipeline/logs/` — launchd output logs.
+
+### Safety
+
+- **Lock file** (`runs/pipeline/.lock`): if a run is already in
+  progress when the schedule fires, the new run exits gracefully
+  without touching any state. A lock whose pid is dead is treated as
+  stale and removed.
+- **Other-run check**: the runner also skips if another planet-hunt
+  process (Test 1/Test 2/vetting) is running, so it never doubles the
+  load on the Mini.
+- **Per-star isolation**: a star that fails cannot kill the run; results
+  are written incrementally after every star, so a crash loses at most
+  the star in flight.
+- **Network tolerance**: MAST calls time out instead of hanging
+  (120 s for selection, 300 s for fetches); a fetch failure is retried
+  once after 60 s.
+
+### Manual runs
+
+```bash
+cd ~/ml/planet-hunt
+.venv/bin/python run_pipeline.py --dry-run     # prove the loop on 5 stars
+.venv/bin/python run_pipeline.py --limit 50    # one 50-star run now
+.venv/bin/python run_pipeline.py --refill-only # top up the queue only
+```
+
+### Setting up from a fresh clone
+
+The Mini is the runner; this repo is the source of truth. On a fresh
+machine (macOS, Python 3.9+):
+
+```bash
+git clone git@github.com:mountainsaxena/planet-hunt.git
+cd planet-hunt
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp macos/com.sonam.planethunt.plist ~/Library/LaunchAgents/
+launchctl load ~/Library/LaunchAgents/com.sonam.planethunt.plist
+```
+
+The first run copies `targets/queue_seed.csv` to the live
+`targets/queue.csv` and starts searching; the queue refills itself
+from the TIC when it drops below 200. Check the schedule with
+`launchctl print gui/$(id -u)/com.sonam.planethunt`; check the
+pipeline's own state in `runs/pipeline/status.json`.
+
+### Dashboard (public website)
+
+`docs/index.html` + `docs/app.js` render the pipeline's live state
+from `docs/data.json` (status, queue depth, latest batch verdicts,
+ping-worthy alerts, recent candidates with phase-fold plots). No build
+step, no backend, relative paths only. The pipeline rewrites
+`docs/data.json` on every run and publishes it with the run's plots.
+
+**Publishing the site (GitHub Pages):** the site is live at
+https://planet-hunt.sonamsaxena.com once Pages is enabled on the
+repo with source "Deploy from a branch", branch `main`, folder
+`/docs`. The custom domain is set by the `docs/CNAME` file in this
+repo (contents: `planet-hunt.sonamsaxena.com`); DNS is a CNAME
+`planet-hunt` → `mountainsaxena.github.io`. Via the API:
+
+```bash
+curl -X POST -H "Authorization: Bearer <token>" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/mountainsaxena/planet-hunt/pages \
+  -d '{"source":{"branch":"main","path":"/docs"},"cname":"planet-hunt.sonamsaxena.com"}'
+```
+
+Or in one click: repo Settings → Pages → Build and deployment →
+Source "Deploy from a branch" → Branch `main`, folder `/docs` → Save,
+then under Custom domain enter `planet-hunt.sonamsaxena.com` → Save
+(and tick Enforce HTTPS once the certificate is issued).
