@@ -1,0 +1,804 @@
+"""Autonomous planet-hunt pipeline: target queue, nightly runs, alerts.
+
+Design (also documented in the README section "Autonomous pipeline"):
+- targets/queue.csv is the live queue of verified dwarf stars, each with
+  >= 2 sectors spanning >= 14 sector numbers, not in the TOI catalog and
+  not searched before. targets/queue_seed.csv is the committed starting
+  snapshot; the live queue.csv is runtime state and is not committed.
+- targets/searched.csv is the ledger of everything searched.
+- Each nightly run takes the next BATCH_SIZE stars, searches them, vets
+  the geometrically plausible passes, appends ping-worthy candidates to
+  runs/pipeline/alerts.json, and updates runs/pipeline/status.json.
+- A run with no ping-worthy candidate is a normal, successful run.
+- The runner is resume-safe and network-tolerant: per-star failures are
+  logged, never crash a run; results are written incrementally.
+"""
+
+import csv
+import json
+import os
+import random
+import subprocess
+import sys
+import time
+import traceback
+import urllib.request
+from datetime import date, datetime
+from pathlib import Path
+
+import numpy as np
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+TARGETS_DIR = PROJECT_ROOT / "targets"
+RUNS_DIR = PROJECT_ROOT / "runs" / "pipeline"
+QUEUE_PATH = TARGETS_DIR / "queue.csv"
+QUEUE_SEED_PATH = TARGETS_DIR / "queue_seed.csv"
+SEARCHED_PATH = TARGETS_DIR / "searched.csv"
+STATUS_PATH = RUNS_DIR / "status.json"
+ALERTS_PATH = RUNS_DIR / "alerts.json"
+LOCK_PATH = RUNS_DIR / ".lock"
+POOL_CACHE_PATH = TARGETS_DIR / "queue_pool.json"
+REFILL_LOG_PATH = TARGETS_DIR / "refill_log.json"
+
+# Dwarf cuts, applied BEFORE searching (Test 1 lesson: 3 of the 7 vetted
+# "planets" orbited giants). Teff must be present and in range; log g and
+# radius are enforced only when the TIC actually has a value for them.
+TEFF_MIN, TEFF_MAX = 4000.0, 7000.0
+LOGG_MIN = 4.0
+RAD_MAX = 1.5
+TMAG_MIN, TMAG_MAX = 9.5, 12.0
+MIN_SECTORS = 2
+MIN_SECTOR_SPAN = 14
+
+# Nightly batch: ~28 s/star search (Test 1 pace) -> 200 stars is ~95 min
+# of searching, plus ~20 min vetting the plausible passes. Fits the
+# 02:00-06:00 window with margin.
+BATCH_SIZE = 200
+QUEUE_REFILL_THRESHOLD = 200  # refill when the queue drops below one night
+QUEUE_TARGET = 400  # refill up to two nights of buffer
+REFILL_TIME_BUDGET_MIN = 60
+
+# Offset sky patches (RA 45/135/225/315 x Dec -40/0/+40), deliberately
+# disjoint from the Test 1 pilot patches (RA 0/90/180/270 x Dec
+# -60/-20/+20/+60), so the queue does not race the Test 2 batch.
+PATCHES = [(ra, dec) for ra in (45, 135, 225, 315) for dec in (-40, 0, 40)]
+PATCH_RADIUS_DEG = 2.0
+
+TOI_URL = "https://exofop.ipac.caltech.edu/tess/download_toi.php?output=csv"
+CTOI_URL = "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?output=csv"
+TOI_MAX_AGE_DAYS = 30
+POOL_CACHE_MAX_AGE_DAYS = 7
+
+# Alert rule (see README): a KEEP always alerts. An UNCERTAIN alerts only
+# with strong numbers -- a weak UNCERTAIN is not worth waking anyone up.
+ALERT_UNCERTAIN_MIN_SNR = 20.0
+ALERT_DEPTH_PPM_MIN, ALERT_DEPTH_PPM_MAX = 100.0, 5000.0
+ALERT_DEPTH_RATIO_MAX = 2.0
+ALERT_SECONDARY_MAX_SNR = 3.0
+ALERT_MAX_RADIUS_REARTH = 20.0
+
+GEOMETRIC_DUR_P_MAX = 0.12  # transit duration / period; above this the
+# dip cannot be a planet (Test 1: the 5 implausible passes were 0.16-0.31)
+
+OTHER_RUN_PATTERNS = (
+    "run_test1.py",
+    "run_test2.py",
+    "run_pipeline.py",
+    "run_vetting.py",
+    "test0_toi7930.py",
+)
+
+QUEUE_FIELDS = [
+    "tic", "tmag", "ra", "dec", "sectors", "n_sectors", "sector_span",
+    "teff_k", "logg", "rad_rsun", "added_date", "source",
+]
+SEARCHED_FIELDS = [
+    "tic", "date_searched", "verdict", "period_days", "depth_ppm",
+    "combined_snr", "vetting_verdict", "run_id",
+]
+
+
+# ---------------------------------------------------------------------------
+# Small file helpers
+# ---------------------------------------------------------------------------
+
+def load_csv_rows(path):
+    if not Path(path).exists():
+        return []
+    with open(path, newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def save_csv_atomic(path, rows, fieldnames):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    with open(tmp, "w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+    tmp.replace(path)
+
+
+def load_json(path, default):
+    try:
+        return json.loads(Path(path).read_text())
+    except Exception:
+        return default
+
+
+def save_json_atomic(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2))
+    tmp.replace(path)
+
+
+def utcnow_iso():
+    return datetime.now().isoformat(timespec="seconds")
+
+
+# ---------------------------------------------------------------------------
+# Exclusions
+# ---------------------------------------------------------------------------
+
+def load_excluded_tics(root=PROJECT_ROOT):
+    """TICs that must never enter the queue: pilot/Test 1/Test 2 target
+    lists, anything already searched, and anything already queued."""
+    root = Path(root)
+    excluded = set()
+    for name in (
+        "pilot_100.csv", "pilot_100_random.csv", "vetted_20.csv",
+        "rerun_12.csv", "retry_234299464.csv", "smoke_2.csv",
+    ):
+        for row in load_csv_rows(root / "targets" / name):
+            try:
+                excluded.add(int(row["tic"]))
+            except (KeyError, TypeError, ValueError):
+                continue
+    for path in sorted((root / "targets").glob("test2_*.csv")):
+        for row in load_csv_rows(path):
+            try:
+                excluded.add(int(row["tic"]))
+            except (KeyError, TypeError, ValueError):
+                continue
+    for row in load_csv_rows(root / "targets" / "searched.csv"):
+        try:
+            excluded.add(int(row["tic"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+    for row in load_csv_rows(root / "targets" / "queue.csv"):
+        try:
+            excluded.add(int(row["tic"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return excluded
+
+
+def _download_table(url, path):
+    urllib.request.urlretrieve(url, path)
+    return path
+
+
+def load_toi_tics(root=PROJECT_ROOT):
+    """TOI TICs from the newest local copy, downloading a fresh one if
+    the newest is older than TOI_MAX_AGE_DAYS or missing."""
+    root = Path(root)
+    copies = sorted((root / "targets").glob("toi-*.csv"))
+    fresh = None
+    for path in reversed(copies):
+        try:
+            stamp = date.fromisoformat(path.stem[4:])
+        except ValueError:
+            continue
+        if (date.today() - stamp).days <= TOI_MAX_AGE_DAYS:
+            fresh = path
+            break
+    if fresh is None:
+        fresh = root / "targets" / ("toi-%s.csv" % date.today().isoformat())
+        try:
+            print("Downloading fresh TOI table from ExoFOP ...", flush=True)
+            _download_table(TOI_URL, fresh)
+        except Exception as exc:
+            print("TOI download failed (%s); using newest local copy" % exc,
+                  flush=True)
+            if copies:
+                fresh = copies[-1]
+            else:
+                return set()
+    tics = set()
+    for row in load_csv_rows(fresh):
+        try:
+            tics.add(int(row["TIC ID"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+    print("TOI exclusion set: %d TICs (%s)" % (len(tics), fresh.name),
+          flush=True)
+    return tics
+
+
+def load_ctoi_tics(root=PROJECT_ROOT):
+    """CTOI TICs, best effort: if the download fails, return an empty
+    set (the vetting-time catalog re-check still catches CTOI matches)."""
+    root = Path(root)
+    path = root / "targets" / ("ctoi-%s.csv" % date.today().isoformat())
+    try:
+        if not path.exists():
+            print("Downloading CTOI table from ExoFOP ...", flush=True)
+            _download_table(CTOI_URL, path)
+        tics = set()
+        for row in load_csv_rows(path):
+            try:
+                tics.add(int(row["TIC ID"]))
+            except (KeyError, TypeError, ValueError):
+                continue
+        print("CTOI exclusion set: %d TICs" % len(tics), flush=True)
+        return tics
+    except Exception as exc:
+        print("CTOI download failed (%s); continuing without it" % exc,
+              flush=True)
+        return set()
+
+
+# ---------------------------------------------------------------------------
+# Dwarf pool + refill
+# ---------------------------------------------------------------------------
+
+def _is_dwarf(row):
+    teff = row.get("teff_k")
+    if teff is None:
+        return False
+    if not (TEFF_MIN <= teff <= TEFF_MAX):
+        return False
+    logg = row.get("logg")
+    if logg is not None and logg < LOGG_MIN:
+        return False
+    rad = row.get("rad_rsun")
+    if rad is not None and rad > RAD_MAX:
+        return False
+    return True
+
+
+def query_dwarf_pool(root=PROJECT_ROOT):
+    """Query the TIC in the offset patches for dwarf stars. Result is
+    cached for POOL_CACHE_MAX_AGE_DAYS so repeat refills are cheap."""
+    from astropy.coordinates import SkyCoord
+    from astropy.table import Table, vstack
+    from astroquery.mast import Catalogs
+    import astropy.units as u
+
+    root = Path(root)
+    cache = load_json(POOL_CACHE_PATH, None)
+    if cache and cache.get("date"):
+        try:
+            age = (date.today() - date.fromisoformat(cache["date"])).days
+        except ValueError:
+            age = 999
+        if age <= POOL_CACHE_MAX_AGE_DAYS and cache.get("pool"):
+            print("Reusing cached dwarf pool (%d stars, %d days old)"
+                  % (len(cache["pool"]), age), flush=True)
+            return cache["pool"]
+
+    from planet_hunt.fetch import mast_timeout
+
+    tables = []
+    for ra, dec in PATCHES:
+        coord = SkyCoord(ra, dec, unit="deg")
+        try:
+            with mast_timeout(120):
+                tab = Catalogs.query_criteria(
+                    catalog="Tic", coordinates=coord,
+                    radius=PATCH_RADIUS_DEG * u.deg,
+                    Tmag=[TMAG_MIN, TMAG_MAX],
+                    Teff=[TEFF_MIN, TEFF_MAX],
+                    logg=[LOGG_MIN, 6.0],
+                    rad=[0.05, RAD_MAX],
+                )
+        except Exception as exc:
+            print("  patch RA=%s Dec=%s: filtered query failed (%s); "
+                  "retrying Tmag-only" % (ra, dec, exc), flush=True)
+            with mast_timeout(120):
+                tab = Catalogs.query_criteria(
+                    catalog="Tic", coordinates=coord,
+                    radius=PATCH_RADIUS_DEG * u.deg,
+                    Tmag=[TMAG_MIN, TMAG_MAX],
+                )
+        print("  patch RA=%s Dec=%s: %d stars" % (ra, dec, len(tab)),
+              flush=True)
+        tables.append(tab)
+    pool = vstack(tables)
+    pool = pool[np.argsort(pool["ID"])]
+    _, first_idx = np.unique(pool["ID"], return_index=True)
+    pool = pool[np.sort(first_idx)]
+
+    def _f(val):
+        try:
+            out = float(val)
+        except (TypeError, ValueError):
+            return None
+        return out if np.isfinite(out) else None
+
+    rows = []
+    for r in pool:
+        rows.append({
+            "tic": int(r["ID"]),
+            "tmag": _f(r["Tmag"]),
+            "ra": _f(r["ra"]),
+            "dec": _f(r["dec"]),
+            "teff_k": _f(r["Teff"]),
+            "logg": _f(r["logg"]),
+            "rad_rsun": _f(r["rad"]),
+        })
+    dwarfs = [r for r in rows if _is_dwarf(r)]
+    print("Pool: %d stars, %d pass the dwarf cuts"
+          % (len(rows), len(dwarfs)), flush=True)
+    save_json_atomic(POOL_CACHE_PATH,
+                     {"date": date.today().isoformat(), "pool": dwarfs})
+    return dwarfs
+
+
+def sectors_for(tic):
+    """Sectors with downloadable TESS light curves for a TIC."""
+    from lightkurve import search_lightcurve
+
+    from planet_hunt.fetch import mast_timeout, select_per_sector
+
+    with mast_timeout(120):
+        result = search_lightcurve("TIC %d" % tic, mission="TESS")
+    if len(result) == 0:
+        return []
+    picks = select_per_sector(result)
+    return sorted(s for s, _ in picks)
+
+
+def refill_queue(root=PROJECT_ROOT, target=QUEUE_TARGET,
+                 time_budget_min=REFILL_TIME_BUDGET_MIN, seed=None):
+    """Top the queue up to `target` verified stars. Checkpointed: every
+    verified star is written to the queue file immediately, and the pool
+    order is deterministic for the day, so an interrupted refill resumes
+    cleanly on the next run."""
+    root = Path(root)
+    started = time.time()
+    queue = load_csv_rows(QUEUE_PATH)
+    if len(queue) >= target:
+        print("Queue already at %d stars (target %d); no refill"
+              % (len(queue), target), flush=True)
+        return {"refilled": 0, "queue_depth": len(queue), "skipped": True}
+    excluded = load_excluded_tics(root)
+    excluded |= load_toi_tics(root)
+    excluded |= load_ctoi_tics(root)
+    pool = query_dwarf_pool(root)
+    rng = random.Random(seed if seed is not None
+                        else int(date.today().strftime("%Y%m%d")))
+    order = list(range(len(pool)))
+    rng.shuffle(order)
+    counters = {"checked": 0, "verified": 0, "excluded": 0,
+                "no_data_or_too_few_sectors": 0, "span_too_small": 0,
+                "errors": 0}
+    added = 0
+    for idx in order:
+        if len(load_csv_rows(QUEUE_PATH)) >= target:
+            break
+        if (time.time() - started) / 60.0 >= time_budget_min:
+            print("Refill time budget (%.0f min) reached" % time_budget_min,
+                  flush=True)
+            break
+        star = pool[idx]
+        tic = star["tic"]
+        if tic in excluded:
+            counters["excluded"] += 1
+            continue
+        counters["checked"] += 1
+        try:
+            sectors = sectors_for(tic)
+        except Exception as exc:
+            print("  TIC %d: sector check failed (%s)" % (tic, exc),
+                  flush=True)
+            counters["errors"] += 1
+            continue
+        if len(sectors) < MIN_SECTORS:
+            counters["no_data_or_too_few_sectors"] += 1
+            continue
+        span = max(sectors) - min(sectors)
+        if span < MIN_SECTOR_SPAN:
+            counters["span_too_small"] += 1
+            continue
+        # Reload the queue before every append: a concurrent batch run
+        # may have popped stars since we last read it.
+        queue = load_csv_rows(QUEUE_PATH)
+        if any(int(r["tic"]) == tic for r in queue):
+            continue
+        queue.append({
+            "tic": tic, "tmag": star["tmag"], "ra": star["ra"],
+            "dec": star["dec"],
+            "sectors": ";".join(str(s) for s in sectors),
+            "n_sectors": len(sectors), "sector_span": span,
+            "teff_k": star["teff_k"], "logg": star["logg"],
+            "rad_rsun": star["rad_rsun"],
+            "added_date": date.today().isoformat(),
+            "source": "pipeline-refill",
+        })
+        save_csv_atomic(QUEUE_PATH, queue, QUEUE_FIELDS)
+        counters["verified"] += 1
+        added += 1
+        print("  TIC %d: queued (%d sectors, span %d; queue now %d)"
+              % (tic, len(sectors), span, len(queue)), flush=True)
+    stats = {"refilled": added, "queue_depth": len(load_csv_rows(QUEUE_PATH)),
+             "checked": counters["checked"], "counters": counters,
+             "elapsed_min": (time.time() - started) / 60.0,
+             "date": date.today().isoformat()}
+    save_json_atomic(REFILL_LOG_PATH, stats)
+    print("Refill done: +%d stars, queue depth %d (%.1f min)"
+          % (added, stats["queue_depth"], stats["elapsed_min"]), flush=True)
+    return stats
+
+
+def ensure_queue(root=PROJECT_ROOT):
+    """First-run setup: copy the committed seed snapshot to the live
+    queue file if the live file does not exist yet."""
+    root = Path(root)
+    if not QUEUE_PATH.exists() and QUEUE_SEED_PATH.exists():
+        rows = load_csv_rows(QUEUE_SEED_PATH)
+        save_csv_atomic(QUEUE_PATH, rows, QUEUE_FIELDS)
+        print("Live queue created from seed snapshot (%d stars)"
+              % len(rows), flush=True)
+    return load_csv_rows(QUEUE_PATH)
+
+
+# ---------------------------------------------------------------------------
+# Lock + other-run detection
+# ---------------------------------------------------------------------------
+
+def acquire_lock(root=PROJECT_ROOT):
+    """Atomic lock file. Returns True if we hold the lock. A lock whose
+    pid is dead is stale and is removed first."""
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    for _attempt in range(2):
+        try:
+            fd = os.open(LOCK_PATH, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            with os.fdopen(fd, "w") as fh:
+                fh.write("%d\n%s\n" % (os.getpid(), utcnow_iso()))
+            return True
+        except FileExistsError:
+            try:
+                pid = int(LOCK_PATH.read_text().splitlines()[0])
+            except (ValueError, IndexError, OSError):
+                pid = None
+            alive = False
+            if pid:
+                try:
+                    os.kill(pid, 0)
+                    alive = True
+                except OSError:
+                    alive = False
+            if alive:
+                return False
+            print("Removing stale lock (pid %s not running)" % pid,
+                  flush=True)
+            try:
+                LOCK_PATH.unlink()
+            except OSError:
+                return False
+    return False
+
+
+def release_lock():
+    try:
+        LOCK_PATH.unlink()
+    except OSError:
+        pass
+
+
+def find_other_runs():
+    """Planet-hunt python processes other than this one (e.g. a Test 2
+    batch still running). Used to skip gracefully instead of doubling
+    the load on the Mini."""
+    try:
+        out = subprocess.run(["ps", "aux"], capture_output=True,
+                             text=True, timeout=30)
+    except Exception:
+        return []
+    mine = os.getpid()
+    found = []
+    for line in out.stdout.splitlines():
+        if not any(p in line for p in OTHER_RUN_PATTERNS):
+            continue
+        if "grep" in line:
+            continue
+        parts = line.split()
+        try:
+            pid = int(parts[1])
+        except (IndexError, ValueError):
+            continue
+        if pid == mine:
+            continue
+        # Our own parent shell / nohup wrapper may show the script path;
+        # only count real python processes.
+        if "python" not in line.lower():
+            continue
+        found.append(line.strip())
+    return found
+
+
+# ---------------------------------------------------------------------------
+# Status + alerts
+# ---------------------------------------------------------------------------
+
+def default_status():
+    return {
+        "last_run_started": None,
+        "last_run_finished": None,
+        "stars_searched_total": 0,
+        "queue_depth": 0,
+        "runs_completed": 0,
+        "last_error": None,
+        "current_state": "idle",
+        "last_run": None,
+    }
+
+
+def load_status():
+    status = default_status()
+    status.update(load_json(STATUS_PATH, {}))
+    return status
+
+
+def save_status(status):
+    save_json_atomic(STATUS_PATH, status)
+
+
+def load_alerts():
+    alerts = load_json(ALERTS_PATH, [])
+    return alerts if isinstance(alerts, list) else []
+
+
+def save_alerts(alerts):
+    save_json_atomic(ALERTS_PATH, alerts)
+
+
+def is_ping_worthy(vet_out, search_result):
+    """KEEP always alerts. UNCERTAIN alerts only with strong numbers.
+    Returns (True/False, reason string)."""
+    verdict = vet_out.get("verdict")
+    if verdict == "KEEP":
+        return True, "vetting verdict KEEP: survived every check"
+    if verdict != "UNCERTAIN":
+        return False, "vetting verdict %s is not ping-worthy" % verdict
+    snr = search_result.get("coarse_combined_snr")
+    best = search_result.get("best") or {}
+    depth = best.get("depth_ppm")
+    ratio = search_result.get("per_sector_depth_ratio")
+    sec = vet_out.get("secondary_all_sectors") or {}
+    sec_max_snr = sec.get("max_snr")
+    rp = vet_out.get("implied_radius_rearth")
+    checks = [
+        (snr is not None and snr >= ALERT_UNCERTAIN_MIN_SNR,
+         "combined SNR %.1f < %.0f" % (snr or 0, ALERT_UNCERTAIN_MIN_SNR)),
+        (depth is not None
+         and ALERT_DEPTH_PPM_MIN <= depth <= ALERT_DEPTH_PPM_MAX,
+         "depth %s ppm outside %d-%d"
+         % (depth, ALERT_DEPTH_PPM_MIN, ALERT_DEPTH_PPM_MAX)),
+        (ratio is not None and ratio <= ALERT_DEPTH_RATIO_MAX,
+         "per-sector depth ratio %s > %.1f" % (ratio, ALERT_DEPTH_RATIO_MAX)),
+        (sec_max_snr is None or sec_max_snr < ALERT_SECONDARY_MAX_SNR,
+         "secondary eclipse at %.1f sigma" % (sec_max_snr or 0)),
+        (rp is not None and rp <= ALERT_MAX_RADIUS_REARTH,
+         "implied radius %s R_earth > %.0f"
+         % (rp, ALERT_MAX_RADIUS_REARTH)),
+    ]
+    failed = [reason for ok, reason in checks if not ok]
+    if failed:
+        return False, "UNCERTAIN but weak: " + "; ".join(failed)
+    return True, ("UNCERTAIN with strong numbers (SNR %.1f, depth %.0f ppm, "
+                 "depth ratio %.2f, no secondary, Rp %.1f R_earth)"
+                 % (snr, depth, ratio, rp))
+
+
+# ---------------------------------------------------------------------------
+# The nightly batch
+# ---------------------------------------------------------------------------
+
+def run_star_with_retry(tic, tmag, root):
+    """run_star with one retry on a fetch failure (MAST flakes)."""
+    from planet_hunt.batch import run_star
+
+    result = run_star(tic, tmag, root)
+    if result.get("status") == "fetch_failed":
+        print("  fetch failed; retrying once after 60 s ...", flush=True)
+        time.sleep(60)
+        result = run_star(tic, tmag, root)
+    return result
+
+
+def _dur_over_period(result):
+    best = result.get("best") or {}
+    period = best.get("period_days")
+    duration_h = best.get("duration_hours")
+    if period and duration_h:
+        return duration_h / 24.0 / period
+    return None
+
+
+def run_batch(root=PROJECT_ROOT, limit=BATCH_SIZE, run_id=None,
+              run_dir=None):
+    """Search the next `limit` queued stars and vet the geometrically
+    plausible passes. Writes results incrementally; a crash loses at
+    most the star in flight."""
+    from planet_hunt.batch import make_fold_plot, rank_key, results_table
+    from run_vetting import vet_candidate
+    from planet_hunt import vet
+
+    root = Path(root)
+    run_id = run_id or datetime.now().strftime("%Y-%m-%dT%H%M")
+    run_dir = Path(run_dir) if run_dir else RUNS_DIR / "runs" / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    plots_dir = run_dir / "plots"
+    plots_dir.mkdir(exist_ok=True)
+    json_path = run_dir / "candidates.json"
+    started = time.time()
+
+    results = []
+    ledger_rows = load_csv_rows(SEARCHED_PATH)
+    n_done = 0
+    while n_done < limit:
+        queue = load_csv_rows(QUEUE_PATH)
+        if not queue:
+            print("Queue empty; stopping batch", flush=True)
+            break
+        row = queue[0]
+        tic = int(row["tic"])
+        tmag = float(row["tmag"])
+        # Re-check exclusions at run time: a Test 2 target list may have
+        # appeared since this star was queued.
+        if tic in load_excluded_tics(root):
+            print("[%d] TIC %d: now excluded; dropping from queue"
+                  % (n_done + 1, tic), flush=True)
+            save_csv_atomic(QUEUE_PATH, queue[1:], QUEUE_FIELDS)
+            continue
+        print("[%d/%d] TIC %d (Tmag %s) ..."
+              % (n_done + 1, limit, tic, row["tmag"]), flush=True)
+        try:
+            result = run_star_with_retry(tic, tmag, root)
+        except Exception:
+            result = {"tic": tic, "tmag": tmag, "status": "failed",
+                      "error": traceback.format_exc()}
+        result["target_sectors"] = row.get("sectors", "")
+        results.append(result)
+        save_json_atomic(json_path, results)
+        # Pop the star from the queue now, whatever happened: an ok star
+        # goes to the ledger; a failed star stays out of the ledger so a
+        # later refill may retry it (transient MAST failures heal).
+        save_csv_atomic(QUEUE_PATH, queue[1:], QUEUE_FIELDS)
+        if result.get("status") == "ok":
+            best = result.get("best") or {}
+            ledger_rows.append({
+                "tic": tic,
+                "date_searched": date.today().isoformat(),
+                "verdict": result.get("verdict", ""),
+                "period_days": best.get("period_days"),
+                "depth_ppm": best.get("depth_ppm"),
+                "combined_snr": result.get("coarse_combined_snr"),
+                "vetting_verdict": "",
+                "run_id": run_id,
+            })
+            save_csv_atomic(SEARCHED_PATH, ledger_rows, SEARCHED_FIELDS)
+        n_done += 1
+        status = load_status()
+        status["queue_depth"] = len(load_csv_rows(QUEUE_PATH))
+        status["stars_searched_total"] = len(ledger_rows)
+        save_status(status)
+        print("  -> %s verdict=%s P=%.4f d depth=%.0f ppm SNR=%.1f (%.0fs)"
+              % (result.get("status"), result.get("verdict", "-"),
+                 ((result.get("best") or {}).get("period_days") or 0),
+                 ((result.get("best") or {}).get("depth_ppm") or 0),
+                 result.get("coarse_combined_snr") or 0,
+                 result.get("elapsed_s", 0)), flush=True)
+
+    # Vet the geometrically plausible passes.
+    plausible = []
+    for r in results:
+        if r.get("verdict") != "pass":
+            continue
+        dop = _dur_over_period(r)
+        if dop is not None and dop <= GEOMETRIC_DUR_P_MAX:
+            plausible.append(r)
+    print("Vetting %d geometrically plausible passes ..." % len(plausible),
+          flush=True)
+    vetting = []
+    alerts = load_alerts()
+    alert_tics = {a["tic"] for a in alerts}
+    new_alerts = []
+    if plausible:
+        try:
+            catalog = vet.catalog_recheck([r["tic"] for r in plausible])
+        except Exception as exc:
+            print("Catalog re-check failed (%s); vetting without it"
+                  % exc, flush=True)
+            catalog = {"toi": [], "confirmed": [], "ctoi": [],
+                       "errors": [str(exc)]}
+        for r in plausible:
+            tic = r["tic"]
+            print("=== vetting TIC %d ===" % tic, flush=True)
+            try:
+                vout = vet_candidate(tic, r, catalog, root, plots_dir)
+            except Exception:
+                print("  vetting crashed for TIC %d:\n%s"
+                      % (tic, traceback.format_exc()), flush=True)
+                vout = {"tic": tic, "verdict": "UNCERTAIN",
+                        "reasons": ["vetting crashed; see log"],
+                        "error": traceback.format_exc()}
+            vetting.append(vout)
+            # Record the vetting verdict in the ledger.
+            for row in ledger_rows:
+                if int(row["tic"]) == tic and row.get("run_id") == run_id:
+                    row["vetting_verdict"] = vout.get("verdict", "")
+            save_csv_atomic(SEARCHED_PATH, ledger_rows, SEARCHED_FIELDS)
+            worthy, why = is_ping_worthy(vout, r)
+            print("  ping-worthy: %s (%s)" % (worthy, why), flush=True)
+            if worthy and tic not in alert_tics:
+                best = r.get("best") or {}
+                alert = {
+                    "tic": tic,
+                    "period_days": best.get("period_days"),
+                    "depth_ppm": best.get("depth_ppm"),
+                    "duration_hours": best.get("duration_hours"),
+                    "combined_snr": r.get("coarse_combined_snr"),
+                    "sectors": r.get("sectors"),
+                    "n_sectors": len(r.get("sectors") or []),
+                    "vetting_verdict": vout.get("verdict"),
+                    "vetting_reasons": vout.get("reasons"),
+                    "implied_radius_rearth": vout.get("implied_radius_rearth"),
+                    "odd_even_ratio": r.get("odd_even_ratio"),
+                    "per_sector_depth_ratio": r.get("per_sector_depth_ratio"),
+                    "fold_plot": vout.get("fold_plot"),
+                    "first_seen": date.today().isoformat(),
+                    "run_id": run_id,
+                    "why_ping_worthy": why,
+                }
+                alerts.append(alert)
+                alert_tics.add(tic)
+                new_alerts.append(alert)
+        save_alerts(alerts)
+
+    # Ranked table + top-10 plots, as in Test 1.
+    ranked = sorted(results, key=rank_key)
+    rows = results_table(results)
+    if rows:
+        save_csv_atomic(run_dir / "candidates.csv", rows,
+                        list(rows[0].keys()))
+    plots = []
+    for r in ranked:
+        if len(plots) >= 10:
+            break
+        if r.get("status") != "ok" or not r.get("best"):
+            continue
+        try:
+            out_path = plots_dir / ("tic_%d_fold.png" % r["tic"])
+            make_fold_plot(r["tic"], r, out_path, root)
+            plots.append(str(out_path))
+        except Exception as exc:
+            print("Plot failed for TIC %d: %s" % (r["tic"], exc), flush=True)
+    verdict_counts = {}
+    for r in results:
+        key = r.get("verdict", r.get("status", "unknown"))
+        verdict_counts[key] = verdict_counts.get(key, 0) + 1
+    summary = {
+        "run_id": run_id,
+        "n_targets": n_done,
+        "n_ok": sum(1 for r in results if r.get("status") == "ok"),
+        "verdict_counts": verdict_counts,
+        "n_vetted": len(vetting),
+        "vetting_verdicts": {
+            v: sum(1 for x in vetting if x.get("verdict") == v)
+            for v in ("KEEP", "REJECT", "UNCERTAIN")
+        },
+        "n_new_alerts": len(new_alerts),
+        "new_alert_tics": [a["tic"] for a in new_alerts],
+        "total_elapsed_min": (time.time() - started) / 60.0,
+        "plots": plots,
+        "candidates_json": str(json_path),
+    }
+    save_json_atomic(run_dir / "summary.json", summary)
+    print(json.dumps(summary, indent=2), flush=True)
+    return summary
