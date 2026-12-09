@@ -12,6 +12,9 @@ Design (also documented in the README section "Autonomous pipeline"):
 - A run with no ping-worthy candidate is a normal, successful run.
 - The runner is resume-safe and network-tolerant: per-star failures are
   logged, never crash a run; results are written incrementally.
+- While a run is going, the runner rewrites docs/data.json at run start
+  and every 25 stars and pushes just that file, so the public site shows
+  "running" with progress instead of the previous snapshot's "idle".
 """
 
 import csv
@@ -57,6 +60,7 @@ MIN_SECTOR_SPAN = 14
 # of searching, plus ~20 min vetting the plausible passes. Fits the
 # 02:00-06:00 window with margin.
 BATCH_SIZE = 200
+LIVE_STATUS_EVERY = 25  # push a live dashboard update every N stars
 QUEUE_REFILL_THRESHOLD = 200  # refill when the queue drops below one night
 QUEUE_TARGET = 400  # refill up to two nights of buffer
 REFILL_TIME_BUDGET_MIN = 60
@@ -543,6 +547,9 @@ def default_status():
         "runs_completed": 0,
         "last_error": None,
         "current_state": "idle",
+        "run_id": None,
+        "progress_done": 0,
+        "progress_total": 0,
         "last_run": None,
     }
 
@@ -619,13 +626,30 @@ def _latest_run_dir(root=PROJECT_ROOT):
     return sorted(dirs)[-1]
 
 
+def _latest_completed_run_dir(root=PROJECT_ROOT):
+    """Most recent run dir that actually finished (has a summary.json).
+    A run still in progress has candidates.json but no summary.json
+    yet; the dashboard keeps showing the last completed batch until
+    the new one lands instead of blanking the section mid-run."""
+    base = Path(root) / "runs" / "pipeline" / "runs"
+    if not base.exists():
+        return None
+    for d in sorted((x for x in base.iterdir() if x.is_dir()),
+                    reverse=True):
+        if (d / "summary.json").exists():
+            return d
+    return None
+
+
 def write_dashboard_data(root=PROJECT_ROOT, summary=None):
     """Rewrite docs/data.json from the live pipeline state, and copy the
     latest run's plots into docs/plots/<run-id>/ so the GitHub Pages
     site (which serves docs/ as its root) can show them.
 
     data.json schema (also documented in docs/index.html):
-      generated, status (as in runs/pipeline/status.json), queue_depth,
+      generated, status (as in runs/pipeline/status.json, plus the
+      in-progress run_id and progress_done/progress_total while a run
+      is going), queue_depth,
       stars_searched_total, runs_completed, latest_batch (the most
       recent run summary + verdict counts), alerts (ping-worthy
       candidates, with fold-plot paths relative to docs/), and
@@ -637,7 +661,7 @@ def write_dashboard_data(root=PROJECT_ROOT, summary=None):
     root = Path(root)
     status = load_status()
     alerts = load_alerts()
-    run_dir = _latest_run_dir(root)
+    run_dir = _latest_completed_run_dir(root)
     latest_batch = None
     recent = []
     if run_dir is not None:
@@ -702,6 +726,9 @@ def write_dashboard_data(root=PROJECT_ROOT, summary=None):
             "last_run_finished": status.get("last_run_finished"),
             "queue_depth": status.get("queue_depth"),
             "last_error": status.get("last_error"),
+            "run_id": status.get("run_id"),
+            "progress_done": status.get("progress_done", 0),
+            "progress_total": status.get("progress_total", 0),
         },
         "queue_depth": status.get("queue_depth"),
         "stars_searched_total": status.get("stars_searched_total"),
@@ -757,24 +784,64 @@ def publish_dashboard(root=PROJECT_ROOT, run_id=None):
     commit = git("commit", "-m", msg)
     if commit.returncode != 0:
         return False, "git commit failed: %s" % commit.stderr.strip()[-300:]
+    ok, detail = _push_with_rebase_retry(root, git)
+    if ok:
+        return True, "published run %s%s" % (run_dir.name, detail)
+    return False, ("push failed; leaving the commit local to retry "
+                   "next run: %s" % detail)
+
+
+def _push_with_rebase_retry(root, git):
+    """Push main; if the remote moved since our last fetch, pull
+    --rebase and push again. A failed rebase is aborted, leaving the
+    branch and the working tree exactly as they were -- the rebase
+    never touches another agent's uncommitted work (git itself
+    refuses to start a rebase that would overwrite it). Returns
+    (ok, detail) where detail explains a rebase retry or a failure."""
     push = git("push", "origin", "main")
     if push.returncode == 0:
-        return True, "published run %s" % run_dir.name
-    # Push failed (usually the remote moved): retry once after a rebase,
-    # but only if the working tree is otherwise clean -- never touch
-    # another agent's uncommitted work.
-    dirty = git("status", "--porcelain").stdout.strip()
-    if dirty:
-        return False, ("push failed and working tree is dirty; leaving "
-                       "the commit local to retry next run: %s"
-                       % push.stderr.strip()[-200:])
+        return True, ""
     rebase = git("pull", "--rebase")
     if rebase.returncode != 0:
+        git("rebase", "--abort")  # best effort; a no-op if no rebase ran
         return False, "pull --rebase failed: %s" % rebase.stderr.strip()[-300:]
     push2 = git("push", "origin", "main")
     if push2.returncode == 0:
-        return True, "published run %s (after rebase)" % run_dir.name
+        return True, " (after rebase)"
     return False, "push failed after rebase: %s" % push2.stderr.strip()[-300:]
+
+
+def publish_live_status(root=PROJECT_ROOT, run_id=None, done=0, total=0):
+    """Publish a mid-run dashboard snapshot: rewrite docs/data.json
+    from the live status (current_state "running", run id, progress
+    done/total, queue depth) and push just that file, so the public
+    site shows the run while it is still going instead of the
+    previous snapshot's "idle". Best effort like publish_dashboard:
+    a failed publish never fails the run -- the commit stays local
+    and the next update (or the end-of-run publish) retries.
+    Returns (ok, message)."""
+    root = Path(root)
+    write_dashboard_data(root)
+
+    def git(*args, timeout=120):
+        return subprocess.run(["git"] + list(args), cwd=str(root),
+                              capture_output=True, text=True,
+                              timeout=timeout)
+
+    add = git("add", "docs/data.json")
+    if add.returncode != 0:
+        return False, "git add failed: %s" % add.stderr.strip()[-300:]
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return True, "live status unchanged"
+    msg = ("Pipeline run %s: live status (%d/%d stars)"
+           % (run_id, done, total))
+    commit = git("commit", "-m", msg)
+    if commit.returncode != 0:
+        return False, "git commit failed: %s" % commit.stderr.strip()[-300:]
+    ok, detail = _push_with_rebase_retry(root, git)
+    if ok:
+        return True, "published live status %d/%d%s" % (done, total, detail)
+    return False, "live push failed; retry next update: %s" % detail
 
 
 # ---------------------------------------------------------------------------
@@ -803,10 +870,13 @@ def _dur_over_period(result):
 
 
 def run_batch(root=PROJECT_ROOT, limit=BATCH_SIZE, run_id=None,
-              run_dir=None):
+              run_dir=None, progress_callback=None):
     """Search the next `limit` queued stars and vet the geometrically
     plausible passes. Writes results incrementally; a crash loses at
-    most the star in flight."""
+    most the star in flight. Every LIVE_STATUS_EVERY stars (except
+    the last, which the end-of-run publish covers), calls
+    progress_callback(n_done, limit, run_id) if one was given, so the
+    caller can push a live dashboard update."""
     from planet_hunt.batch import make_fold_plot, rank_key, results_table
     from run_vetting import vet_candidate
     from planet_hunt import vet
@@ -869,7 +939,13 @@ def run_batch(root=PROJECT_ROOT, limit=BATCH_SIZE, run_id=None,
         status = load_status()
         status["queue_depth"] = len(load_csv_rows(QUEUE_PATH))
         status["stars_searched_total"] = len(ledger_rows)
+        status["run_id"] = run_id
+        status["progress_done"] = n_done
+        status["progress_total"] = limit
         save_status(status)
+        if (progress_callback is not None
+                and n_done % LIVE_STATUS_EVERY == 0 and n_done < limit):
+            progress_callback(n_done, limit, run_id)
         print("  -> %s verdict=%s P=%.4f d depth=%.0f ppm SNR=%.1f (%.0fs)"
               % (result.get("status"), result.get("verdict", "-"),
                  ((result.get("best") or {}).get("period_days") or 0),

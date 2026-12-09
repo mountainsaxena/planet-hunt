@@ -147,7 +147,16 @@ runs `run_pipeline.py`, which:
    run's plots to `docs/plots/<run-id>/`, then commits and pushes
    `docs/` plus the run's `candidates.json`/`summary.json`. The public
    site updates with every run. A failed publish never fails the run —
-   the commit stays local and the next run retries.
+   the commit stays local and the next run retries. Pushes are
+   rebase-robust: if the remote moved, the runner pulls `--rebase`
+   and retries (aborting the rebase if it fails), so a change pushed
+   mid-run never strands the run's publish.
+5. **Keeps the site live during the run**: at run start, and every 25
+   stars, the runner rewrites `docs/data.json` (current_state
+   `running`, run id, progress n/N, queue depth) and pushes just that
+   file, so the dashboard shows the run in progress instead of the
+   previous snapshot's `idle`. While a run is going, the "latest
+   batch" section keeps showing the last completed run.
 
 ### What is ping-worthy
 
@@ -162,7 +171,8 @@ runs `run_pipeline.py`, which:
 
 - `runs/pipeline/status.json` — last run started/finished, stars
   searched total, queue depth, runs completed, last error, current
-  state (`idle` / `running`), last run summary.
+  state (`idle` / `running`), run id and progress (`progress_done` /
+  `progress_total`) while a run is going, last run summary.
 - `runs/pipeline/alerts.json` — append-only list of ping-worthy
   candidates (TIC, period, depth, duration, SNR, sectors, vetting
   verdict and reasons, fold-plot path, first-seen date, run id).

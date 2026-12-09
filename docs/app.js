@@ -72,8 +72,15 @@
 
     var status = data.status || {};
     var cards = document.getElementById("status-cards");
+    var pipelineValue = status.current_state || "—";
+    var pipelineSub = "";
+    if (status.current_state === "running" && status.progress_total) {
+      pipelineValue += " — " + fmtNum(status.progress_done || 0) + "/" +
+        fmtNum(status.progress_total) + " stars";
+      if (status.run_id) pipelineSub = "run " + status.run_id;
+    }
     var defs = [
-      ["Pipeline", status.current_state || "—", ""],
+      ["Pipeline", pipelineValue, pipelineSub],
       ["Queue depth", fmtNum(data.queue_depth), "stars waiting"],
       ["Stars searched", fmtNum(data.stars_searched_total), "total"],
       ["Runs completed", fmtNum(data.runs_completed), "nightly runs"],

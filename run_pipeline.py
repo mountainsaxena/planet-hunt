@@ -23,6 +23,7 @@ import json
 import sys
 import time
 import traceback
+from datetime import datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -36,6 +37,7 @@ from planet_hunt.pipeline import (
     find_other_runs,
     load_status,
     publish_dashboard,
+    publish_live_status,
     refill_queue,
     release_lock,
     run_batch,
@@ -103,12 +105,36 @@ def main():
                   % ((time.time() - started) / 60.0), flush=True)
             return 0
 
-        summary = run_batch(limit=limit)
+        # The run id is the local start time, as run_batch generates it
+        # when none is given; generating it here lets the dashboard
+        # show the run (and its progress) from the very first star.
+        run_id = datetime.now().strftime("%Y-%m-%dT%H%M")
+        status = load_status()
+        status["run_id"] = run_id
+        status["progress_done"] = 0
+        status["progress_total"] = limit
+        save_status(status)
+        if not args.dry_run:
+            ok, msg = publish_live_status(run_id=run_id, done=0,
+                                          total=limit)
+            print("Live status publish: %s" % msg, flush=True)
+
+        def _live_progress(n_done, total, rid):
+            if args.dry_run:
+                return
+            ok, msg = publish_live_status(run_id=rid, done=n_done,
+                                          total=total)
+            print("Live status publish: %s" % msg, flush=True)
+
+        summary = run_batch(limit=limit, run_id=run_id,
+                            progress_callback=_live_progress)
         status = load_status()
         status["current_state"] = "idle"
         status["last_run_finished"] = utcnow_iso()
         status["runs_completed"] = status.get("runs_completed", 0) + 1
         status["last_run"] = summary
+        status["progress_done"] = summary.get("n_targets", limit)
+        status["progress_total"] = limit
         save_status(status)
         if not args.dry_run:
             ok, msg = publish_dashboard()
