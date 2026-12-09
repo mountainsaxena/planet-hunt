@@ -119,6 +119,12 @@ def classify(result):
 
     if depth is None or duration is None:
         return "noise", "no BLS fit"
+    # A non-finite fit is not a signal of any kind -- it means the search
+    # itself failed (e.g. a degenerate error column). Never let it reach
+    # a pass/watch/likely_eb verdict on the strength of a NaN depth.
+    for v in (depth, duration, combined_snr):
+        if v is not None and not np.isfinite(v):
+            return "noise", "non-finite BLS fit (invalid search result)"
     depth_consistent = depth_ratio is not None and depth_ratio <= GATE_DEPTH_CONSISTENCY_MAX
     depth_ok = GATE_DEPTH_PPM_MIN <= depth <= GATE_DEPTH_PPM_MAX
     duration_ok = GATE_DURATION_H_MIN <= duration <= GATE_DURATION_H_MAX
@@ -166,19 +172,37 @@ def run_star(tic, tmag, project_root):
         sectors = sorted({lc.meta.get("SECTOR") for lc in collection})
         result["sectors"] = sectors
         result["n_points"] = int(len(stitched))
+        # Flatten and bin each sector separately (mirrors Test 0). A
+        # sector that cannot be cleaned (e.g. nearly all-NaN QLP data)
+        # is skipped, not allowed to fail the whole star.
         flat_by_sector = {}
         binned_by_sector = {}
+        skipped_sectors = []
         for lc in collection:
             sector = lc.meta.get("SECTOR")
-            flat = clean_and_flatten(lc)
+            try:
+                flat = clean_and_flatten(lc)
+                binned = bin_for_search(flat, bin_minutes=10.0)
+            except Exception as exc:  # noqa: BLE001 - skip the bad sector
+                print(f"  sector {sector}: clean/flatten failed ({exc}); skipping sector")
+                skipped_sectors.append(sector)
+                continue
             flat_by_sector[sector] = flat
-            binned_by_sector[sector] = bin_for_search(flat, bin_minutes=10.0)
+            binned_by_sector[sector] = binned
+        if skipped_sectors:
+            result["skipped_sectors"] = skipped_sectors
+        if not binned_by_sector:
+            raise RuntimeError("no sector could be cleaned/flattened")
+        sectors = sorted(binned_by_sector)
+        result["sectors"] = sectors  # only the sectors actually searched
         grid, combined, _per_sector = combined_bls_power(
             [binned_by_sector[s] for s in sectors], PERIOD_GRID
         )
         coarse_idx = int(np.argmax(combined))
         coarse_period = float(grid[coarse_idx])
         coarse_snr = float(combined[coarse_idx])
+        if not (np.isfinite(coarse_period) and np.isfinite(coarse_snr)):
+            raise RuntimeError("no finite combined BLS power")
         result["coarse_period_days"] = coarse_period
         result["coarse_combined_snr"] = coarse_snr
 
@@ -202,12 +226,20 @@ def run_star(tic, tmag, project_root):
         # Keep the best sector's own fit for the odd/even test: it must
         # run on that sector's own data, where its own period/t0 are
         # coherent (mirrors test0_toi7930.py).
+        if not all(np.isfinite(v) for v in (
+            best["period_days"], best["depth_ppm"],
+            best["duration_hours"], best["snr"],
+        )):
+            raise RuntimeError("non-finite narrow BLS fit")
         sector_period = best["period_days"]
         sector_t0 = best["t0"]
         scored_periods = [
             r for r in per_sector
             if r.get("snr") is not None and r.get("period_days") is not None
+            and np.isfinite(r["snr"]) and np.isfinite(r["period_days"])
         ]
+        if not scored_periods:
+            raise RuntimeError("no sector with a finite period measurement")
         consensus = float(np.average(
             [r["period_days"] for r in scored_periods],
             weights=[r["snr"] for r in scored_periods],
