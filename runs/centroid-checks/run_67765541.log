@@ -1,0 +1,19 @@
+=== TIC 67765541 ===
+  sector 18: downloading TPF...
+    ok: author=TESS-SPOC exptime=1800.0
+  sector 58: downloading TPF...
+    ok: author=TESS-SPOC exptime=200.0
+  sector 85: downloading TPF...
+    ok: author=TESS-SPOC exptime=200.0
+  ephemeris: dip offset 0.030 d (0.37 x duration); t0 corrected
+  sector 18: measuring centroid...
+    skipped: too few in/out cadences: 9/18
+  sector 58: measuring centroid...
+    shift -4.34/+14.11 arcsec (sig 0.33/0.55 pix), depth -459 ppm
+  sector 85: measuring centroid...
+    shift +9.06/+-15.57 arcsec (sig 0.30/0.51 pix), depth -375 ppm
+  gaia: ok (29 sources)
+  VERDICT ON-TARGET: centroid shift 3.7 +/- 5.9 arcsec (0.6 sigma, 0.17 pix) is consistent with the target star
+  plot: /Users/sonamsaxena/ml/planet-hunt/runs/centroid-checks/plots/tic_67765541_centroid.png
+=== SUMMARY ===
+TIC 67765541: ON-TARGET

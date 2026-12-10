@@ -1,4 +1,4 @@
-# Centroid checks — TIC 191600157 and TIC 195084901
+# Centroid checks — TIC 191600157, TIC 195084901 and TIC 67765541
 
 Difference-image centroid test on SPOC Target Pixel Files: D = median(out-of-transit) - median(in-transit) over local windows; the flux-weighted centroid of D locates the transit source. Compared with the target catalog position (TPF WCS) and nearby Gaia DR3 stars. TESS pixel = 21 arcsec. Uncertainties are 1-sigma from 200 bootstrap resamples of the in/out cadences.
 
@@ -74,3 +74,38 @@ Plot: `plots/tic_191600157_centroid.png`
 ## TIC 195084901 — ?
 
 No usable data: no TPF available in any sector
+
+## TIC 67765541 — ON-TARGET
+
+Period 6.4350 d, t0 (pipeline) 1794.8030 BTJD, t0 used 1794.8330. dip offset 0.030 d (0.37 x duration); t0 corrected
+
+| sector | shift dx (arcsec) | shift dy (arcsec) | sigma (pix) | depth seen (ppm) | n_in/n_out |
+|---|---|---|---|---|---|
+| 18 | — | — | — | — | too few in/out cadences: 9/18 |
+| 58 | -4.34 | 14.11 | 0.33/0.55 | -459 | 133/307 |
+| 85 | 9.06 | -15.57 | 0.30/0.51 | -375 | 74/201 |
+
+Combined shift: **3.66 +/- 5.91 arcsec** (dx 3.00 +/- 4.69, dy -2.09 +/- 7.84; 0.17 pix, 0.6 sigma, 2 sectors).
+
+**Verdict: ON-TARGET** — centroid shift 3.7 +/- 5.9 arcsec (0.6 sigma, 0.17 pix) is consistent with the target star
+
+Gaia neighbours within 60 arcsec (G, separation, flux fraction in aperture, eclipse depth needed to explain the signal):
+
+| Gaia source | G | sep (arcsec) | in aperture | flux frac | eclipse needed | can produce |
+|---|---|---|---|---|---|---|
+| 143222728231489664 | 11.53 | 0.3 | yes | 0.998 | 0% | yes |
+| 143222732528303360 | 20.61 | 13.7 | yes | 0.000 | 349% | no |
+| 143222728233776896 | 19.09 | 20.1 | yes | 0.001 | 86% | yes |
+| 143222728231497600 | 19.66 | 24.4 | yes | 0.001 | 146% | no |
+| 143128891786035968 | 20.46 | 34.2 | no | 0.000 | 304% | no |
+| 143222762591406592 | 20.47 | 42.9 | no | 0.000 | 308% | no |
+| 143222663809099648 | 16.66 | 43.8 | no | 0.009 | 9% | yes |
+| 143129651995214336 | 20.06 | 47.4 | no | 0.000 | 211% | no |
+| 143223522802557696 | 19.51 | 49.0 | no | 0.001 | 127% | no |
+| 143222693871758720 | 17.58 | 49.7 | no | 0.004 | 21% | yes |
+| 143223488442547328 | 21.00 | 49.9 | no | 0.000 | 502% | no |
+| 143129651996731264 | 13.86 | 52.6 | no | 0.117 | 1% | yes |
+| 143222762591236864 | 19.31 | 53.8 | no | 0.001 | 105% | no |
+| 143128891786035712 | 16.07 | 59.4 | no | 0.015 | 5% | yes |
+
+Plot: `plots/tic_67765541_centroid.png`
