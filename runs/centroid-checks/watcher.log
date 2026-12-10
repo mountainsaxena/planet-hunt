@@ -1,0 +1,5 @@
+[Wed Dec  9 08:52:00 PST 2026] watcher started
+[Wed Dec  9 08:53:40 PST 2026] probe 1: MAST still down
+PROBE OK rows=19
+[Wed Dec  9 09:03:51 PST 2026] MAST recovered after 2 probes; launching centroid run
+[Wed Dec  9 09:19:46 PST 2026] centroid run finished, exit 0
