@@ -2,8 +2,9 @@
 
 Design (also documented in the README section "Autonomous pipeline"):
 - targets/queue.csv is the live queue of verified dwarf stars, each with
-  >= 2 sectors spanning >= 14 sector numbers, not in the TOI catalog and
-  not searched before. targets/queue_seed.csv is the committed starting
+  >= 2 sectors spanning >= 14 sector numbers, not in the TOI/CTOI
+  catalogs, no prior SPOC or FFI threshold-crossing event, and not
+  searched before. targets/queue_seed.csv is the committed starting
   snapshot; the live queue.csv is runtime state and is not committed.
 - targets/searched.csv is the ledger of everything searched.
 - Each nightly run takes the next BATCH_SIZE stars, searches them, vets
@@ -21,6 +22,7 @@ import csv
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import time
@@ -76,6 +78,10 @@ PATCH_RADIUS_DEG = 2.0
 TOI_URL = "https://exofop.ipac.caltech.edu/tess/download_toi.php?output=csv"
 CTOI_URL = "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?output=csv"
 TOI_MAX_AGE_DAYS = 30
+MAST_TCE_INDEX_URL = ("https://archive.stsci.edu/tess/"
+                      "bulk_downloads/bulk_downloads_tce.html")
+EXOMINER_FFI_URL = ("https://zenodo.org/api/records/17707413/"
+                    "files/vetting_catalog_FFI.csv/content")
 POOL_CACHE_MAX_AGE_DAYS = 7
 
 # Alert rule (see README): a KEEP always alerts. An UNCERTAIN alerts only
@@ -256,6 +262,100 @@ def load_ctoi_tics(root=PROJECT_ROOT):
         return set()
 
 
+def _tics_from_tce_csv(path, column):
+    """TIC set from a TCE catalog CSV whose header may be preceded by
+    #-comment lines (MAST tcestats and the ExoMiner vetting catalogs
+    both do this, so load_csv_rows cannot read them)."""
+    tics = set()
+    with open(path, newline="") as fh:
+        lines = (line for line in fh if not line.startswith("#"))
+        for row in csv.DictReader(lines):
+            try:
+                tics.add(int(float(row[column])))
+            except (KeyError, TypeError, ValueError):
+                continue
+    return tics
+
+
+def load_spoc_tce_tics(root=PROJECT_ROOT):
+    """TICs with a SPOC threshold-crossing event in any sector run,
+    from the MAST bulk-download tcestats tables. Raw tables are cached
+    in targets/tce_stats/ and only new runs are downloaded; the parsed
+    TIC union is cached in targets/spoc_tce_tics.json and rebuilt only
+    when a new table arrives. Best effort: on any network failure, fall
+    back to whatever is already cached (possibly empty)."""
+    root = Path(root)
+    cache_dir = root / "targets" / "tce_stats"
+    parsed_path = root / "targets" / "spoc_tce_tics.json"
+    downloaded = False
+    try:
+        with urllib.request.urlopen(MAST_TCE_INDEX_URL,
+                                    timeout=30) as resp:
+            index = resp.read().decode("utf-8", "replace")
+        hrefs = sorted(set(re.findall(
+            r"href=\"([^\"]+_dvr-tcestats\.csv)\"", index)))
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        for href in hrefs:
+            dest = cache_dir / href.rsplit("/", 1)[-1]
+            if dest.exists():
+                continue
+            url = urllib.request.urljoin(MAST_TCE_INDEX_URL, href)
+            print("Downloading SPOC TCE table %s ..." % dest.name,
+                  flush=True)
+            _download_table(url, dest)
+            downloaded = True
+    except Exception as exc:
+        print("SPOC TCE index/download failed (%s); using cache" % exc,
+              flush=True)
+    if not downloaded and parsed_path.exists():
+        tics = set(json.loads(parsed_path.read_text()))
+    else:
+        tics = set()
+        for path in sorted(cache_dir.glob("*_dvr-tcestats.csv")):
+            tics |= _tics_from_tce_csv(path, "ticid")
+        if tics:
+            save_json_atomic(parsed_path, sorted(tics))
+    print("SPOC TCE exclusion set: %d TICs" % len(tics), flush=True)
+    return tics
+
+
+def load_ffi_tce_tics(root=PROJECT_ROOT):
+    """TICs with a SPOC full-frame-image threshold-crossing event,
+    from the ExoMiner++ 2.0 FFI vetting catalog on Zenodo (record
+    17707413). Cached like the TOI table: re-downloaded when the
+    newest copy is older than TOI_MAX_AGE_DAYS. Best effort: empty
+    set on failure with no local copy."""
+    root = Path(root)
+    copies = sorted((root / "targets").glob("exominer_ffi-*.csv"))
+    fresh = None
+    for path in reversed(copies):
+        try:
+            stamp = date.fromisoformat(path.stem[len("exominer_ffi-"):])
+        except ValueError:
+            continue
+        if (date.today() - stamp).days <= TOI_MAX_AGE_DAYS:
+            fresh = path
+            break
+    if fresh is None:
+        fresh = root / "targets" / ("exominer_ffi-%s.csv"
+                                    % date.today().isoformat())
+        try:
+            print("Downloading ExoMiner FFI vetting catalog ...",
+                  flush=True)
+            _download_table(EXOMINER_FFI_URL, fresh)
+        except Exception as exc:
+            print("FFI catalog download failed (%s); using newest "
+                  "local copy" % exc, flush=True)
+            if copies:
+                fresh = copies[-1]
+            else:
+                return set()
+    tics = _tics_from_tce_csv(fresh, "target_id")
+    print("FFI TCE exclusion set: %d TICs (%s)"
+          % (len(tics), fresh.name), flush=True)
+    return tics
+
+
 # ---------------------------------------------------------------------------
 # Dwarf pool + refill
 # ---------------------------------------------------------------------------
@@ -383,6 +483,8 @@ def refill_queue(root=PROJECT_ROOT, target=QUEUE_TARGET,
     excluded = load_excluded_tics(root)
     excluded |= load_toi_tics(root)
     excluded |= load_ctoi_tics(root)
+    excluded |= load_spoc_tce_tics(root)
+    excluded |= load_ffi_tce_tics(root)
     pool = query_dwarf_pool(root)
     rng = random.Random(seed if seed is not None
                         else int(date.today().strftime("%Y%m%d")))

@@ -127,14 +127,15 @@ The Mini now hunts on its own. Every night at 2:00am PT a launchd job
 runs `run_pipeline.py`, which:
 
 1. **Refills the target queue** (`targets/queue.csv`) when it drops below
-   200 stars, by querying the TIC for dwarf stars (Teff 4000–7000 K,
+   500 stars, by querying the TIC for dwarf stars (Teff 4000–7000 K,
    log g ≥ 4.0 when known, R ≤ 1.5 R☉ when known, Tmag 9.5–12) in sky
    patches offset from the Test 1 pilot patches, excluding the TOI
-   catalog, CTOI entries, the Test 1 pilot list, the Test 2 list, and
-   everything already searched. Each queued star is verified to have
+   catalog, CTOI entries, stars with a prior SPOC or FFI
+   threshold-crossing event, the Test 1 pilot list, the Test 2 list,
+   and everything already searched. Each queued star is verified to have
    light curves in ≥ 2 sectors spanning ≥ 14 sector numbers before it
    is queued.
-2. **Searches the next 200 queued stars** with the validated pipeline
+2. **Searches the next 500 queued stars** with the validated pipeline
    (per-sector BLS, MAD clip, odd/even test), then **vets the
    geometrically plausible passes** (duration/period ≤ 0.12) with the
    section 5 checks (fold shape, secondary eclipse, raw transits,

@@ -12,3 +12,6 @@ runs/pipeline/status.json
 runs/pipeline/alerts.json
 runs/pipeline/.lock
 runs/pipeline/logs/
+targets/tce_stats/
+targets/spoc_tce_tics.json
+targets/exominer_ffi-*.csv
