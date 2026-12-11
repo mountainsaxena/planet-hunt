@@ -56,14 +56,16 @@ TMAG_MIN, TMAG_MAX = 9.5, 12.0
 MIN_SECTORS = 2
 MIN_SECTOR_SPAN = 14
 
-# Nightly batch: ~28 s/star search (Test 1 pace) -> 200 stars is ~95 min
-# of searching, plus ~20 min vetting the plausible passes. Fits the
-# 02:00-06:00 window with margin.
-BATCH_SIZE = 200
+# Nightly batch: measured pace Dec 11 was 200 stars in 28 min
+# (8.4 s/star incl. vetting), so 500 stars is ~70 min of searching.
+# Refill verification (~221 stars/hour, sequential MAST queries) is
+# the real cap; 150 min of refill sustains ~500/night. Fits the
+# 02:00-06:00 window.
+BATCH_SIZE = 500
 LIVE_STATUS_EVERY = 25  # push a live dashboard update every N stars
-QUEUE_REFILL_THRESHOLD = 200  # refill when the queue drops below one night
-QUEUE_TARGET = 400  # refill up to two nights of buffer
-REFILL_TIME_BUDGET_MIN = 60
+QUEUE_REFILL_THRESHOLD = 500  # refill when the queue drops below one night
+QUEUE_TARGET = 1000  # refill up to two nights of buffer
+REFILL_TIME_BUDGET_MIN = 150
 
 # Offset sky patches (RA 45/135/225/315 x Dec -40/0/+40), deliberately
 # disjoint from the Test 1 pilot patches (RA 0/90/180/270 x Dec
