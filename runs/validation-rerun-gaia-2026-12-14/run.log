@@ -1,0 +1,39 @@
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+ESA Gaia probe ok= False
+Using GAVO DR3 mirror fallback
+TIC 347553469 pts 4144 win 716 binned 716 depth_meas 308 pipe 512 ferr0 0.000574 t0 refined ephemeris dP/P +0.00143
+GAIA-BACKGROUND {'tic': 347553469, 'ra': 45.0861417934615, 'dec': 0.248831030652009, 'radius_deg': 0.1784124116152771, 'n_queried': 267, 'n_characterized': 265, 'gmag_min': 8.068802, 'gmag_max': 20.992836, 'source': 'ARI Heidelberg TAP gaia.dr3lite (ESA archive down)', 'file': 'runs/validation-rerun-gaia-2026-12-14/347553469_gaia_background.csv'}
+Getting TessCut for sector 4
+Getting TessCut for sector 31
+Estimated missing stellar parameters for 16 of 32 stars from photometry. See the 'params_estimated' column of the .stars dataframe. 1 appear evolved and were assigned a nominal 1 M_Sun.
+ stars 32
+/Users/sonamsaxena/ml/planet-hunt/run_validation_backlog_2026_12_14.py:132: RuntimeWarning: No SPOC aperture for sector(s) 4, 31. The returned list has None for these; provide an aperture for them or drop those sectors before calling calc_depths().
+  got=targ.get_spoc_apertures()
+Could not get SPOC aperture for sector 4: No SPOC light curve found for TIC 347553469 in sector 4, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 31: No SPOC light curve found for TIC 347553469 in sector 31, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+ default 5x5 apertures
+No apertures provided, assuming 5x5 centered on target.
+ FPP 0.0258 NFPP 0.0136 top [(347553469, 'TP', 0.7918), (347553469, 'PTP', 0.1816), (347553470, 'NTP', 0.0132)]
+TIC 20211783 pts 13351 win 1970 binned 1158 depth_meas 609 pipe 811 ferr0 0.001499 t0 refined ephemeris dP/P +0.00129
+GAIA-BACKGROUND {'tic': 20211783, 'ra': 226.946610421405, 'dec': 38.9860245621765, 'radius_deg': 0.1784124116152771, 'n_queried': 360, 'n_characterized': 357, 'gmag_min': 10.965383, 'gmag_max': 20.997227, 'source': 'ARI Heidelberg TAP gaia.dr3lite (ESA archive down)', 'file': 'runs/validation-rerun-gaia-2026-12-14/20211783_gaia_background.csv'}
+Getting TessCut for sector 23
+Getting TessCut for sector 24
+Getting TessCut for sector 50
+Getting TessCut for sector 51
+Getting TessCut for sector 77
+Getting TessCut for sector 78
+Estimated missing stellar parameters for 15 of 30 stars from photometry. See the 'params_estimated' column of the .stars dataframe. 1 appear evolved and were assigned a nominal 1 M_Sun.
+ stars 30
+/Users/sonamsaxena/ml/planet-hunt/run_validation_backlog_2026_12_14.py:132: RuntimeWarning: No SPOC aperture for sector(s) 23, 24, 50, 51, 77, 78. The returned list has None for these; provide an aperture for them or drop those sectors before calling calc_depths().
+  got=targ.get_spoc_apertures()
+Could not get SPOC aperture for sector 23: No SPOC light curve found for TIC 20211783 in sector 23, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 24: No SPOC light curve found for TIC 20211783 in sector 24, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 50: No SPOC light curve found for TIC 20211783 in sector 50, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 51: No SPOC light curve found for TIC 20211783 in sector 51, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 77: No SPOC light curve found for TIC 20211783 in sector 77, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 78: No SPOC light curve found for TIC 20211783 in sector 78, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+ default 5x5 apertures
+No apertures provided, assuming 5x5 centered on target.
+ FPP 0.0957 NFPP 0.0825 top [(20211783, 'TP', 0.731), (20211783, 'PTP', 0.1723), (20211784, 'NTP', 0.0825)]
+TRI-RERUN-DONE

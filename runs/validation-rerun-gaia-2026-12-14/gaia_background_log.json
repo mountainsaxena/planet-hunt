@@ -1,0 +1,26 @@
+[
+ {
+  "tic": 347553469,
+  "ra": 45.0861417934615,
+  "dec": 0.248831030652009,
+  "radius_deg": 0.1784124116152771,
+  "n_queried": 267,
+  "n_characterized": 265,
+  "gmag_min": 8.068802,
+  "gmag_max": 20.992836,
+  "source": "GAVO TAP gaia.dr3lite Gaia DR3 (ESA archive down)",
+  "file": "runs/validation-rerun-gaia-2026-12-14/347553469_gaia_background.csv"
+ },
+ {
+  "tic": 20211783,
+  "ra": 226.946610421405,
+  "dec": 38.9860245621765,
+  "radius_deg": 0.1784124116152771,
+  "n_queried": 360,
+  "n_characterized": 357,
+  "gmag_min": 10.965383,
+  "gmag_max": 20.997227,
+  "source": "GAVO TAP gaia.dr3lite Gaia DR3 (ESA archive down)",
+  "file": "runs/validation-rerun-gaia-2026-12-14/20211783_gaia_background.csv"
+ }
+]
