@@ -190,12 +190,22 @@ def main():
         try:
             # Refill only when low so search starts immediately; refill
             # budget inside main_once caps each cycle.
-            from planet_hunt.pipeline import ensure_queue as _eq
+            from planet_hunt.pipeline import ensure_queue as _eq, widen_pool
             q = len(_eq())
             cycle_argv = list(argv)
-            if q >= QUEUE_REFILL_THRESHOLD and "--no-refill" not in cycle_argv:
-                cycle_argv.append("--no-refill")
+            if "--no-refill" not in cycle_argv:
+                cycle_argv.append("--no-refill")  # search first, never starve
             rc = main_once(cycle_argv)
+            if rc == 0 and not stop["flag"]:
+                # Then refill (bounded budget) and widen pool a few patches
+                try:
+                    main_once(["--refill-only"])
+                except Exception:
+                    print("Refill cycle failed:\n%s" % traceback.format_exc(), flush=True)
+                try:
+                    print("Widen: %s" % widen_pool(max_patches=8), flush=True)
+                except Exception:
+                    print("Widen failed:\n%s" % traceback.format_exc(), flush=True)
             if rc == 0:
                 failures = 0
                 time.sleep(10)

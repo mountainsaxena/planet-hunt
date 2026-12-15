@@ -406,16 +406,14 @@ def query_dwarf_pool(root=PROJECT_ROOT):
 
     root = Path(root)
     cache = load_json(POOL_CACHE_PATH, None)
-    if cache and cache.get("date"):
-        try:
-            age = (date.today() - date.fromisoformat(cache["date"])).days
-        except ValueError:
-            age = 999
-        if (age <= POOL_CACHE_MAX_AGE_DAYS and cache.get("pool")
-                and cache.get("patches") == [list(p) for p in PATCHES]):
-            print("Reusing cached dwarf pool (%d stars, %d days old)"
-                  % (len(cache["pool"]), age), flush=True)
-            return cache["pool"]
+    if cache and cache.get("pool"):
+        # Never block search on a pool re-query: MAST patch queries can
+        # take minutes each. widen_pool() grows the cache incrementally
+        # between cycles; refill uses whatever pool exists now.
+        print("Reusing cached dwarf pool (%d stars, %d/%d patches)"
+              % (len(cache["pool"]), len(cache.get("patches") or []),
+                 len(PATCHES)), flush=True)
+        return cache["pool"]
 
     from planet_hunt.fetch import mast_timeout
 
@@ -493,6 +491,67 @@ def query_dwarf_pool(root=PROJECT_ROOT):
                       "patches": [list(p) for p in PATCHES],
                       "pool": dwarfs})
     return dwarfs
+
+
+def widen_pool(max_patches=8, root=PROJECT_ROOT):
+    """Incrementally query the next missing sky patches and merge them
+    into the pool cache. Bounded per call so it never starves search;
+    the 24x7 loop calls this each cycle until all PATCHES are done,
+    then it is a no-op. Per-patch MAST timeout 90 s, 4 threads."""
+    from astropy.coordinates import SkyCoord
+    import astropy.units as u
+    from astroquery import mast as _mast
+    from astroquery.mast import Catalogs
+    _mast.conf.timeout = 90
+    cache = load_json(POOL_CACHE_PATH, None) or {"pool": [], "patches": []}
+    done = {tuple(p) for p in (cache.get("patches") or [])}
+    missing = [p for p in PATCHES if tuple(p) not in done][:max_patches]
+    if not missing:
+        return {"added_patches": 0, "pool_size": len(cache["pool"]),
+                "patches_done": len(done)}
+    def _q(patch):
+        ra, dec = patch
+        try:
+            tab = Catalogs.query_criteria(
+                catalog="Tic", coordinates=SkyCoord(ra, dec, unit="deg"),
+                radius=PATCH_RADIUS_DEG * u.deg,
+                Tmag=[TMAG_MIN, TMAG_MAX], Teff=[TEFF_MIN, TEFF_MAX],
+                logg=[LOGG_MIN, 6.0], rad=[0.05, RAD_MAX])
+            rows = []
+            for r in tab:
+                def _f(v):
+                    try:
+                        out = float(v)
+                    except (TypeError, ValueError):
+                        return None
+                    return out if np.isfinite(out) else None
+                rows.append({"tic": int(r["ID"]), "tmag": _f(r["Tmag"]),
+                             "ra": _f(r["ra"]), "dec": _f(r["dec"]),
+                             "teff_k": _f(r["Teff"]), "logg": _f(r["logg"]),
+                             "rad_rsun": _f(r["rad"])})
+            return patch, [r for r in rows if _is_dwarf(r)]
+        except Exception as exc:
+            print("  widen patch %s failed (%s); will retry next cycle"
+                  % (patch, exc), flush=True)
+            return patch, None
+    added = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for patch, rows in ex.map(_q, missing):
+            if rows is None:
+                continue
+            known = {r["tic"] for r in cache["pool"]}
+            new_rows = [r for r in rows if r["tic"] not in known]
+            cache["pool"].extend(new_rows)
+            done.add(tuple(patch))
+            added += 1
+            print("  widen patch RA=%s Dec=%s: +%d dwarfs (pool %d, %d/%d patches)"
+                  % (patch[0], patch[1], len(new_rows), len(cache["pool"]),
+                     len(done), len(PATCHES)), flush=True)
+    cache["patches"] = [list(p) for p in sorted(done)]
+    cache["date"] = date.today().isoformat()
+    save_json_atomic(POOL_CACHE_PATH, cache)
+    return {"added_patches": added, "pool_size": len(cache["pool"]),
+            "patches_done": len(done)}
 
 
 def sectors_for(tic):
