@@ -18,6 +18,7 @@ Design (also documented in the README section "Autonomous pipeline"):
   "running" with progress instead of the previous snapshot's "idle".
 """
 
+import concurrent.futures
 import csv
 import json
 import os
@@ -68,11 +69,22 @@ LIVE_STATUS_EVERY = 25  # push a live dashboard update every N stars
 QUEUE_REFILL_THRESHOLD = 500  # refill when the queue drops below one night
 QUEUE_TARGET = 1000  # refill up to two nights of buffer
 REFILL_TIME_BUDGET_MIN = 150
+# Sector verification is MAST-latency-bound; 6 worker processes (each
+# keeps the SIGALRM hard timeout in fetch.mast_timeout, which is a
+# no-op in threads) refill roughly 6x faster than sequential checks.
+REFILL_WORKERS = 6
 
-# Offset sky patches (RA 45/135/225/315 x Dec -40/0/+40), deliberately
-# disjoint from the Test 1 pilot patches (RA 0/90/180/270 x Dec
-# -60/-20/+20/+60), so the queue does not race the Test 2 batch.
-PATCHES = [(ra, dec) for ra in (45, 135, 225, 315) for dec in (-40, 0, 40)]
+# Sky patches, radius 2 deg, Dec -40/0/+40. Original block RA
+# 45/135/225/315 was disjoint from the Test 1 pilot patches (RA
+# 0/90/180/270 x Dec -60/-20/+20/+60). Dec 14, 2026 widening
+# (Sonam-approved Option A, same dwarf cuts): +24 patches -- RA
+# 0/90/180/270 and RA 22.5/112.5/202.5/292.5, same Dec rows -- for
+# 36 patches total (~7-8 more nights at 500/night). Pilot/Test 2/
+# searched/TOI/CTOI/TCE exclusions still apply to every patch.
+PATCHES = [(ra, dec)
+           for ra in (45, 135, 225, 315, 0, 90, 180, 270,
+                      22.5, 112.5, 202.5, 292.5)
+           for dec in (-40, 0, 40)]
 PATCH_RADIUS_DEG = 2.0
 
 TOI_URL = "https://exofop.ipac.caltech.edu/tess/download_toi.php?output=csv"
@@ -390,15 +402,16 @@ def query_dwarf_pool(root=PROJECT_ROOT):
             age = (date.today() - date.fromisoformat(cache["date"])).days
         except ValueError:
             age = 999
-        if age <= POOL_CACHE_MAX_AGE_DAYS and cache.get("pool"):
+        if (age <= POOL_CACHE_MAX_AGE_DAYS and cache.get("pool")
+                and cache.get("patches") == [list(p) for p in PATCHES]):
             print("Reusing cached dwarf pool (%d stars, %d days old)"
                   % (len(cache["pool"]), age), flush=True)
             return cache["pool"]
 
     from planet_hunt.fetch import mast_timeout
 
-    tables = []
-    for ra, dec in PATCHES:
+    def _query_patch(patch):
+        ra, dec = patch
         coord = SkyCoord(ra, dec, unit="deg")
         try:
             with mast_timeout(120):
@@ -421,7 +434,12 @@ def query_dwarf_pool(root=PROJECT_ROOT):
                 )
         print("  patch RA=%s Dec=%s: %d stars" % (ra, dec, len(tab)),
               flush=True)
-        tables.append(tab)
+        return tab
+
+    # TIC patch queries are independent; 6 threads (probe-verified
+    # Dec 14) keep a 36-patch re-query from eating the refill budget.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        tables = list(ex.map(_query_patch, PATCHES))
     pool = vstack(tables)
     pool = pool[np.argsort(pool["ID"])]
     _, first_idx = np.unique(pool["ID"], return_index=True)
@@ -449,7 +467,9 @@ def query_dwarf_pool(root=PROJECT_ROOT):
     print("Pool: %d stars, %d pass the dwarf cuts"
           % (len(rows), len(dwarfs)), flush=True)
     save_json_atomic(POOL_CACHE_PATH,
-                     {"date": date.today().isoformat(), "pool": dwarfs})
+                     {"date": date.today().isoformat(),
+                      "patches": [list(p) for p in PATCHES],
+                      "pool": dwarfs})
     return dwarfs
 
 
@@ -468,11 +488,14 @@ def sectors_for(tic):
 
 
 def refill_queue(root=PROJECT_ROOT, target=QUEUE_TARGET,
-                 time_budget_min=REFILL_TIME_BUDGET_MIN, seed=None):
+                 time_budget_min=REFILL_TIME_BUDGET_MIN, seed=None,
+                 workers=REFILL_WORKERS):
     """Top the queue up to `target` verified stars. Checkpointed: every
     verified star is written to the queue file immediately, and the pool
     order is deterministic for the day, so an interrupted refill resumes
-    cleanly on the next run."""
+    cleanly on the next run. Sector checks run in `workers` processes
+    (MAST-latency-bound); queue appends stay in this process, in pool
+    order within each chunk."""
     root = Path(root)
     started = time.time()
     queue = load_csv_rows(QUEUE_PATH)
@@ -490,59 +513,99 @@ def refill_queue(root=PROJECT_ROOT, target=QUEUE_TARGET,
                         else int(date.today().strftime("%Y%m%d")))
     order = list(range(len(pool)))
     rng.shuffle(order)
-    counters = {"checked": 0, "verified": 0, "excluded": 0,
+    candidates = [pool[idx] for idx in order
+                  if pool[idx]["tic"] not in excluded]
+    counters = {"checked": 0, "verified": 0,
+                "excluded": len(pool) - len(candidates),
                 "no_data_or_too_few_sectors": 0, "span_too_small": 0,
                 "errors": 0}
+    print("Refill: pool %d, %d candidates after exclusions, queue %d, "
+          "target %d, workers %d"
+          % (len(pool), len(candidates), len(queue), target, workers),
+          flush=True)
     added = 0
-    for idx in order:
-        if len(load_csv_rows(QUEUE_PATH)) >= target:
-            break
-        if (time.time() - started) / 60.0 >= time_budget_min:
-            print("Refill time budget (%.0f min) reached" % time_budget_min,
-                  flush=True)
-            break
-        star = pool[idx]
-        tic = star["tic"]
-        if tic in excluded:
-            counters["excluded"] += 1
-            continue
-        counters["checked"] += 1
-        try:
-            sectors = sectors_for(tic)
-        except Exception as exc:
-            print("  TIC %d: sector check failed (%s)" % (tic, exc),
-                  flush=True)
-            counters["errors"] += 1
-            continue
-        if len(sectors) < MIN_SECTORS:
-            counters["no_data_or_too_few_sectors"] += 1
-            continue
-        span = max(sectors) - min(sectors)
-        if span < MIN_SECTOR_SPAN:
-            counters["span_too_small"] += 1
-            continue
-        # Reload the queue before every append: a concurrent batch run
-        # may have popped stars since we last read it.
-        queue = load_csv_rows(QUEUE_PATH)
-        if any(int(r["tic"]) == tic for r in queue):
-            continue
-        queue.append({
-            "tic": tic, "tmag": star["tmag"], "ra": star["ra"],
-            "dec": star["dec"],
-            "sectors": ";".join(str(s) for s in sectors),
-            "n_sectors": len(sectors), "sector_span": span,
-            "teff_k": star["teff_k"], "logg": star["logg"],
-            "rad_rsun": star["rad_rsun"],
-            "added_date": date.today().isoformat(),
-            "source": "pipeline-refill",
-        })
-        save_csv_atomic(QUEUE_PATH, queue, QUEUE_FIELDS)
-        counters["verified"] += 1
-        added += 1
-        print("  TIC %d: queued (%d sectors, span %d; queue now %d)"
-              % (tic, len(sectors), span, len(queue)), flush=True)
+    pos = 0
+    chunk_size = max(1, workers * 4)
+    executor = (concurrent.futures.ProcessPoolExecutor(max_workers=workers)
+                if workers > 1 else None)
+    try:
+        while pos < len(candidates):
+            if len(load_csv_rows(QUEUE_PATH)) >= target:
+                break
+            remaining_min = time_budget_min - (time.time() - started) / 60.0
+            if remaining_min <= 0:
+                print("Refill time budget (%.0f min) reached"
+                      % time_budget_min, flush=True)
+                break
+            chunk = candidates[pos:pos + chunk_size]
+            pos += len(chunk)
+            counters["checked"] += len(chunk)
+            results = {}
+            if executor is not None:
+                futures = {executor.submit(sectors_for, star["tic"]): star
+                           for star in chunk}
+                try:
+                    for fut in concurrent.futures.as_completed(
+                            futures, timeout=max(1.0, remaining_min * 60.0)):
+                        star = futures[fut]
+                        try:
+                            results[star["tic"]] = fut.result()
+                        except Exception as exc:
+                            print("  TIC %d: sector check failed (%s)"
+                                  % (star["tic"], exc), flush=True)
+                            counters["errors"] += 1
+                except concurrent.futures.TimeoutError:
+                    print("Refill time budget (%.0f min) reached while "
+                          "waiting on sector checks" % time_budget_min,
+                          flush=True)
+                    break
+            else:
+                for star in chunk:
+                    try:
+                        results[star["tic"]] = sectors_for(star["tic"])
+                    except Exception as exc:
+                        print("  TIC %d: sector check failed (%s)"
+                              % (star["tic"], exc), flush=True)
+                        counters["errors"] += 1
+            for star in chunk:
+                tic = star["tic"]
+                if tic not in results:
+                    continue
+                sectors = results[tic]
+                if len(sectors) < MIN_SECTORS:
+                    counters["no_data_or_too_few_sectors"] += 1
+                    continue
+                span = max(sectors) - min(sectors)
+                if span < MIN_SECTOR_SPAN:
+                    counters["span_too_small"] += 1
+                    continue
+                queue = load_csv_rows(QUEUE_PATH)
+                if len(queue) >= target:
+                    break
+                if any(int(r["tic"]) == tic for r in queue):
+                    continue
+                queue.append({
+                    "tic": tic, "tmag": star["tmag"], "ra": star["ra"],
+                    "dec": star["dec"],
+                    "sectors": ";".join(str(s) for s in sectors),
+                    "n_sectors": len(sectors), "sector_span": span,
+                    "teff_k": star["teff_k"], "logg": star["logg"],
+                    "rad_rsun": star["rad_rsun"],
+                    "added_date": date.today().isoformat(),
+                    "source": "pipeline-refill",
+                })
+                save_csv_atomic(QUEUE_PATH, queue, QUEUE_FIELDS)
+                counters["verified"] += 1
+                added += 1
+                print("  TIC %d: queued (%d sectors, span %d; queue now %d)"
+                      % (tic, len(sectors), span, len(queue)), flush=True)
+    finally:
+        if executor is not None:
+            executor.shutdown(wait=False, cancel_futures=True)
     stats = {"refilled": added, "queue_depth": len(load_csv_rows(QUEUE_PATH)),
              "checked": counters["checked"], "counters": counters,
+             "pool_size": len(pool), "candidates": len(candidates),
+             "workers": workers,
              "elapsed_min": (time.time() - started) / 60.0,
              "date": date.today().isoformat()}
     save_json_atomic(REFILL_LOG_PATH, stats)

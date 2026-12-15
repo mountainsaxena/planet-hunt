@@ -129,7 +129,9 @@ runs `run_pipeline.py`, which:
 1. **Refills the target queue** (`targets/queue.csv`) when it drops below
    500 stars, by querying the TIC for dwarf stars (Teff 4000–7000 K,
    log g ≥ 4.0 when known, R ≤ 1.5 R☉ when known, Tmag 9.5–12) in sky
-   patches offset from the Test 1 pilot patches, excluding the TOI
+   patches (36 patches, radius 2 deg, Dec -40/0/+40; widened Dec 14,
+   2026 by 24 patches at the same cuts, sector checks parallelized
+   across 6 workers), excluding the TOI
    catalog, CTOI entries, stars with a prior SPOC or FFI
    threshold-crossing event, the Test 1 pilot list, the Test 2 list,
    and everything already searched. Each queued star is verified to have
