@@ -259,3 +259,26 @@ Or in one click: repo Settings → Pages → Build and deployment →
 Source "Deploy from a branch" → Branch `main`, folder `/docs` → Save,
 then under Custom domain enter `planet-hunt.sonamsaxena.com` → Save
 (and tick Enforce HTTPS once the certificate is issued).
+
+## Option B 24x7 autonomous loop (Dec 15, 2026, Sonam-approved)
+
+- `run_pipeline.py --loop --workers 6 --limit 500` under launchd
+  KeepAlive/RunAtLoad (`macos/com.sonam.planethunt.plist`). Cycles:
+  refill if queue <1000 (target 4000, 60-min budget, 10 workers),
+  search batch 500 with 6 parallel workers, vet top-40 plausible by
+  priority score (rest deferred to `runs/pipeline/deferred_vetting.json`),
+  prune non-candidate light-curve cache, publish dashboard.
+- Self-healing: exponential backoff on cycle failure, MAST fetch
+  retries 30/90/240 s, claimed-chunk recovery after a crash,
+  deterministic claim order + TIC dedupe, lock prevents overlap.
+- Sky widened to 480 patches (RA step 11.25 deg, Dec -70..+70 step 10,
+  radius 2 deg), same dwarf cuts/exclusions/alert rules. Pool cache
+  weekly. Refill rejects are ledgered in `targets/refill_rejected.csv`
+  so failed stars are never rechecked.
+- Alerts carry `priority_score` and `spend_depth_leg` (depth >800 ppm);
+  watcher validates top-40/day and applies the spend trigger
+  FPP<0.15 AND measured depth>800 ppm. No spend or external
+  submission is ever done by the loop.
+- Stop: `touch runs/pipeline/STOP` (graceful, between cycles) or
+  `launchctl bootout gui/$(id -u)/com.sonam.planethunt`.
+  Restart: remove STOP, `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sonam.planethunt.plist`.

@@ -85,10 +85,12 @@ def _download_one(result_row, cache_dir):
     author = str(result_row.table[0]["author"])
     flux_column = FLUX_COLUMN.get(author)
     try:
-        return result_row.download(download_dir=cache_dir, flux_column=flux_column)
+        with mast_timeout(300):
+            return result_row.download(download_dir=cache_dir, flux_column=flux_column)
     except Exception:
         # Fall back to lightkurve's default flux column choice.
-        return result_row.download(download_dir=cache_dir)
+        with mast_timeout(300):
+            return result_row.download(download_dir=cache_dir)
 
 
 def fetch_lightcurves(tic, cache_dir="data", mission="TESS"):
@@ -99,8 +101,18 @@ def fetch_lightcurves(tic, cache_dir="data", mission="TESS"):
     pipeline provides it, else the pipeline's detrended flux (KSPSAP for
     QLP). The raw per-sector files are cached under ``cache_dir``.
     """
-    with mast_timeout(300):
-        result = search_lightcurve(f"TIC {tic}", mission=mission)
+    import time as _time
+    last = None
+    for attempt in range(3):
+        try:
+            with mast_timeout(300):
+                result = search_lightcurve(f"TIC {tic}", mission=mission)
+            break
+        except Exception as exc:
+            last = exc
+            _time.sleep(10 * (2 ** attempt))
+    else:
+        raise last
     if len(result) == 0:
         raise RuntimeError(f"No TESS light curves found for TIC {tic}")
     picks = select_per_sector(result)

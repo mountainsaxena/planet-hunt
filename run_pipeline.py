@@ -32,6 +32,9 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from planet_hunt.pipeline import (
     BATCH_SIZE,
     QUEUE_REFILL_THRESHOLD,
+    QUEUE_TARGET,
+    SEARCH_WORKERS,
+    STOP_PATH,
     acquire_lock,
     ensure_queue,
     find_other_runs,
@@ -47,14 +50,16 @@ from planet_hunt.pipeline import (
 )
 
 
-def main():
+def main_once(argv=None):
     parser = argparse.ArgumentParser(description="Autonomous planet-hunt run")
     parser.add_argument("--limit", type=int, default=BATCH_SIZE)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--refill-only", action="store_true")
     parser.add_argument("--no-refill", action="store_true")
     parser.add_argument("--force", action="store_true")
-    args = parser.parse_args()
+    parser.add_argument("--workers", type=int, default=SEARCH_WORKERS)
+    parser.add_argument("--loop", action="store_true", help="24x7 autonomous loop")
+    args = parser.parse_args(argv)
 
     limit = 5 if args.dry_run else args.limit
     if args.dry_run:
@@ -108,7 +113,7 @@ def main():
         # The run id is the local start time, as run_batch generates it
         # when none is given; generating it here lets the dashboard
         # show the run (and its progress) from the very first star.
-        run_id = datetime.now().strftime("%Y-%m-%dT%H%M")
+        run_id = datetime.now().strftime("%Y-%m-%dT%H%M%S")
         status = load_status()
         status["run_id"] = run_id
         status["progress_done"] = 0
@@ -126,7 +131,7 @@ def main():
                                           total=total)
             print("Live status publish: %s" % msg, flush=True)
 
-        summary = run_batch(limit=limit, run_id=run_id,
+        summary = run_batch(limit=limit, run_id=run_id, workers=args.workers,
                             progress_callback=_live_progress)
         status = load_status()
         status["current_state"] = "idle"
@@ -159,6 +164,55 @@ def main():
     finally:
         release_lock()
 
+
+
+
+def main():
+    """Autonomous entry. --loop: 24x7 self-healing cycles of
+    refill-if-low + batch + publish, exponential backoff on failure,
+    graceful stop via runs/pipeline/STOP file or SIGTERM. No human
+    approval gates; spend/external submission are never done here."""
+    import signal as _signal
+    if "--loop" not in sys.argv:
+        return main_once()
+    stop = {"flag": False}
+    def _term(signum, frame):
+        stop["flag"] = True
+        print("SIGTERM received; finishing current cycle then stopping", flush=True)
+    _signal.signal(_signal.SIGTERM, _term)
+    _signal.signal(_signal.SIGINT, _term)
+    argv = [a for a in sys.argv[1:] if a != "--loop"]
+    failures = 0
+    while not stop["flag"]:
+        if STOP_PATH.exists():
+            print("STOP file present; loop exiting", flush=True)
+            return 0
+        try:
+            # Refill only when low so search starts immediately; refill
+            # budget inside main_once caps each cycle.
+            from planet_hunt.pipeline import ensure_queue as _eq
+            q = len(_eq())
+            cycle_argv = list(argv)
+            if q >= QUEUE_REFILL_THRESHOLD and "--no-refill" not in cycle_argv:
+                cycle_argv.append("--no-refill")
+            rc = main_once(cycle_argv)
+            if rc == 0:
+                failures = 0
+                time.sleep(10)
+            elif rc in (2, 3):
+                print("Lock/other run active; waiting 5 min", flush=True)
+                time.sleep(300)
+            else:
+                failures += 1
+                wait = min(1800, 60 * (2 ** min(failures, 5)))
+                print("Cycle rc=%d; backoff %.0f s" % (rc, wait), flush=True)
+                time.sleep(wait)
+        except Exception:
+            failures += 1
+            wait = min(1800, 60 * (2 ** min(failures, 5)))
+            print("Loop exception; backoff %.0f s\n%s" % (wait, traceback.format_exc()), flush=True)
+            time.sleep(wait)
+    return 0
 
 if __name__ == "__main__":
     raise SystemExit(main())

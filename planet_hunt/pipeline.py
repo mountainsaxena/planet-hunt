@@ -47,6 +47,9 @@ STATUS_PATH = RUNS_DIR / "status.json"
 ALERTS_PATH = RUNS_DIR / "alerts.json"
 LOCK_PATH = RUNS_DIR / ".lock"
 POOL_CACHE_PATH = TARGETS_DIR / "queue_pool.json"
+CLAIMED_PATH = RUNS_DIR / "claimed.json"
+REJECTED_PATH = TARGETS_DIR / "refill_rejected.csv"
+STOP_PATH = RUNS_DIR / "STOP"
 REFILL_LOG_PATH = TARGETS_DIR / "refill_log.json"
 
 # Dwarf cuts, applied BEFORE searching (Test 1 lesson: 3 of the 7 vetted
@@ -65,14 +68,17 @@ MIN_SECTOR_SPAN = 14
 # the real cap; 150 min of refill sustains ~500/night. Fits the
 # 02:00-06:00 window.
 BATCH_SIZE = 500
-LIVE_STATUS_EVERY = 25  # push a live dashboard update every N stars
-QUEUE_REFILL_THRESHOLD = 500  # refill when the queue drops below one night
-QUEUE_TARGET = 1000  # refill up to two nights of buffer
-REFILL_TIME_BUDGET_MIN = 150
+LIVE_STATUS_EVERY = 250  # dashboard push cadence (git pushes are not free)
+QUEUE_REFILL_THRESHOLD = 1000  # loop refills below this
+QUEUE_TARGET = 4000  # refill buffer target
+REFILL_TIME_BUDGET_MIN = 60
+SEARCH_WORKERS = 6  # parallel search processes (RAM-safe on 16 GB)
+VETTING_CAP_PER_BATCH = 40  # pre-screen: vet top-N plausible per batch
+ALERT_VALIDATION_DAILY_CAP = 40  # watcher validates top-N alerts/day
 # Sector verification is MAST-latency-bound; 6 worker processes (each
 # keeps the SIGALRM hard timeout in fetch.mast_timeout, which is a
 # no-op in threads) refill roughly 6x faster than sequential checks.
-REFILL_WORKERS = 6
+REFILL_WORKERS = 10
 
 # Sky patches, radius 2 deg, Dec -40/0/+40. Original block RA
 # 45/135/225/315 was disjoint from the Test 1 pilot patches (RA
@@ -81,10 +87,13 @@ REFILL_WORKERS = 6
 # 0/90/180/270 and RA 22.5/112.5/202.5/292.5, same Dec rows -- for
 # 36 patches total (~7-8 more nights at 500/night). Pilot/Test 2/
 # searched/TOI/CTOI/TCE exclusions still apply to every patch.
+# Dec 15, 2026 Option B widening (Sonam-approved, autonomous): RA every
+# 11.25 deg x Dec -70..+70 step 10 = 480 patches, same dwarf cuts and
+# exclusions. ~15% of sky vs ~1% before; pool cache is weekly so the
+# query cost is amortized. Sector-span >=14 remains the real limiter.
 PATCHES = [(ra, dec)
-           for ra in (45, 135, 225, 315, 0, 90, 180, 270,
-                      22.5, 112.5, 202.5, 292.5)
-           for dec in (-40, 0, 40)]
+           for ra in [i * 11.25 for i in range(32)]
+           for dec in range(-70, 71, 10)]
 PATCH_RADIUS_DEG = 2.0
 
 TOI_URL = "https://exofop.ipac.caltech.edu/tess/download_toi.php?output=csv"
@@ -426,20 +435,33 @@ def query_dwarf_pool(root=PROJECT_ROOT):
         except Exception as exc:
             print("  patch RA=%s Dec=%s: filtered query failed (%s); "
                   "retrying Tmag-only" % (ra, dec, exc), flush=True)
-            with mast_timeout(120):
-                tab = Catalogs.query_criteria(
-                    catalog="Tic", coordinates=coord,
-                    radius=PATCH_RADIUS_DEG * u.deg,
-                    Tmag=[TMAG_MIN, TMAG_MAX],
-                )
+            tab = None
+            for attempt in range(3):
+                try:
+                    time.sleep(5 * (2 ** attempt))
+                    tab = Catalogs.query_criteria(
+                        catalog="Tic", coordinates=coord,
+                        radius=PATCH_RADIUS_DEG * u.deg,
+                        Tmag=[TMAG_MIN, TMAG_MAX],
+                    )
+                    break
+                except Exception as exc2:
+                    print("  patch RA=%s Dec=%s retry %d failed (%s)"
+                          % (ra, dec, attempt + 1, exc2), flush=True)
+            if tab is None:
+                print("  patch RA=%s Dec=%s: SKIPPED after retries"
+                      % (ra, dec), flush=True)
+                return None
         print("  patch RA=%s Dec=%s: %d stars" % (ra, dec, len(tab)),
               flush=True)
         return tab
 
     # TIC patch queries are independent; 6 threads (probe-verified
     # Dec 14) keep a 36-patch re-query from eating the refill budget.
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        tables = list(ex.map(_query_patch, PATCHES))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        tables = [t for t in ex.map(_query_patch, PATCHES) if t is not None]
+    if not tables:
+        raise RuntimeError('all patch queries failed')
     pool = vstack(tables)
     pool = pool[np.argsort(pool["ID"])]
     _, first_idx = np.unique(pool["ID"], return_index=True)
@@ -479,8 +501,17 @@ def sectors_for(tic):
 
     from planet_hunt.fetch import mast_timeout, select_per_sector
 
-    with mast_timeout(120):
-        result = search_lightcurve("TIC %d" % tic, mission="TESS")
+    last = None
+    for attempt in range(3):
+        try:
+            with mast_timeout(120):
+                result = search_lightcurve("TIC %d" % tic, mission="TESS")
+            break
+        except Exception as exc:
+            last = exc
+            time.sleep(5 * (2 ** attempt))
+    else:
+        raise last
     if len(result) == 0:
         return []
     picks = select_per_sector(result)
@@ -504,6 +535,7 @@ def refill_queue(root=PROJECT_ROOT, target=QUEUE_TARGET,
               % (len(queue), target), flush=True)
         return {"refilled": 0, "queue_depth": len(queue), "skipped": True}
     excluded = load_excluded_tics(root)
+    excluded |= _tics_from_csv(REJECTED_PATH)  # checked before, failed sector cuts
     excluded |= load_toi_tics(root)
     excluded |= load_ctoi_tics(root)
     excluded |= load_spoc_tce_tics(root)
@@ -572,12 +604,21 @@ def refill_queue(root=PROJECT_ROOT, target=QUEUE_TARGET,
                 if tic not in results:
                     continue
                 sectors = results[tic]
-                if len(sectors) < MIN_SECTORS:
-                    counters["no_data_or_too_few_sectors"] += 1
-                    continue
-                span = max(sectors) - min(sectors)
-                if span < MIN_SECTOR_SPAN:
-                    counters["span_too_small"] += 1
+                span = (max(sectors) - min(sectors)) if sectors else 0
+                if len(sectors) < MIN_SECTORS or span < MIN_SECTOR_SPAN:
+                    if len(sectors) < MIN_SECTORS:
+                        counters["no_data_or_too_few_sectors"] += 1
+                        reason = "too_few_sectors"
+                    else:
+                        counters["span_too_small"] += 1
+                        reason = "span_too_small"
+                    rej = load_csv_rows(REJECTED_PATH)
+                    if tic not in {int(r["tic"]) for r in rej}:
+                        rej.append({"tic": tic, "reason": reason,
+                                    "sectors": ";".join(str(x) for x in sectors),
+                                    "date": date.today().isoformat()})
+                        save_csv_atomic(REJECTED_PATH, rej,
+                                        ["tic", "reason", "sectors", "date"])
                     continue
                 queue = load_csv_rows(QUEUE_PATH)
                 if len(queue) >= target:
@@ -1021,13 +1062,17 @@ def publish_live_status(root=PROJECT_ROOT, run_id=None, done=0, total=0):
 # ---------------------------------------------------------------------------
 
 def run_star_with_retry(tic, tmag, root):
-    """run_star with one retry on a fetch failure (MAST flakes)."""
+    """run_star with exponential-backoff retries on fetch failure.
+    MAST flakes/throttling heal; 30/90/240 s + jitter, max 3 retries."""
     from planet_hunt.batch import run_star
-
     result = run_star(tic, tmag, root)
-    if result.get("status") == "fetch_failed":
-        print("  fetch failed; retrying once after 60 s ...", flush=True)
-        time.sleep(60)
+    for delay in (30, 90, 240):
+        if result.get("status") != "fetch_failed":
+            break
+        wait = delay + random.uniform(0, 15)
+        print("  TIC %d fetch failed; retrying after %.0f s ..."
+              % (tic, wait), flush=True)
+        time.sleep(wait)
         result = run_star(tic, tmag, root)
     return result
 
@@ -1041,125 +1086,259 @@ def _dur_over_period(result):
     return None
 
 
+def _priority_score(result):
+    """Pre-screen rank for vetting/validation: SNR first, depth in the
+    spend-trigger band (>800 ppm) boosted, depth-ratio penalized."""
+    best = result.get("best") or {}
+    snr = result.get("coarse_combined_snr") or 0
+    depth = best.get("depth_ppm") or 0
+    ratio = result.get("per_sector_depth_ratio") or 2.0
+    score = snr
+    if depth > 800:
+        score *= 1.5
+    if 100 <= depth <= 5000:
+        score *= 1.2
+    score /= max(1.0, ratio)
+    return round(score, 2)
+
+
+def prune_cache(root=PROJECT_ROOT, keep_tics=None):
+    """Delete cached light curves for searched stars that are not
+    candidates. Keeps alerts + pass/watch ledger verdicts + keep_tics.
+    Returns (files_removed, bytes_freed). Autonomous disk guard."""
+    import shutil
+    root = Path(root)
+    keep = set(keep_tics or [])
+    keep |= {a["tic"] for a in load_alerts()}
+    keep |= {int(r["tic"]) for r in load_csv_rows(QUEUE_PATH)}
+    searched = set()
+    for row in load_csv_rows(SEARCHED_PATH):
+        try:
+            tic = int(row["tic"])
+        except (KeyError, ValueError):
+            continue
+        searched.add(tic)
+        if row.get("verdict") in ("pass", "watch"):
+            keep.add(tic)
+    base = root / "data" / "mastDownload"
+    removed = freed = 0
+    if not base.exists():
+        return 0, 0
+    for path in base.rglob("*"):
+        if not path.is_file():
+            continue
+        m = re.search(r"[-_](0\d{15})[-_]", path.name) or re.search(r"tic[_-]?(\d+)", path.name, re.I)
+        if not m:
+            continue
+        tic = int(m.group(1))
+        if tic not in keep:
+            try:
+                freed += path.stat().st_size
+                path.unlink()
+                removed += 1
+            except OSError:
+                pass
+    # Remove now-empty dirs (best effort)
+    for dirpath, dirnames, filenames in os.walk(base, topdown=False):
+        if not dirnames and not filenames:
+            try:
+                os.rmdir(dirpath)
+            except OSError:
+                pass
+    if removed:
+        print("Cache prune: removed %d files, freed %.1f MB"
+              % (removed, freed / 1e6), flush=True)
+    return removed, freed
+
+
+def _recover_claimed(root):
+    """Requeue stars claimed by a crashed batch but never ledgered."""
+    claimed = load_json(CLAIMED_PATH, [])
+    if not claimed:
+        return 0
+    ledger = _tics_from_csv(SEARCHED_PATH)
+    queue = load_csv_rows(QUEUE_PATH)
+    queued = {int(r["tic"]) for r in queue}
+    back = [r for r in claimed
+            if int(r["tic"]) not in ledger and int(r["tic"]) not in queued]
+    if back:
+        save_csv_atomic(QUEUE_PATH, back + queue, QUEUE_FIELDS)
+        print("Recovered %d claimed stars from crashed batch" % len(back),
+              flush=True)
+    save_json_atomic(CLAIMED_PATH, [])
+    return len(back)
+
+
 def run_batch(root=PROJECT_ROOT, limit=BATCH_SIZE, run_id=None,
-              run_dir=None, progress_callback=None):
-    """Search the next `limit` queued stars and vet the geometrically
-    plausible passes. Writes results incrementally; a crash loses at
-    most the star in flight. Every LIVE_STATUS_EVERY stars (except
-    the last, which the end-of-run publish covers), calls
-    progress_callback(n_done, limit, run_id) if one was given, so the
-    caller can push a live dashboard update."""
+              run_dir=None, progress_callback=None, workers=SEARCH_WORKERS):
+    """Search next `limit` queued stars with `workers` processes.
+    Deterministic claim order, dedupe by TIC, queue/ledger writes only
+    in this process, claimed-chunk recovery on crash. Vets top
+    VETTING_CAP_PER_BATCH plausible passes by priority score; the rest
+    are deferred to deferred_vetting.json (never silently dropped)."""
     from planet_hunt.batch import make_fold_plot, rank_key, results_table
     from run_vetting import vet_candidate
     from planet_hunt import vet
-
     root = Path(root)
-    run_id = run_id or datetime.now().strftime("%Y-%m-%dT%H%M")
+    run_id = run_id or datetime.now().strftime("%Y-%m-%dT%H%M%S")
     run_dir = Path(run_dir) if run_dir else RUNS_DIR / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     plots_dir = run_dir / "plots"
     plots_dir.mkdir(exist_ok=True)
     json_path = run_dir / "candidates.json"
     started = time.time()
-
+    _recover_claimed(root)
     results = []
     ledger_rows = load_csv_rows(SEARCHED_PATH)
+    ledger_tics = {int(r["tic"]) for r in ledger_rows}
+    excluded = load_runtime_exclusions(root)
     n_done = 0
-    while n_done < limit:
-        queue = load_csv_rows(QUEUE_PATH)
-        if not queue:
-            print("Queue empty; stopping batch", flush=True)
-            break
-        row = queue[0]
-        tic = int(row["tic"])
-        tmag = float(row["tmag"])
-        # Re-check exclusions at run time: a Test 2 target list may have
-        # appeared since this star was queued.
-        if tic in load_runtime_exclusions(root):
-            print("[%d] TIC %d: now excluded; dropping from queue"
-                  % (n_done + 1, tic), flush=True)
-            save_csv_atomic(QUEUE_PATH, queue[1:], QUEUE_FIELDS)
-            continue
-        print("[%d/%d] TIC %d (Tmag %s) ..."
-              % (n_done + 1, limit, tic, row["tmag"]), flush=True)
-        try:
-            result = run_star_with_retry(tic, tmag, root)
-        except Exception:
-            result = {"tic": tic, "tmag": tmag, "status": "failed",
-                      "error": traceback.format_exc()}
-        result["target_sectors"] = row.get("sectors", "")
-        results.append(result)
-        save_json_atomic(json_path, results)
-        # Pop the star from the queue now, whatever happened: an ok star
-        # goes to the ledger; a failed star stays out of the ledger so a
-        # later refill may retry it (transient MAST failures heal).
-        save_csv_atomic(QUEUE_PATH, queue[1:], QUEUE_FIELDS)
-        if result.get("status") == "ok":
-            best = result.get("best") or {}
-            ledger_rows.append({
-                "tic": tic,
-                "date_searched": date.today().isoformat(),
-                "verdict": result.get("verdict", ""),
-                "period_days": best.get("period_days"),
-                "depth_ppm": best.get("depth_ppm"),
-                "combined_snr": result.get("coarse_combined_snr"),
-                "vetting_verdict": "",
-                "run_id": run_id,
-            })
+    chunk_size = max(1, workers * 5)
+    executor = (concurrent.futures.ProcessPoolExecutor(max_workers=workers)
+                if workers > 1 else None)
+    try:
+        while n_done < limit:
+            queue = load_csv_rows(QUEUE_PATH)
+            if not queue:
+                print("Queue empty; stopping batch", flush=True)
+                break
+            # Claim next chunk deterministically, dropping excluded/dupes
+            claim, rest, seen = [], [], set()
+            for row in queue:
+                tic = int(row["tic"])
+                if len(claim) < min(chunk_size, limit - n_done):
+                    if tic in excluded or tic in ledger_tics or tic in seen:
+                        print("TIC %d excluded/dup; dropping" % tic, flush=True)
+                        continue
+                    seen.add(tic)
+                    claim.append(row)
+                else:
+                    rest.append(row)
+            if not claim:
+                save_csv_atomic(QUEUE_PATH, rest, QUEUE_FIELDS)
+                break
+            save_csv_atomic(QUEUE_PATH, rest, QUEUE_FIELDS)
+            save_json_atomic(CLAIMED_PATH, claim)
+            chunk_results = {}
+            if executor is not None:
+                futures = {executor.submit(run_star_with_retry, int(r["tic"]),
+                                           float(r["tmag"]), root): r
+                           for r in claim}
+                for fut in concurrent.futures.as_completed(futures):
+                    row = futures[fut]
+                    tic = int(row["tic"])
+                    try:
+                        chunk_results[tic] = fut.result()
+                    except Exception:
+                        chunk_results[tic] = {"tic": tic, "tmag": float(row["tmag"]),
+                                              "status": "failed",
+                                              "error": traceback.format_exc()}
+            else:
+                for row in claim:
+                    tic = int(row["tic"])
+                    try:
+                        chunk_results[tic] = run_star_with_retry(tic, float(row["tmag"]), root)
+                    except Exception:
+                        chunk_results[tic] = {"tic": tic, "tmag": float(row["tmag"]),
+                                              "status": "failed",
+                                              "error": traceback.format_exc()}
+            # Record in claim order (deterministic ledger/results)
+            for row in claim:
+                tic = int(row["tic"])
+                result = chunk_results[tic]
+                result["target_sectors"] = row.get("sectors", "")
+                result["priority_score"] = _priority_score(result)
+                results.append(result)
+                if result.get("status") == "ok" and tic not in ledger_tics:
+                    best = result.get("best") or {}
+                    ledger_rows.append({
+                        "tic": tic, "date_searched": date.today().isoformat(),
+                        "verdict": result.get("verdict", ""),
+                        "period_days": best.get("period_days"),
+                        "depth_ppm": best.get("depth_ppm"),
+                        "combined_snr": result.get("coarse_combined_snr"),
+                        "vetting_verdict": "", "run_id": run_id})
+                    ledger_tics.add(tic)
+                n_done += 1
+                print("[%d/%d] TIC %d -> %s verdict=%s SNR=%.1f (%.0fs)"
+                      % (n_done, limit, tic, result.get("status"),
+                         result.get("verdict", "-"),
+                         result.get("coarse_combined_snr") or 0,
+                         result.get("elapsed_s", 0)), flush=True)
+            save_json_atomic(json_path, results)
             save_csv_atomic(SEARCHED_PATH, ledger_rows, SEARCHED_FIELDS)
-        n_done += 1
-        status = load_status()
-        status["queue_depth"] = len(load_csv_rows(QUEUE_PATH))
-        status["stars_searched_total"] = len(ledger_rows)
-        status["run_id"] = run_id
-        status["progress_done"] = n_done
-        status["progress_total"] = limit
-        save_status(status)
-        if (progress_callback is not None
-                and n_done % LIVE_STATUS_EVERY == 0 and n_done < limit):
-            progress_callback(n_done, limit, run_id)
-        print("  -> %s verdict=%s P=%.4f d depth=%.0f ppm SNR=%.1f (%.0fs)"
-              % (result.get("status"), result.get("verdict", "-"),
-                 ((result.get("best") or {}).get("period_days") or 0),
-                 ((result.get("best") or {}).get("depth_ppm") or 0),
-                 result.get("coarse_combined_snr") or 0,
-                 result.get("elapsed_s", 0)), flush=True)
-
-    # Vet the geometrically plausible passes.
-    plausible = []
-    for r in results:
-        if r.get("verdict") != "pass":
-            continue
-        dop = _dur_over_period(r)
-        if dop is not None and dop <= GEOMETRIC_DUR_P_MAX:
-            plausible.append(r)
-    print("Vetting %d geometrically plausible passes ..." % len(plausible),
-          flush=True)
+            save_json_atomic(CLAIMED_PATH, [])
+            status = load_status()
+            status["queue_depth"] = len(load_csv_rows(QUEUE_PATH))
+            status["stars_searched_total"] = len(ledger_rows)
+            status["run_id"] = run_id
+            status["progress_done"] = n_done
+            status["progress_total"] = limit
+            status["workers"] = workers
+            save_status(status)
+            if (progress_callback is not None
+                    and n_done % LIVE_STATUS_EVERY < chunk_size
+                    and n_done < limit):
+                progress_callback(n_done, limit, run_id)
+    finally:
+        if executor is not None:
+            executor.shutdown(wait=True, cancel_futures=False)
+    # Pre-screen plausible passes
+    plausible = [r for r in results if r.get("verdict") == "pass"
+                 and (_dur_over_period(r) is None
+                      or _dur_over_period(r) <= GEOMETRIC_DUR_P_MAX)]
+    plausible.sort(key=lambda r: -_priority_score(r))
+    to_vet = plausible[:VETTING_CAP_PER_BATCH]
+    deferred = plausible[VETTING_CAP_PER_BATCH:]
+    if deferred:
+        dpath = RUNS_DIR / "deferred_vetting.json"
+        old = load_json(dpath, [])
+        known = {d["tic"] for d in old}
+        for r in deferred:
+            if r["tic"] not in known:
+                old.append({"tic": r["tic"], "run_id": run_id,
+                            "priority_score": _priority_score(r),
+                            "depth_ppm": (r.get("best") or {}).get("depth_ppm"),
+                            "combined_snr": r.get("coarse_combined_snr"),
+                            "first_seen": date.today().isoformat()})
+        save_json_atomic(dpath, old)
+        print("Deferred %d plausible passes over vetting cap %d"
+              % (len(deferred), VETTING_CAP_PER_BATCH), flush=True)
+    print("Vetting %d of %d geometrically plausible passes ..."
+          % (len(to_vet), len(plausible)), flush=True)
     vetting = []
     alerts = load_alerts()
     alert_tics = {a["tic"] for a in alerts}
     new_alerts = []
-    if plausible:
+    if to_vet:
         try:
-            catalog = vet.catalog_recheck([r["tic"] for r in plausible])
+            catalog = vet.catalog_recheck([r["tic"] for r in to_vet])
         except Exception as exc:
-            print("Catalog re-check failed (%s); vetting without it"
-                  % exc, flush=True)
-            catalog = {"toi": [], "confirmed": [], "ctoi": [],
-                       "errors": [str(exc)]}
-        for r in plausible:
+            print("Catalog re-check failed (%s); vetting without it" % exc, flush=True)
+            catalog = {"toi": [], "confirmed": [], "ctoi": [], "errors": [str(exc)]}
+        vet_results = {}
+        try:
+            with concurrent.futures.ProcessPoolExecutor(max_workers=3) as vex:
+                vfuts = {vex.submit(vet_candidate, r["tic"], r, catalog, root, plots_dir): r for r in to_vet}
+                for fut in concurrent.futures.as_completed(vfuts):
+                    r0 = vfuts[fut]
+                    try:
+                        vet_results[r0["tic"]] = fut.result()
+                    except Exception:
+                        vet_results[r0["tic"]] = {"tic": r0["tic"], "verdict": "UNCERTAIN", "reasons": ["vetting crashed; see log"], "error": traceback.format_exc()}
+        except Exception:
+            print("Parallel vetting failed; sequential fallback", flush=True)
+            vet_results = {}
+        for r in to_vet:
             tic = r["tic"]
             print("=== vetting TIC %d ===" % tic, flush=True)
-            try:
-                vout = vet_candidate(tic, r, catalog, root, plots_dir)
-            except Exception:
-                print("  vetting crashed for TIC %d:\n%s"
-                      % (tic, traceback.format_exc()), flush=True)
-                vout = {"tic": tic, "verdict": "UNCERTAIN",
-                        "reasons": ["vetting crashed; see log"],
-                        "error": traceback.format_exc()}
+            vout = vet_results.get(tic)
+            if vout is None:
+                try:
+                    vout = vet_candidate(tic, r, catalog, root, plots_dir)
+                except Exception:
+                    vout = {"tic": tic, "verdict": "UNCERTAIN", "reasons": ["vetting crashed; see log"], "error": traceback.format_exc()}
             vetting.append(vout)
-            # Record the vetting verdict in the ledger.
             for row in ledger_rows:
                 if int(row["tic"]) == tic and row.get("run_id") == run_id:
                     row["vetting_verdict"] = vout.get("verdict", "")
@@ -1168,11 +1347,10 @@ def run_batch(root=PROJECT_ROOT, limit=BATCH_SIZE, run_id=None,
             print("  ping-worthy: %s (%s)" % (worthy, why), flush=True)
             if worthy and tic not in alert_tics:
                 best = r.get("best") or {}
+                depth = best.get("depth_ppm")
                 alert = {
-                    "tic": tic,
-                    "period_days": best.get("period_days"),
-                    "depth_ppm": best.get("depth_ppm"),
-                    "duration_hours": best.get("duration_hours"),
+                    "tic": tic, "period_days": best.get("period_days"),
+                    "depth_ppm": depth, "duration_hours": best.get("duration_hours"),
                     "combined_snr": r.get("coarse_combined_snr"),
                     "sectors": r.get("sectors"),
                     "n_sectors": len(r.get("sectors") or []),
@@ -1183,53 +1361,55 @@ def run_batch(root=PROJECT_ROOT, limit=BATCH_SIZE, run_id=None,
                     "per_sector_depth_ratio": r.get("per_sector_depth_ratio"),
                     "fold_plot": vout.get("fold_plot"),
                     "first_seen": date.today().isoformat(),
-                    "run_id": run_id,
-                    "why_ping_worthy": why,
+                    "run_id": run_id, "why_ping_worthy": why,
+                    "priority_score": _priority_score(r),
+                    # Spend trigger needs FPP from validation; depth leg here
+                    "spend_depth_leg": bool(depth and depth > 800),
                 }
-                alerts.append(alert)
-                alert_tics.add(tic)
-                new_alerts.append(alert)
-    # Always persist alerts.json, even when nothing was vetted: the
-    # watcher reads this file, and it must exist after every run.
+                alerts.append(alert); alert_tics.add(tic); new_alerts.append(alert)
+    # Rank alerts for watcher validation cap (top-N/day by priority)
+    alerts.sort(key=lambda a: -(a.get("priority_score") or 0))
     save_alerts(alerts)
-
-    # Ranked table + top-10 plots, as in Test 1.
     ranked = sorted(results, key=rank_key)
     rows = results_table(results)
     if rows:
-        save_csv_atomic(run_dir / "candidates.csv", rows,
-                        list(rows[0].keys()))
+        save_csv_atomic(run_dir / "candidates.csv", rows, list(rows[0].keys()))
+    plot_targets = [r for r in ranked if r.get("status") == "ok" and r.get("best")][:10]
     plots = []
-    for r in ranked:
-        if len(plots) >= 10:
-            break
-        if r.get("status") != "ok" or not r.get("best"):
-            continue
-        try:
-            out_path = plots_dir / ("tic_%d_fold.png" % r["tic"])
-            make_fold_plot(r["tic"], r, out_path, root)
-            plots.append(str(out_path))
-        except Exception as exc:
-            print("Plot failed for TIC %d: %s" % (r["tic"], exc), flush=True)
+    try:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=6) as pex:
+            pfuts = {pex.submit(make_fold_plot, r["tic"], r, plots_dir / ("tic_%d_fold.png" % r["tic"]), root): r for r in plot_targets}
+            for fut in concurrent.futures.as_completed(pfuts):
+                r0 = pfuts[fut]
+                try:
+                    fut.result()
+                    plots.append(str(plots_dir / ("tic_%d_fold.png" % r0["tic"])))
+                except Exception as exc:
+                    print("Plot failed for TIC %d: %s" % (r0["tic"], exc), flush=True)
+    except Exception as exc:
+        print("Parallel plots failed (%s)" % exc, flush=True)
     verdict_counts = {}
     for r in results:
         key = r.get("verdict", r.get("status", "unknown"))
         verdict_counts[key] = verdict_counts.get(key, 0) + 1
+    pruned_files, pruned_bytes = prune_cache(root)
+    elapsed_min = (time.time() - started) / 60.0
     summary = {
-        "run_id": run_id,
-        "n_targets": n_done,
+        "run_id": run_id, "n_targets": n_done,
         "n_ok": sum(1 for r in results if r.get("status") == "ok"),
         "verdict_counts": verdict_counts,
         "n_vetted": len(vetting),
-        "vetting_verdicts": {
-            v: sum(1 for x in vetting if x.get("verdict") == v)
-            for v in ("KEEP", "REJECT", "UNCERTAIN")
-        },
+        "n_deferred_vetting": len(deferred),
+        "vetting_verdicts": {v: sum(1 for x in vetting if x.get("verdict") == v)
+                             for v in ("KEEP", "REJECT", "UNCERTAIN")},
         "n_new_alerts": len(new_alerts),
         "new_alert_tics": [a["tic"] for a in new_alerts],
-        "total_elapsed_min": (time.time() - started) / 60.0,
-        "plots": plots,
-        "candidates_json": str(json_path),
+        "workers": workers,
+        "stars_per_hour": round(n_done / (elapsed_min / 60.0), 1) if elapsed_min else None,
+        "cache_pruned_files": pruned_files,
+        "cache_pruned_mb": round(pruned_bytes / 1e6, 1),
+        "total_elapsed_min": elapsed_min,
+        "plots": plots, "candidates_json": str(json_path),
     }
     save_json_atomic(run_dir / "summary.json", summary)
     print(json.dumps(summary, indent=2), flush=True)

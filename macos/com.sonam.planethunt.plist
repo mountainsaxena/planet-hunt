@@ -8,6 +8,11 @@
   <array>
     <string>/Users/sonamsaxena/ml/planet-hunt/.venv/bin/python</string>
     <string>/Users/sonamsaxena/ml/planet-hunt/run_pipeline.py</string>
+    <string>--loop</string>
+    <string>--workers</string>
+    <string>6</string>
+    <string>--limit</string>
+    <string>500</string>
   </array>
   <key>WorkingDirectory</key>
   <string>/Users/sonamsaxena/ml/planet-hunt</string>
@@ -16,18 +21,15 @@
     <key>HOME</key>
     <string>/Users/sonamsaxena</string>
   </dict>
-  <key>StartCalendarInterval</key>
-  <dict>
-    <key>Hour</key>
-    <integer>2</integer>
-    <key>Minute</key>
-    <integer>0</integer>
-  </dict>
   <key>StandardOutPath</key>
   <string>/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/logs/launchd.out.log</string>
   <key>StandardErrorPath</key>
   <string>/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/logs/launchd.err.log</string>
   <key>RunAtLoad</key>
-  <false/>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>60</integer>
 </dict>
 </plist>
