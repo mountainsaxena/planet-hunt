@@ -2,15 +2,15 @@
 
 The per-star flow mirrors test0_toi7930.py exactly (same functions, same
 period grid, same validation steps) so the Test 0 validation still applies:
-per-sector clean + bin, BLS powers summed on a shared period grid, narrow
+per-sector clean + bin, BLS SNRs combined in quadrature on a shared period grid, narrow
 per-sector BLS for depth/SNR, odd/even test on the best sector only, and a
 phase-fold plot. Differences from Test 0: no expected values, per-star
 try/except so one failure cannot kill the batch, and a validation verdict
 plus rank score per star.
 
 Verdicts (a candidate is not a discovery -- see README). Gates adopted
-from TEST1_PLAN.md section 4, adapted to this pipeline (which sums
-per-sector BLS power on a shared grid, as Test 0 validated, rather than
+from TEST1_PLAN.md section 4, adapted to this pipeline (which combines
+per-sector BLS SNR in quadrature on a shared grid, rather than
 running a global BLS on the stitched multi-year light curve -- the
 global BLS is what Test 0 rejected: ~50k frequencies and no phase
 coherence across years):

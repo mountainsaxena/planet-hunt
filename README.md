@@ -164,7 +164,7 @@ runs `run_pipeline.py`, which:
 ### What is ping-worthy
 
 - Vetting verdict **KEEP** (survived every check) — always.
-- Vetting verdict **UNCERTAIN** with strong numbers — combined SNR ≥ 20,
+- Vetting verdict **UNCERTAIN** with strong numbers — combined (quadrature) SNR ≥ 10,
   depth 100–5000 ppm, per-sector depth ratio ≤ 2.0, no secondary eclipse
   (max secondary SNR < 3), implied radius ≤ 20 R⊕.
 - Raw BLS passes are **not** ping-worthy: Test 1 produced 12 passes per

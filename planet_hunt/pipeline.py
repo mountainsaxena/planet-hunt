@@ -107,7 +107,11 @@ POOL_CACHE_MAX_AGE_DAYS = 7
 
 # Alert rule (see README): a KEEP always alerts. An UNCERTAIN alerts only
 # with strong numbers -- a weak UNCERTAIN is not worth waking anyone up.
-ALERT_UNCERTAIN_MIN_SNR = 20.0
+# Quadrature combined SNR (Dec 15 2026 fix): the old summed-SNR gate of
+# 20 corresponds to ~9-13 in quadrature for typical 3-7 sector alerts
+# (median ~12 over the 50 alerts on file); 10.0 keeps roughly the same
+# alert rate on an honest coherent-SNR scale.
+ALERT_UNCERTAIN_MIN_SNR = 10.0
 ALERT_DEPTH_PPM_MIN, ALERT_DEPTH_PPM_MAX = 100.0, 5000.0
 ALERT_DEPTH_RATIO_MAX = 2.0
 ALERT_SECONDARY_MAX_SNR = 3.0

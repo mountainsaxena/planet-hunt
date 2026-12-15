@@ -90,7 +90,7 @@ def _clean_arrays(time, flux, flux_err, min_points=50):
 
     QLP light curves can carry flux errors that are all NaN (sectors 102
     and 103 of TIC 307052077) or zero; astropy BLS divides by dy**2, so a
-    zero error makes the whole sector's power -inf and poisons the summed
+    zero error makes the whole sector's power -inf and poisons the combined
     power (10 pilot stars came back with period NaN and combined SNR -inf
     before this fix). Raises ValueError if too few usable points remain.
     """
@@ -152,13 +152,26 @@ def best_result(results):
         "t0": _as_float(results.transit_time[i]),
     }
 
+def combine_sector_snrs(per_sector):
+    """Combine independent per-sector SNRs in quadrature.
+
+    SNRs add in quadrature, not linearly: summing N equal sector SNRs
+    inflates the combined SNR by sqrt(N) (Dec 15 2026 bug: TIC 319086376
+    5.20 + 5.32 = 10.2 summed vs 7.4 in quadrature, and even that assumes
+    phase coherence the per-sector maxima do not guarantee). Negative
+    per-sector SNRs are clipped to zero first so squaring cannot turn a
+    negative fluctuation into positive evidence."""
+    arr = np.asarray(per_sector, dtype=float)
+    return np.sqrt(np.sum(np.maximum(arr, 0.0) ** 2, axis=0))
+
+
 def combined_bls_power(binned_lcs, period_grid, durations=(0.03, 0.05, 0.08, 0.12, 0.2)):
-    """Evaluate BLS SNR for each sector on a shared period grid and sum it.
+    """Evaluate BLS SNR for each sector on a shared period grid and combine.
 
     Each sector's power is its max-over-durations SNR at each trial period.
-    Summing across sectors stacks the evidence without requiring the transit
-    ephemeris to stay coherent across years of data. Returns
-    (period_grid, combined_power, per_sector_powers).
+    Combining in quadrature (see combine_sector_snrs) stacks the evidence
+    without requiring the transit ephemeris to stay coherent across years
+    of data. Returns (period_grid, combined_power, per_sector_powers).
 
     A sector that yields no usable BLS power (too few clean points, or a
     degenerate error column) contributes zeros -- neutral evidence -- so
@@ -198,5 +211,5 @@ def combined_bls_power(binned_lcs, period_grid, durations=(0.03, 0.05, 0.08, 0.1
         per_sector.append(best_over_dur)
     if n_usable == 0:
         raise RuntimeError("no sector produced usable BLS power")
-    combined = np.sum(per_sector, axis=0)
+    combined = combine_sector_snrs(per_sector)
     return period_grid, combined, per_sector

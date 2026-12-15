@@ -11,7 +11,7 @@ Expected (Pavel Rabtsevich, Oct 2026; TESS listed it as TOI 7930 Nov 2026):
 
 Method: the three sectors (6 in 2018, 32 in 2020, 98 in 2025) come from
 different pipelines (TESS-SPOC, SPOC, QLP), so each sector is cleaned and
-searched separately and the BLS powers are summed on a shared period grid.
+searched separately and the BLS SNRs are combined in quadrature on a shared period grid.
 A single global BLS over the stitched 7-year baseline is not used: its
 period grid is ~50k frequencies (slow), and a transit ephemeris cannot be
 expected to stay phase-coherent across years at the precision a global
@@ -87,7 +87,7 @@ def main():
     coarse_period = float(grid[coarse_idx])
     coarse_snr = float(combined[coarse_idx])
     print(
-        f"Combined coarse BLS: P={coarse_period:.5f} d, summed SNR={coarse_snr:.1f}",
+        f"Combined coarse BLS: P={coarse_period:.5f} d, quadrature SNR={coarse_snr:.1f}",
         flush=True,
     )
 
