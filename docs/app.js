@@ -21,8 +21,11 @@
     try { return new Date(iso).toLocaleString(); } catch (e) { return iso; }
   }
 
+  var VERDICT_LABELS = { likely_eb: "Likely Eclipsing Binary" };
+
   function pill(text, cls) {
-    var s = el("span", "pill " + (cls || text.toLowerCase().replace(/[^a-z]/g, "")), text);
+    var label = VERDICT_LABELS[text] || text;
+    var s = el("span", "pill " + (cls || text.toLowerCase().replace(/[^a-z_]/g, "")), label);
     return s;
   }
 
