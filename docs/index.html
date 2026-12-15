@@ -58,7 +58,7 @@
 <main>
   <header>
     <h1>Planet Hunt</h1>
-    <p>An autonomous search for exoplanet candidates in public TESS data, running nightly on a Mac Mini.
+    <p>An autonomous search for exoplanet candidates in public TESS data, running 24×7 on a Mac Mini.
        Pipeline and code: <a href="https://github.com/mountainsaxena/planet-hunt">mountainsaxena/planet-hunt</a></p>
     <p id="generated"></p>
   </header>
@@ -83,7 +83,7 @@
        stellar parameters, catalog re-check) before anything is called ping-worthy. A run with no
        ping-worthy candidate is a normal pass — SPOC already transit-searches these stars, so the
        expected haul is near zero. A candidate is never a discovery until independently confirmed.</p>
-    <p>Data: <a href="data.json">data.json</a> (rewritten by the pipeline after every run) ·
+    <p>Data: <a href="data.json">data.json</a> (rewritten by the pipeline as it runs; this page refreshes itself every minute) ·
        <a href="https://github.com/mountainsaxena/planet-hunt">repo</a></p>
   </footer>
 </main>

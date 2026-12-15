@@ -65,6 +65,9 @@
   }
 
   function render(data) {
+    ["status-cards", "alerts", "latest-batch", "recent"].forEach(function (id) {
+      document.getElementById(id).innerHTML = "";
+    });
     document.getElementById("loading").style.display = "none";
     document.getElementById("content").style.display = "";
     document.getElementById("generated").textContent =
@@ -83,7 +86,7 @@
       ["Pipeline", pipelineValue, pipelineSub],
       ["Queue depth", fmtNum(data.queue_depth), "stars waiting"],
       ["Stars searched", fmtNum(data.stars_searched_total), "total"],
-      ["Runs completed", fmtNum(data.runs_completed), "nightly runs"],
+      ["Runs completed", fmtNum(data.runs_completed), "batches"],
       ["Ping-worthy", fmtNum((data.alerts || []).length), "candidates"],
       ["Last run", fmtDate(status.last_run_finished), "finished"],
     ];
@@ -156,15 +159,27 @@
     }
   }
 
-  fetch("data.json", { cache: "no-store" })
-    .then(function (r) {
-      if (!r.ok) throw new Error("data.json not found (HTTP " + r.status + ")");
-      return r.json();
-    })
-    .then(render)
-    .catch(function (err) {
-      document.getElementById("loading").textContent =
-        "Could not load data.json: " + err.message +
-        " — the site updates after the pipeline's next run.";
-    });
+  var lastGenerated = null;
+  function load() {
+    fetch("data.json", { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("data.json not found (HTTP " + r.status + ")");
+        return r.json();
+      })
+      .then(function (data) {
+        if (data.generated !== lastGenerated) {
+          lastGenerated = data.generated;
+          render(data);
+        }
+      })
+      .catch(function (err) {
+        if (!lastGenerated) {
+          document.getElementById("loading").textContent =
+            "Could not load data.json: " + err.message +
+            " — the site updates after the pipeline's next run.";
+        }
+      });
+  }
+  load();
+  setInterval(load, 60000);
 })();
