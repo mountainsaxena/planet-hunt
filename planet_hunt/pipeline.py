@@ -505,7 +505,9 @@ def widen_pool(max_patches=8, root=PROJECT_ROOT):
     _mast.conf.timeout = 90
     cache = load_json(POOL_CACHE_PATH, None) or {"pool": [], "patches": []}
     done = {tuple(p) for p in (cache.get("patches") or [])}
-    missing = [p for p in PATCHES if tuple(p) not in done][:max_patches]
+    missing = [p for p in PATCHES if tuple(p) not in done]
+    random.Random(int(date.today().strftime("%Y%m%d")) + len(done)).shuffle(missing)
+    missing = missing[:max_patches]
     if not missing:
         return {"added_patches": 0, "pool_size": len(cache["pool"]),
                 "patches_done": len(done)}
