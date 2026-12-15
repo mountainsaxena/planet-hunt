@@ -32,6 +32,16 @@
     UNCERTAIN: "Vetting inconclusive - needs more data or follow-up.",
     REJECT: "Failed vetting - false positive."
   };
+  var VERDICT_NEXT_STEPS = {
+    pass: "Section-5 vetting, then centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.15 and measured depth > 800 ppm.",
+    watch: "Held; re-vetted if the signal strengthens or new sectors arrive. No action now.",
+    suspect: "No follow-up unless new data arrives.",
+    likely_eb: "Rejected; no follow-up.",
+    noise: "Discarded.",
+    KEEP: "Centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.15 and measured depth > 800 ppm.",
+    UNCERTAIN: "Centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.15 and measured depth > 800 ppm.",
+    REJECT: "No follow-up."
+  };
 
   function pill(text, cls) {
     var label = VERDICT_LABELS[text] || text;
@@ -138,7 +148,7 @@
       var table = document.createElement("table");
       var thead = document.createElement("thead");
       var tr = document.createElement("tr");
-      ["Verdict", "Stars", "Definition"].forEach(function (h) { tr.appendChild(el("th", null, h)); });
+      ["Verdict", "Stars", "Definition", "Next step"].forEach(function (h) { tr.appendChild(el("th", null, h)); });
       thead.appendChild(tr);
       table.appendChild(thead);
       var tbody = document.createElement("tbody");
@@ -149,10 +159,29 @@
         row.appendChild(td1);
         row.appendChild(el("td", null, String(counts[k])));
         row.appendChild(el("td", null, VERDICT_DEFINITIONS[k] || ""));
+        row.appendChild(el("td", null, VERDICT_NEXT_STEPS[k] || ""));
         tbody.appendChild(row);
       });
       table.appendChild(tbody);
       lb.appendChild(table);
+      var vetting = batch.vetting_verdicts || {};
+      if (Object.keys(vetting).length) {
+        var vtable = document.createElement("table");
+        var vthead = document.createElement("thead");
+        var vtr = document.createElement("tr");
+        ["Vetting verdict", "Stars", "Definition", "Next step"].forEach(function (h) { vtr.appendChild(el("th", null, h)); });
+        vthead.appendChild(vtr); vtable.appendChild(vthead);
+        var vtbody = document.createElement("tbody");
+        Object.keys(vetting).sort().forEach(function (k) {
+          var vrow = document.createElement("tr");
+          var vtd = document.createElement("td"); vtd.appendChild(pill(k)); vrow.appendChild(vtd);
+          vrow.appendChild(el("td", null, String(vetting[k])));
+          vrow.appendChild(el("td", null, VERDICT_DEFINITIONS[k] || ""));
+          vrow.appendChild(el("td", null, VERDICT_NEXT_STEPS[k] || ""));
+          vtbody.appendChild(vrow);
+        });
+        vtable.appendChild(vtbody); lb.appendChild(vtable);
+      }
       var meta = el("p", null,
         "Run " + (batch.run_id || "—") + " · " + fmtNum(batch.n_targets) + " stars · " +
         fmtNum(batch.total_elapsed_min, 1) + " min · " +
