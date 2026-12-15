@@ -21,7 +21,17 @@
     try { return new Date(iso).toLocaleString(); } catch (e) { return iso; }
   }
 
-  var VERDICT_LABELS = { likely_eb: "Likely Eclipsing Binary" };
+  var VERDICT_LABELS = { pass: "Pass", watch: "Watch", suspect: "Suspect", noise: "Noise", likely_eb: "Likely Eclipsing Binary" };
+  var VERDICT_DEFINITIONS = {
+    pass: "Passes vetting checks.",
+    watch: "Plausible transit shape, passes basic checks, not yet vetted.",
+    suspect: "Signal present but depth/shape/odd-even inconsistent - likely false positive.",
+    likely_eb: "Two stars eclipsing each other - too deep, V-shaped, or odd/even transits differ.",
+    noise: "No credible signal.",
+    KEEP: "Survived full vetting - ping-worthy candidate.",
+    UNCERTAIN: "Vetting inconclusive - needs more data or follow-up.",
+    REJECT: "Failed vetting - false positive."
+  };
 
   function pill(text, cls) {
     var label = VERDICT_LABELS[text] || text;
@@ -128,7 +138,7 @@
       var table = document.createElement("table");
       var thead = document.createElement("thead");
       var tr = document.createElement("tr");
-      ["Verdict", "Stars"].forEach(function (h) { tr.appendChild(el("th", null, h)); });
+      ["Verdict", "Stars", "Definition"].forEach(function (h) { tr.appendChild(el("th", null, h)); });
       thead.appendChild(tr);
       table.appendChild(thead);
       var tbody = document.createElement("tbody");
@@ -138,6 +148,7 @@
         td1.appendChild(pill(k));
         row.appendChild(td1);
         row.appendChild(el("td", null, String(counts[k])));
+        row.appendChild(el("td", null, VERDICT_DEFINITIONS[k] || ""));
         tbody.appendChild(row);
       });
       table.appendChild(tbody);
