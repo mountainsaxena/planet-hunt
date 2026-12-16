@@ -1,0 +1,46 @@
+21 SearchResult containing 1 data products.
+
+ #     mission     year   author  exptime target_name distance
+                                     s                 arcsec 
+--- -------------- ---- --------- ------- ----------- --------
+  0 TESS Sector 21 2020 TESS-SPOC    1800   287226313      0.0
+tpf shape (1237, 11, 11) aperture 21
+brightest pix 5 5
+sector 21 template-coef centroid pix (4.86,4.15) target pix (4.67,4.61) offset pix (0.19,-0.46) arcsec (4.1,-9.6)
+coef image (e-/s per unit template, template peak ~0.0015):
+       -1       -59       -32         1         4        -8        10        11        -8         4         4
+        5         2        -9       -18       -13        -7        15        16        15        -1         7
+        5        39        11        25         6        10       -16        31        28        19         3
+       -9         8         6        35        -7       -16       -45        38        29        -1       -38
+       -0        -9        27       135      -235      -530       257       147         4       -35       -90
+      -24       -16        31       445      2028      1063       681       319       -23      -463      -271
+      -10         1        11       372      3480      5508      1498       403       377     -1224      -211
+      -13         8         0       111       629      1073       766       325      1049      2573       806
+       -5        -6         7        24        78       198       158       158       418       578       491
+       12        -9       -10        17         2        25        12        37        84       119        91
+       -8        -5         3       -10        -7        18        -2        -1        -6        12        23
+jackknife centroid std pix [0.82186196 2.81591307] arcsec [17.25910113 59.13417443] n_epochs 19
+48 SearchResult containing 1 data products.
+
+ #     mission     year   author  exptime target_name distance
+                                     s                 arcsec 
+--- -------------- ---- --------- ------- ----------- --------
+  0 TESS Sector 48 2022 TESS-SPOC     600   287226313      0.0
+tpf shape (3733, 12, 11) aperture 21
+brightest pix 4 5
+sector 48 template-coef centroid pix (4.93,5.03) target pix (4.35,4.95) offset pix (0.57,0.08) arcsec (12.0,1.7)
+coef image (e-/s per unit template, template peak ~0.0015):
+       10        18        36        13        12        11        -1        -2       -18        -8       -11
+       -7        35        32        25        17        27         2        -6        -3       -15        -4
+       16        24        17        21        25        26        37        10        12       -22       -13
+       43        31        28        23        24       163        85        55        19         9         3
+       41        15        10        17        66       546       494       141        39        15        -7
+       36        17        38      -499      1597      1436       831       473        -2       -75        46
+       19        38        -8      -228      2442      3913      1107       430      -336        32        41
+       38        25        27        37       443      2952      1131       206      -495       520       377
+       42        27        27        29        78       201       224        -5      -439       284       484
+       44        25        22        19        16        12        38       -43      -117        50       217
+       44        40        11        22        23        25        11        18        -2        25         8
+       44        34        19        12        19        19        11        -6        19        -6       -94
+jackknife centroid std pix [1.36910345 3.90353982] arcsec [28.7511725  81.97433621] n_epochs 15
+DONE

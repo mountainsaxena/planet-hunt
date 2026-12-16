@@ -1,0 +1,26 @@
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+stitched 4229 [{'sector': 21, 'file': 'data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000287226313-s0021_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000287226313-s0021_tess_v1_lc.fits', 'flux': 'pdcsap', 'n': 1230}, {'sector': 48, 'file': 'data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000287226313-s0048_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000287226313-s0048_tess_v1_lc.fits', 'flux': 'pdcsap', 'n': 2999}] exptime 0.006944365926756291
+median fold depth trap window ppm 1457.30641911912 n_in 1732
+binned 861 ferr0 0.0002999916853701128
+ESA Gaia probe ok= True
+The archive web interface is performing poorly and recovery investigations are ongoing. Please consider using programmatic access: https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access
+Getting TessCut for sector 21
+Getting TessCut for sector 48
+Estimated missing stellar parameters for 27 of 40 stars from photometry. See the 'params_estimated' column of the .stars dataframe. 1 appear evolved and were assigned a nominal 1 M_Sun.
+          ID     Tmag     Vmag  GAIAmag   gaiabp    gaiarp    Jmag    Hmag    Kmag       ebv          ra        dec      mass       rad         Teff     logg       plx disposition duplicate_id  sep (arcsec)  PA (E of N) params_estimated
+0  287226313   9.7910  10.2030  10.1460  10.4191   9.74614   9.304   9.094   9.017  0.016764  144.169528  50.627926  1.250000  1.454380  6326.650000  4.20962  4.642410         NaN          NaN         0.000        0.000                 
+1  841017920  20.4206  20.7545  20.6885  20.6015  20.09240     NaN     NaN     NaN  0.028172  144.163377  50.637520  1.471108  1.637829  6875.540407      NaN -0.783502         NaN          NaN        37.285      337.870    Teff,rad,mass
+2  841017915  20.5849      NaN  21.0149      NaN       NaN     NaN     NaN     NaN       NaN  144.185759  50.626715       NaN       NaN          NaN      NaN       NaN         NaN          NaN        37.322       96.702                 
+3  841017914  20.6845      NaN  21.1145      NaN       NaN     NaN     NaN     NaN       NaN  144.179888  50.635949       NaN       NaN          NaN      NaN       NaN         NaN          NaN        37.332       39.318                 
+4  287226312  16.9028  17.7293  17.4825  17.9664  16.83560  16.185  15.691  15.700  0.028191  144.161404  50.637905  0.840000  0.617633  5032.000000  4.78089  0.555423         NaN          NaN        40.430      332.689                 
+5  287226311  17.2446  18.1741  17.8764  18.3882  17.13610  16.460  15.911  15.382       NaN  144.164444  50.641835  0.763808  0.741398  4755.515385      NaN       NaN         NaN          NaN        51.398      346.947    Teff,rad,mass
+6  287226310  16.5548  17.2689  17.0722  17.4859  16.48860  15.907  15.407  15.202  0.028191  144.154506  50.643131  0.930000  0.695822  5364.000000  4.72155  0.513933         NaN          NaN        64.597      327.933                 
+7  841017917  20.2199  21.2995  20.9229  21.2109  19.79080     NaN     NaN     NaN  0.027902  144.141071  50.624603  0.714740  0.706896  4518.613248      NaN  1.611910         NaN          NaN        66.081      259.581    Teff,rad,mass
+8  841017913  20.1909  20.7845  20.6360  20.8313  19.98140     NaN     NaN     NaN  0.027872  144.197376  50.637701  1.011075  1.029719  5803.223734      NaN  1.610880         NaN          NaN        72.675       61.029    Teff,rad,mass
+9  287226320  17.3891  19.8618  18.6634  20.0420  17.45070  15.836  15.128  15.102  0.022352  144.148247  50.610726  0.213773  0.243420  3384.000000  4.99531  3.208470         NaN          NaN        78.721      218.140                 
+No apertures provided, assuming 5x5 centered on target.
+{'depth_ppm': 2644, 'FPP': 1.0, 'NFPP': 1.0, 'top': [{'ID': 287226318, 'scenario': 'NEBx2P', 'prob': 1.0}, {'ID': 287226313, 'scenario': 'BEB', 'prob': 0.0}, {'ID': 287226313, 'scenario': 'BEBx2P', 'prob': 0.0}, {'ID': 287226318, 'scenario': 'NEB', 'prob': 0.0}, {'ID': 287226313, 'scenario': 'TP', 'prob': 0.0}, {'ID': 287226313, 'scenario': 'STP', 'prob': 0.0}, {'ID': 287226313, 'scenario': 'SEBx2P', 'prob': 0.0}, {'ID': 287226313, 'scenario': 'SEB', 'prob': 0.0}], 'elapsed_s': 4.068875074386597}
+No apertures provided, assuming 5x5 centered on target.
+{'depth_ppm': 2964, 'FPP': 0.0, 'NFPP': 0.0, 'top': [{'ID': 287226313, 'scenario': 'TP', 'prob': 1.0}, {'ID': 287226313, 'scenario': 'BEB', 'prob': 0.0}, {'ID': 287226313, 'scenario': 'BEBx2P', 'prob': 0.0}, {'ID': 287226318, 'scenario': 'NEBx2P', 'prob': 0.0}, {'ID': 287226318, 'scenario': 'NEB', 'prob': 0.0}, {'ID': 287226313, 'scenario': 'STP', 'prob': 0.0}, {'ID': 287226313, 'scenario': 'SEBx2P', 'prob': 0.0}, {'ID': 287226313, 'scenario': 'SEB', 'prob': 0.0}], 'elapsed_s': 1.6535747051239014}
+DONE

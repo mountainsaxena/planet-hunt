@@ -1,0 +1,157 @@
+{
+ "tic": 287226313,
+ "period": 1.5468428385379343,
+ "t0": 2610.9785,
+ "duration_d": 0.6125,
+ "median_fold_depth_ppm": 1457.30641911912,
+ "n_fold_points": 861,
+ "flux_err_0": 0.0002999916853701128,
+ "exptime_d": 0.006944365926756291,
+ "note": "depth = trapezoid-fit depth 2644ppm and p2p 2964ppm; TRICERATOPS is shape/duration-blind: calc_probs uses depth+period+scene, not ingress/duration/phase curve",
+ "results": [
+  {
+   "depth_ppm": 1931,
+   "FPP": 1.0,
+   "NFPP": 1.0,
+   "top": [
+    {
+     "ID": 287226318,
+     "scenario": "NEBx2P",
+     "prob": 1.0
+    },
+    {
+     "ID": 287226313,
+     "scenario": "DTP",
+     "prob": 1.5e-323
+    },
+    {
+     "ID": 287226313,
+     "scenario": "BEB",
+     "prob": 0.0
+    },
+    {
+     "ID": 287226313,
+     "scenario": "PTP",
+     "prob": 0.0
+    },
+    {
+     "ID": 287226318,
+     "scenario": "NEB",
+     "prob": 0.0
+    },
+    {
+     "ID": 287226313,
+     "scenario": "TP",
+     "prob": 0.0
+    },
+    {
+     "ID": 287226313,
+     "scenario": "STP",
+     "prob": 0.0
+    },
+    {
+     "ID": 287226313,
+     "scenario": "SEBx2P",
+     "prob": 0.0
+    }
+   ],
+   "elapsed_s": 4.076395034790039
+  },
+  {
+   "depth_ppm": 2644,
+   "FPP": 1.0,
+   "NFPP": 1.0,
+   "top": [
+    {
+     "ID": 287226318,
+     "scenario": "NEBx2P",
+     "prob": 1.0
+    },
+    {
+     "ID": 287226313,
+     "scenario": "DTP",
+     "prob": 1.4357690194134197e-149
+    },
+    {
+     "ID": 287226313,
+     "scenario": "TP",
+     "prob": 3.806396531829743e-269
+    },
+    {
+     "ID": 287226313,
+     "scenario": "PTP",
+     "prob": 3.1691932424061633e-295
+    },
+    {
+     "ID": 287226313,
+     "scenario": "BEB",
+     "prob": 0.0
+    },
+    {
+     "ID": 287226318,
+     "scenario": "NEB",
+     "prob": 0.0
+    },
+    {
+     "ID": 287226313,
+     "scenario": "STP",
+     "prob": 0.0
+    },
+    {
+     "ID": 287226313,
+     "scenario": "SEBx2P",
+     "prob": 0.0
+    }
+   ],
+   "elapsed_s": 1.668165922164917
+  },
+  {
+   "depth_ppm": 2964,
+   "FPP": 1.0,
+   "NFPP": 5.269290035861042e-133,
+   "top": [
+    {
+     "ID": 287226313,
+     "scenario": "BEBx2P",
+     "prob": 1.0
+    },
+    {
+     "ID": 287226313,
+     "scenario": "TP",
+     "prob": 1.1806222608627019e-104
+    },
+    {
+     "ID": 287226318,
+     "scenario": "NEBx2P",
+     "prob": 5.269290035861042e-133
+    },
+    {
+     "ID": 287226313,
+     "scenario": "DTP",
+     "prob": 1.2105599191709978e-146
+    },
+    {
+     "ID": 287226313,
+     "scenario": "PTP",
+     "prob": 5.5e-321
+    },
+    {
+     "ID": 287226313,
+     "scenario": "BEB",
+     "prob": 0.0
+    },
+    {
+     "ID": 287226318,
+     "scenario": "NEB",
+     "prob": 0.0
+    },
+    {
+     "ID": 287226313,
+     "scenario": "STP",
+     "prob": 0.0
+    }
+   ],
+   "elapsed_s": 1.6726031303405762
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "depth1931": {
+  "k": 0.043943145085439665,
+  "Rp_re": 6.971050579462981
+ },
+ "depth2644": {
+  "k": 0.05141984052872976,
+  "Rp_re": 8.157138238893747
+ },
+ "depth2964": {
+  "k": 0.054442630355264796,
+  "Rp_re": 8.636667428961754
+ },
+ "FWHM": {
+  "aR_implied": 1.5352960316324955,
+  "rho_implied_solar": 0.020320705670130706
+ },
+ "trapT14": {
+  "aR_implied": 1.109425451692795,
+  "rho_implied_solar": 0.007667552851222175
+ },
+ "boxT14": {
+  "aR_implied": 1.563700381761406,
+  "rho_implied_solar": 0.02146955435853677
+ },
+ "windows": [
+  {
+   "epoch": 1151,
+   "center_utc": "2026-12-16 21:28:15.873",
+   "center_pt": "2026-12-16 21:28:15.872837",
+   "center_pst": "2026-12-16 13:28",
+   "moon_illum_pct": 47,
+   "moon_sep_deg": 126.1,
+   "Bellevue_alt_-6-3_0+3+6": [
+    57,
+    32,
+    14,
+    8,
+    18
+   ],
+   "Bellevue_sunalt": 17,
+   "NewMexico_T21_alt_-6-3_0+3+6": [
+    39,
+    12,
+    -4,
+    -4,
+    12
+   ],
+   "NewMexico_T21_sunalt": 23,
+   "Spain_Nerpio_alt_-6-3_0+3+6": [
+    -1,
+    4,
+    23,
+    50,
+    76
+   ],
+   "Spain_Nerpio_sunalt": -54,
+   "SidingSpring_alt_-6-3_0+3+6": [
+    2,
+    8,
+    -4,
+    -28,
+    -56
+   ],
+   "SidingSpring_sunalt": 30
+  },
+  {
+   "epoch": 1152,
+   "center_utc": "2026-12-18 10:35:43.094",
+   "center_pt": "2026-12-18 10:35:43.094096",
+   "center_pst": "2026-12-18 02:35",
+   "moon_illum_pct": 62,
+   "moon_sep_deg": 110.4,
+   "Bellevue_alt_-6-3_0+3+6": [
+    25,
+    48,
+    76,
+    74,
+    46
+   ],
+   "Bellevue_sunalt": -52,
+   "NewMexico_T21_alt_-6-3_0+3+6": [
+    22,
+    50,
+    72,
+    55,
+    27
+   ],
+   "NewMexico_T21_sunalt": -42,
+   "Spain_Nerpio_alt_-6-3_0+3+6": [
+    76,
+    50,
+    23,
+    4,
+    -1
+   ],
+   "Spain_Nerpio_sunalt": 25,
+   "SidingSpring_alt_-6-3_0+3+6": [
+    -66,
+    -63,
+    -36,
+    -10,
+    6
+   ],
+   "SidingSpring_sunalt": -17
+  },
+  {
+   "epoch": 1153,
+   "center_utc": "2026-12-19 23:43:10.315",
+   "center_pt": "2026-12-19 23:43:10.315354",
+   "center_pst": "2026-12-19 15:43",
+   "moon_illum_pct": 78,
+   "moon_sep_deg": 93.0,
+   "Bellevue_alt_-6-3_0+3+6": [
+    36,
+    16,
+    8,
+    15,
+    34
+   ],
+   "Bellevue_sunalt": 4,
+   "NewMexico_T21_alt_-6-3_0+3+6": [
+    17,
+    -2,
+    -6,
+    8,
+    34
+   ],
+   "NewMexico_T21_sunalt": 2,
+   "Spain_Nerpio_alt_-6-3_0+3+6": [
+    2,
+    19,
+    45,
+    73,
+    67
+   ],
+   "Spain_Nerpio_sunalt": -74,
+   "SidingSpring_alt_-6-3_0+3+6": [
+    8,
+    0,
+    -23,
+    -51,
+    -71
+   ],
+   "SidingSpring_sunalt": 59
+  },
+  {
+   "epoch": 1154,
+   "center_utc": "2026-12-21 12:50:37.537",
+   "center_pt": "2026-12-21 12:50:37.536612",
+   "center_pst": "2026-12-21 04:50",
+   "moon_illum_pct": 91,
+   "moon_sep_deg": 74.5,
+   "Bellevue_alt_-6-3_0+3+6": [
+    43,
+    71,
+    79,
+    51,
+    27
+   ],
+   "Bellevue_sunalt": -30,
+   "NewMexico_T21_alt_-6-3_0+3+6": [
+    45,
+    70,
+    60,
+    32,
+    7
+   ],
+   "NewMexico_T21_sunalt": -14,
+   "Spain_Nerpio_alt_-6-3_0+3+6": [
+    56,
+    28,
+    7,
+    -1,
+    7
+   ],
+   "Spain_Nerpio_sunalt": 28,
+   "SidingSpring_alt_-6-3_0+3+6": [
+    -67,
+    -41,
+    -14,
+    5,
+    7
+   ],
+   "SidingSpring_sunalt": -33
+  },
+  {
+   "epoch": 1155,
+   "center_utc": "2026-12-23 01:58:04.758",
+   "center_pt": "2026-12-23 01:58:04.757870",
+   "center_pst": "2026-12-22 17:58",
+   "moon_illum_pct": 98,
+   "moon_sep_deg": 56.1,
+   "Bellevue_alt_-6-3_0+3+6": [
+    19,
+    9,
+    12,
+    29,
+    54
+   ],
+   "Bellevue_sunalt": -16,
+   "NewMexico_T21_alt_-6-3_0+3+6": [
+    0,
+    -6,
+    5,
+    28,
+    57
+   ],
+   "NewMexico_T21_sunalt": -24,
+   "Spain_Nerpio_alt_-6-3_0+3+6": [
+    15,
+    40,
+    68,
+    72,
+    44
+   ],
+   "Spain_Nerpio_sunalt": -62,
+   "SidingSpring_alt_-6-3_0+3+6": [
+    2,
+    -18,
+    -46,
+    -70,
+    -57
+   ],
+   "SidingSpring_sunalt": 82
+  },
+  {
+   "epoch": 1156,
+   "center_utc": "2026-12-24 15:05:31.979",
+   "center_pt": "2026-12-24 15:05:31.979088",
+   "center_pst": "2026-12-24 07:05",
+   "moon_illum_pct": 99,
+   "moon_sep_deg": 40.3,
+   "Bellevue_alt_-6-3_0+3+6": [
+    66,
+    84,
+    56,
+    31,
+    13
+   ],
+   "Bellevue_sunalt": -8,
+   "NewMexico_T21_alt_-6-3_0+3+6": [
+    67,
+    65,
+    37,
+    11,
+    -5
+   ],
+   "NewMexico_T21_sunalt": 10,
+   "Spain_Nerpio_alt_-6-3_0+3+6": [
+    33,
+    10,
+    -1,
+    5,
+    24
+   ],
+   "Spain_Nerpio_sunalt": 16,
+   "SidingSpring_alt_-6-3_0+3+6": [
+    -46,
+    -18,
+    2,
+    8,
+    -5
+   ],
+   "SidingSpring_sunalt": -33
+  },
+  {
+   "epoch": 1157,
+   "center_utc": "2026-12-26 04:12:59.200",
+   "center_pt": "2026-12-26 04:12:59.200347",
+   "center_pst": "2026-12-25 20:12",
+   "moon_illum_pct": 93,
+   "moon_sep_deg": 32.9,
+   "Bellevue_alt_-6-3_0+3+6": [
+    10,
+    11,
+    26,
+    49,
+    78
+   ],
+   "Bellevue_sunalt": -38,
+   "NewMexico_T21_alt_-6-3_0+3+6": [
+    -7,
+    2,
+    23,
+    51,
+    72
+   ],
+   "NewMexico_T21_sunalt": -52,
+   "Spain_Nerpio_alt_-6-3_0+3+6": [
+    35,
+    63,
+    75,
+    49,
+    22
+   ],
+   "Spain_Nerpio_sunalt": -37,
+   "SidingSpring_alt_-6-3_0+3+6": [
+    -14,
+    -40,
+    -67,
+    -62,
+    -34
+   ],
+   "SidingSpring_sunalt": 60
+  },
+  {
+   "epoch": 1158,
+   "center_utc": "2026-12-27 17:20:26.422",
+   "center_pt": "2026-12-27 17:20:26.421605",
+   "center_pst": "2026-12-27 09:20",
+   "moon_illum_pct": 81,
+   "moon_sep_deg": 38.7,
+   "Bellevue_alt_-6-3_0+3+6": [
+    87,
+    61,
+    35,
+    16,
+    8
+   ],
+   "Bellevue_sunalt": 10,
+   "NewMexico_T21_alt_-6-3_0+3+6": [
+    69,
+    43,
+    16,
+    -3,
+    -5
+   ],
+   "NewMexico_T21_sunalt": 29,
+   "Spain_Nerpio_alt_-6-3_0+3+6": [
+    13,
+    0,
+    2,
+    20,
+    46
+   ],
+   "Spain_Nerpio_sunalt": -5,
+   "SidingSpring_alt_-6-3_0+3+6": [
+    -23,
+    -1,
+    8,
+    -1,
+    -24
+   ],
+   "SidingSpring_sunalt": -18
+  },
+  {
+   "epoch": 1159,
+   "center_utc": "2026-12-29 06:27:53.643",
+   "center_pt": "2026-12-29 06:27:53.642863",
+   "center_pst": "2026-12-28 22:27",
+   "moon_illum_pct": 66,
+   "moon_sep_deg": 52.4,
+   "Bellevue_alt_-6-3_0+3+6": [
+    9,
+    22,
+    45,
+    72,
+    78
+   ],
+   "Bellevue_sunalt": -58,
+   "NewMexico_T21_alt_-6-3_0+3+6": [
+    -1,
+    19,
+    46,
+    71,
+    59
+   ],
+   "NewMexico_T21_sunalt": -77,
+   "Spain_Nerpio_alt_-6-3_0+3+6": [
+    58,
+    78,
+    54,
+    27,
+    6
+   ],
+   "Spain_Nerpio_sunalt": -11,
+   "SidingSpring_alt_-6-3_0+3+6": [
+    -35,
+    -63,
+    -66,
+    -40,
+    -13
+   ],
+   "SidingSpring_sunalt": 32
+  },
+  {
+   "epoch": 1160,
+   "center_utc": "2026-12-30 19:35:20.864",
+   "center_pt": "2026-12-30 19:35:20.864122",
+   "center_pst": "2026-12-30 11:35",
+   "moon_illum_pct": 50,
+   "moon_sep_deg": 68.4,
+   "Bellevue_alt_-6-3_0+3+6": [
+    66,
+    39,
+    18,
+    8,
+    13
+   ],
+   "Bellevue_sunalt": 19,
+   "NewMexico_T21_alt_-6-3_0+3+6": [
+    48,
+    20,
+    0,
+    -6,
+    6
+   ],
+   "NewMexico_T21_sunalt": 34,
+   "Spain_Nerpio_alt_-6-3_0+3+6": [
+    1,
+    1,
+    16,
+    41,
+    69
+   ],
+   "Spain_Nerpio_sunalt": -30,
+   "SidingSpring_alt_-6-3_0+3+6": [
+    -4,
+    8,
+    2,
+    -19,
+    -47
+   ],
+   "SidingSpring_sunalt": 6
+  }
+ ],
+ "sigma_t_hours_2026": 0.3535872
+}
