@@ -141,53 +141,48 @@
 
     var lb = document.getElementById("latest-batch");
     var batch = data.latest_batch;
-    if (!batch) {
+    if (!data.cumulative_verdict_counts && !batch) {
       lb.appendChild(el("div", "empty", "No batch has run yet."));
     } else {
-      var counts = batch.verdict_counts || {};
+      var counts = data.cumulative_verdict_counts || {};
       var table = document.createElement("table");
       var thead = document.createElement("thead");
       var tr = document.createElement("tr");
-      ["Verdict", "Stars", "Definition", "Next step"].forEach(function (h) { tr.appendChild(el("th", null, h)); });
+      ["Verdict", "All-time", "Definition", "Next step"].forEach(function (h) { tr.appendChild(el("th", null, h)); });
       thead.appendChild(tr);
       table.appendChild(thead);
       var tbody = document.createElement("tbody");
-      Object.keys(counts).sort().forEach(function (k) {
+      ["pass","watch","suspect","likely_eb","noise"].concat(Object.keys(counts).filter(function(k){return ["pass","watch","suspect","likely_eb","noise"].indexOf(k)===-1;}).sort()).forEach(function (k) {
         var row = document.createElement("tr");
         var td1 = document.createElement("td");
         td1.appendChild(pill(k));
         row.appendChild(td1);
-        row.appendChild(el("td", null, String(counts[k])));
+        row.appendChild(el("td", null, fmtNum(counts[k] || 0)));
         row.appendChild(el("td", null, VERDICT_DEFINITIONS[k] || ""));
         row.appendChild(el("td", null, VERDICT_NEXT_STEPS[k] || ""));
         tbody.appendChild(row);
       });
       table.appendChild(tbody);
       lb.appendChild(table);
-      var vetting = batch.vetting_verdicts || {};
+      var vetting = data.cumulative_vetting_verdict_counts || {};
       if (Object.keys(vetting).length) {
         var vtable = document.createElement("table");
         var vthead = document.createElement("thead");
         var vtr = document.createElement("tr");
-        ["Vetting verdict", "Stars", "Definition", "Next step"].forEach(function (h) { vtr.appendChild(el("th", null, h)); });
+        ["Vetting verdict", "All-time", "Definition", "Next step"].forEach(function (h) { vtr.appendChild(el("th", null, h)); });
         vthead.appendChild(vtr); vtable.appendChild(vthead);
         var vtbody = document.createElement("tbody");
-        Object.keys(vetting).sort().forEach(function (k) {
+        ["KEEP","UNCERTAIN","REJECT"].forEach(function (k) {
           var vrow = document.createElement("tr");
           var vtd = document.createElement("td"); vtd.appendChild(pill(k)); vrow.appendChild(vtd);
-          vrow.appendChild(el("td", null, String(vetting[k])));
+          vrow.appendChild(el("td", null, fmtNum(vetting[k] || 0)));
           vrow.appendChild(el("td", null, VERDICT_DEFINITIONS[k] || ""));
           vrow.appendChild(el("td", null, VERDICT_NEXT_STEPS[k] || ""));
           vtbody.appendChild(vrow);
         });
         vtable.appendChild(vtbody); lb.appendChild(vtable);
       }
-      var meta = el("p", null,
-        "Run " + (batch.run_id || "—") + " · " + fmtNum(batch.n_targets) + " stars · " +
-        fmtNum(batch.total_elapsed_min, 1) + " min · " +
-        "vetted " + fmtNum(batch.n_vetted) + " (" +
-        JSON.stringify(batch.vetting_verdicts || {}) + ") · " +
-        fmtNum(batch.n_new_alerts) + " new alerts.");
+      var meta = el("p", null, "All-time: " + fmtNum(data.stars_searched_total) + " stars searched, " + fmtNum(data.cumulative_n_vetted) + " vetted" + (data.cumulative_fetch_failed ? ", " + fmtNum(data.cumulative_fetch_failed) + " fetch failures excluded (never searched)" : "") + ".");
       meta.style.color = "var(--muted)";
       meta.style.fontSize = "13px";
       lb.appendChild(meta);

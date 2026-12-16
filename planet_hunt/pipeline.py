@@ -914,6 +914,22 @@ def _latest_completed_run_dir(root=PROJECT_ROOT):
     return None
 
 
+def _cumulative_counts(root=PROJECT_ROOT):
+    rows = load_csv_rows(Path(root) / "targets" / "searched.csv")
+    verdicts = {k: 0 for k in ("pass","watch","suspect","likely_eb","noise")}
+    vetting = {k: 0 for k in ("KEEP","UNCERTAIN","REJECT")}
+    for row in rows:
+        v=(row.get("verdict") or "").strip()
+        if v: verdicts[v]=verdicts.get(v,0)+1
+        w=(row.get("vetting_verdict") or "").strip()
+        if w: vetting[w]=vetting.get(w,0)+1
+    failed=0; base=Path(root)/"runs"/"pipeline"/"runs"
+    if base.exists():
+        for sp in base.glob("*/summary.json"):
+            failed += ((load_json(sp,{}) or {}).get("verdict_counts") or {}).get("fetch_failed",0) or 0
+    return {"total":len(rows),"verdict_counts":verdicts,"vetting_verdict_counts":vetting,"n_vetted":sum(vetting.values()),"fetch_failed":failed}
+
+
 def write_dashboard_data(root=PROJECT_ROOT, summary=None):
     """Rewrite docs/data.json from the live pipeline state, and copy the
     latest run's plots into docs/plots/<run-id>/ so the GitHub Pages
@@ -934,6 +950,7 @@ def write_dashboard_data(root=PROJECT_ROOT, summary=None):
     root = Path(root)
     status = load_status()
     alerts = load_alerts()
+    cumulative = _cumulative_counts(root)
     run_dir = _latest_completed_run_dir(root)
     latest_batch = None
     recent = []
@@ -1009,7 +1026,11 @@ def write_dashboard_data(root=PROJECT_ROOT, summary=None):
             "progress_total": status.get("progress_total", 0),
         },
         "queue_depth": status.get("queue_depth"),
-        "stars_searched_total": status.get("stars_searched_total"),
+        "stars_searched_total": (cumulative["total"] if cumulative["total"] else status.get("stars_searched_total")),
+        "cumulative_verdict_counts": cumulative["verdict_counts"],
+        "cumulative_vetting_verdict_counts": cumulative["vetting_verdict_counts"],
+        "cumulative_n_vetted": cumulative["n_vetted"],
+        "cumulative_fetch_failed": cumulative["fetch_failed"],
         "runs_completed": status.get("runs_completed"),
         "latest_batch": latest_batch,
         "alerts": dash_alerts,
