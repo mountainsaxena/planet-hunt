@@ -22,8 +22,15 @@ def tic_set(pattern):
  files=sorted(glob.glob(os.path.join(REPO,pattern)))
  if not files: return None,set()
  s=set()
- for row in csv.DictReader(open(files[-1])):
-  v=row.get('TIC ID') or row.get('tic')
+ # ExoMiner FFI catalog has a '#' comment header, then uid,target_id,...
+ # Old code took the first comment line as the CSV header and read 0
+ # rows (every ExoMiner check was vacuous). Strip comments and accept
+ # target_id / TIC ID / tic case-insensitively.
+ with open(files[-1]) as fh:
+  lines=[l for l in fh if not l.startswith('#')]
+ for row in csv.DictReader(lines):
+  low={(k or '').strip().lower():v for k,v in row.items()}
+  v=low.get('target_id') or low.get('tic id') or low.get('tic') or low.get('tic_id')
   try: s.add(int(float(v)))
   except Exception: pass
  return os.path.basename(files[-1]),s
@@ -55,14 +62,19 @@ def centroids(cands):
   json.dump(rc.clean(results),open(path,'w'),indent=1)
   print('centroid',tic,res.get('verdict'),flush=True)
  return results
+def sector_from_filename(name):
+ # Anchored -sNNNN- / _sNNNN_ token only. The old s0*(digits)[-_] regex
+ # matched the timestamp in tess2022057073128-s0049-...-s_lc.fits, reading
+ # sector 2022057073128 and silently dropping every 2-min SPOC LC.
+ m=re.search(r'(?:^|[-_])s0*(\d{1,3})(?:[-_]|$)',os.path.basename(name)) or re.search(r'ffi_s0*(\d{1,3})',name)
+ return int(m.group(1)) if m else None
 def lc_files(tic,sectors):
  files=glob.glob(os.path.join(REPO,'data/mastDownload/**/*%016d*_lc.fits'%tic),recursive=True)
  files+=glob.glob(os.path.join(REPO,'data/mastDownload/**/*%016d*_llc.fits'%tic),recursive=True)
  by={}
  for f in sorted(set(files)):
-  m=re.search(r's0*(\d+)[-_]',os.path.basename(f)) or re.search(r'ffi_s0*(\d+)',f)
-  if not m: continue
-  s=int(m.group(1))
+  s=sector_from_filename(f)
+  if s is None: continue
   if s not in sectors: continue
   low=f.lower(); rank=0 if '/tess/' in low else 1 if 'tess-spoc' in low else 2 if 'qlp' in low else 3
   if s not in by or rank<by[s][0]: by[s]=(rank,f)

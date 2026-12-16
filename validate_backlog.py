@@ -14,9 +14,11 @@ Selection
   spend_depth_leg existed get both derived from their stored fields.
 * Already-validated TICs are excluded via the registry
   runs/pipeline/validation_state.json, which is (re)seeded on every run
-  from runs/**/triceratops*.json results with a non-null FPP (plus the
-  legacy runs/validation/tic_*_results.json format, e.g. TIC 67765541,
-  which the triceratops glob alone would miss and re-validate).
+  from runs/**/triceratops*.json AND runs/**/tri_*.json results with a
+  non-null FPP (the Dec 16 backlog shards wrote tri_<tic>.json /
+  tri_tic_<tic>.json; missing that glob would re-validate 31 TICs),
+  plus the legacy runs/validation/tic_*_results.json format, e.g.
+  TIC 67765541.
 * --cap is the TOTAL number selected across all shards (the daily cap),
   taken from the top of the ranking; --shard i/N (0-based) then takes
   the round-robin slice [i::N] of that capped list, so shards are
@@ -39,7 +41,19 @@ Per-target validation (reusing existing script functions)
    (phase 0.5) and per-sector depths / quadrature SNR are recorded.
 3. Centroid check via run_centroid_checks.run_one at the REFINED
    ephemeris (as in run_validation_2026_12_16_keep_batchA).
-4. TRICERATOPS via run_validation_batch092924.triceratops (measured
+4. Free shape gate (diagnose/shape_gate, Dec 16 lesson from
+   TIC 287226313: a broad stellar-modulation dip cleared the formal
+   spend trigger with FPP~0): folded-profile FWHM vs the expected
+   central-transit T14 from TIC stellar density/radius (flag >2x),
+   first-harmonic amplitude A1 vs LS box depth (flag >0.35), and
+   per-cycle harmonic-template amplitude stability (flag CV>0.4 with
+   chi2/dof>5).  Any flag = stellar-modulation suspect.  The credible
+   spend trigger is FPP<0.15 AND measured depth>800 ppm AND no shape
+   flag; the formal trigger (without the shape gate) is recorded
+   separately so a flagged formal hit is visible, never silently
+   promoted.  Stellar params are fetched (MAST TIC TAP, cached in
+   runs/pipeline/stellar_cache.json) only for depth>800 ppm targets.
+5. TRICERATOPS via run_validation_batch092924.triceratops (measured
    depth, binned folded LC, Gaia-mirror fallback from
    validation_gaia_patch), unless --prescreen is set and the coherent
    SNR is below --prescreen-snr-min (default 5, daily mode): those are
@@ -128,13 +142,16 @@ def empty_registry():
 def seed_registry(registry_path):
     """Merge every on-disk TRICERATOPS result into the registry.
 
-    Sources: runs/**/triceratops*.json (list or dict, FPP non-null) and
-    legacy runs/validation/tic_*_results.json.  A validated entry is
-    never downgraded; source files accumulate; FPP/NFPP come from the
-    most recently modified result file for that TIC.
+    Sources: runs/**/triceratops*.json and runs/**/tri_*.json (list or
+    dict, FPP non-null; the Dec 16 backlog shards wrote tri_<tic>.json
+    and tri_tic_<tic>.json, 31 TICs the triceratops glob alone missed)
+    and legacy runs/validation/tic_*_results.json.  A validated entry
+    is never downgraded; source files accumulate; FPP/NFPP come from
+    the most recently modified result file for that TIC.
     Returns (registry, n_seeded_tics, n_source_files).
     """
     patterns = [str(REPO / "runs" / "**" / "triceratops*.json"),
+                str(REPO / "runs" / "**" / "tri_*.json"),
                 str(REPO / "runs" / "validation" / "tic_*_results.json")]
     files = sorted({p for pat in patterns for p in glob.glob(pat, recursive=True)})
     best = {}
@@ -332,6 +349,198 @@ def ls_box_depth(t, fl, er, period, t0, duration_d, parity=None, phase_off=0.0):
     return {"depth_ppm": depth * 1e6, "err_ppm": err * 1e6, "snr": depth / err if err > 0 else None, "n_in": int(x_in.sum()), "n_out": int(len(x_in) - x_in.sum()), "chi2_dof": chi2_dof}
 
 
+STELLAR_CACHE_PATH = REPO / "runs" / "pipeline" / "stellar_cache.json"
+
+
+def _stellar_params_cached(tic):
+    """TIC stellar params via planet_hunt.vet, cached on disk.
+
+    Only called for depth>800 ppm (spend-leg) targets, so the daily
+    run makes at most a handful of free MAST TAP queries, and repeats
+    are cache hits.  Returns None on any failure (gate then relies on
+    the harmonic/stability legs and records T14 as unknown).
+    """
+    cache = load_json(STELLAR_CACHE_PATH) or {}
+    if str(tic) in cache:
+        return cache[str(tic)]
+    try:
+        from planet_hunt import vet
+        params = vet.stellar_params(int(tic))
+    except Exception:
+        return None
+    cache[str(tic)] = params
+    try:
+        atomic_write_json(STELLAR_CACHE_PATH, cache)
+    except Exception:
+        pass
+    return params
+
+
+def expected_t14_days(period_days, depth_ppm, stellar):
+    """Expected central-transit T14 (days) from stellar density.
+
+    rho from mass/radius when both exist, else from logg+radius
+    (rho = 3g / (4 pi G R)); a/R = (G rho P^2 / (3 pi))^(1/3);
+    T14 ~= (P/pi) * (R/a) * (1+k), k = sqrt(depth).  Central (b=0)
+    is the LONGEST duration, so FWHM > 2x this cannot be a transit
+    on this star at this period (short of e>~0.8 apastron geometry).
+    """
+    if not stellar or not period_days:
+        return None
+    rad = stellar.get("rad_rsun")
+    mass = stellar.get("mass_msun")
+    logg = stellar.get("logg")
+    rho_sun = None
+    if rad and mass and rad > 0 and mass > 0:
+        rho_sun = mass / rad ** 3
+    elif rad and logg is not None and rad > 0:
+        # g = 10^logg cm/s^2; rho/rho_sun = (g/g_sun) / (R/R_sun), g_sun logg=4.438
+        rho_sun = (10.0 ** (logg - 4.438)) / rad
+    if not rho_sun or rho_sun <= 0:
+        return None
+    # a/R from density: (a/R)^3 = G rho P^2 / (3 pi); in solar units
+    # G*rho_sun = 3 pi / (P^2) * (a/R)^3 with P in years for a/R=215 (1 AU/R_sun):
+    # use rho_sun=1.41 g/cc, G=6.674e-8 cgs, P in seconds.
+    p_s = period_days * 86400.0
+    a_over_r = (6.674e-8 * (rho_sun * 1.41) * p_s ** 2 / (3.0 * np.pi)) ** (1.0 / 3.0)
+    if not np.isfinite(a_over_r) or a_over_r <= 1.0:
+        return None
+    k = np.sqrt(max(depth_ppm or 0.0, 0.0) * 1e-6)
+    return float(period_days / np.pi / a_over_r * (1.0 + k))
+
+
+def shape_gate(t, fl, er, period, t0, duration_d, depth_ppm, tic=None,
+               stellar=None, fetch_stellar=True):
+    """Free stellar-modulation shape gate (Dec 16, TIC 287226313).
+
+    Metrics on the stitched LC at the refined ephemeris:
+    * folded-profile FWHM vs expected central T14 (flag ratio > 2)
+    * harmonic A1 amplitude vs LS box depth (flag ratio > 0.35; a
+      narrow transit has A1/depth ~= (2/pi) sin(pi*dur/P), << 0.35,
+      while sinusoidal modulation is ~0.5-1)
+    * per-cycle harmonic-template amplitude stability (flag CV > 0.4
+      with chi2/dof > 5 over >= 8 well-measured cycles)
+    Any flag => shape_flag True (stellar-modulation suspect); the
+    credible spend trigger requires no flag.  Metrics that cannot be
+    measured are None and never flag on their own.
+    """
+    t = np.asarray(t, float)
+    fl = np.asarray(fl, float)
+    er = np.asarray(er, float)
+    ok = np.isfinite(t) & np.isfinite(fl) & np.isfinite(er) & (er > 0)
+    t, fl, er = t[ok], fl[ok], er[ok]
+    out = {"fwhm_h": None, "expected_t14_h": None, "fwhm_over_t14": None,
+           "harmonic_a1_ppm": None, "harmonic_a2_ppm": None,
+           "a1_over_depth": None, "amplitude_cv": None,
+           "amplitude_chi2_dof": None, "n_cycles_measured": 0,
+           "stellar": stellar, "flags": [], "shape_flag": False}
+    if len(t) < 100 or not period or period <= 0 or not depth_ppm or depth_ppm <= 0:
+        out["flags"] = ["shape_unmeasured"]
+        return out
+    ph = ((t - t0 + period / 2.0) % period) - period / 2.0
+    # --- folded-profile FWHM ---
+    bw = max(period / 500.0, (duration_d or period / 50.0) / 8.0)
+    edges = np.arange(-period / 2.0, period / 2.0 + bw, bw)
+    if len(edges) > 3:
+        idx = np.clip(np.digitize(ph, edges) - 1, 0, len(edges) - 2)
+        centers = 0.5 * (edges[:-1] + edges[1:])
+        prof = np.full(len(centers), np.nan)
+        for i in range(len(centers)):
+            m = idx == i
+            if m.sum() >= 3:
+                prof[i] = np.median(fl[m])
+        far = np.abs(centers) > max(3.0 * (duration_d or 0), 0.2 * period)
+        near = np.abs(centers) <= max(duration_d or 0, 0.1 * period)
+        if np.isfinite(prof[far]).sum() >= 5 and np.isfinite(prof[near]).any():
+            baseline = float(np.nanmedian(prof[far]))
+            j = int(np.nanargmin(np.where(near, prof, np.inf)))
+            prof_depth = baseline - float(prof[j])
+            if prof_depth > 0:
+                half = baseline - prof_depth / 2.0
+                lo = j
+                while lo > 0 and np.isfinite(prof[lo - 1]) and prof[lo - 1] < half:
+                    lo -= 1
+                hi = j
+                while hi < len(prof) - 1 and np.isfinite(prof[hi + 1]) and prof[hi + 1] < half:
+                    hi += 1
+                out["fwhm_h"] = float((hi - lo + 1) * bw * 24.0)
+                out["profile_depth_ppm"] = float(prof_depth * 1e6)
+    # --- harmonic fit (intercept + 3 harmonics), one 5-sigma clip pass ---
+    w_phase = 2.0 * np.pi * (t - t0) / period
+    cols = [np.ones_like(t)]
+    for h in (1, 2, 3):
+        cols += [np.cos(h * w_phase), np.sin(h * w_phase)]
+    X = np.column_stack(cols)
+    sigma = np.maximum(er, np.nanmedian(er) * 0.2)
+    keep = np.ones(len(t), bool)
+    beta = None
+    for _ in range(2):
+        Xk, yk, sk = X[keep], fl[keep], sigma[keep]
+        w = 1.0 / sk ** 2
+        try:
+            beta = np.linalg.solve((Xk.T * w) @ Xk, (Xk.T * w) @ yk)
+        except np.linalg.LinAlgError:
+            beta = None
+            break
+        resid = fl - X @ beta
+        scat = 1.4826 * np.median(np.abs(resid - np.median(resid)))
+        if not scat or not np.isfinite(scat):
+            break
+        keep = np.abs(resid - np.median(resid)) < 5.0 * scat
+    if beta is not None:
+        a1 = float(np.hypot(beta[1], beta[2]) * 1e6)
+        out["harmonic_a1_ppm"] = a1
+        out["harmonic_a2_ppm"] = float(np.hypot(beta[3], beta[4]) * 1e6)
+        out["a1_over_depth"] = float(a1 / depth_ppm)
+        # --- per-cycle amplitude stability vs harmonic template ---
+        template = X[:, 1:] @ beta[1:]
+        epoch = np.round((t - t0) / period).astype(int)
+        scales, errs = [], []
+        for e in np.unique(epoch):
+            m = (epoch == e) & keep
+            if m.sum() < 20:
+                continue
+            ww = 1.0 / sigma[m] ** 2
+            denom = float(np.sum(ww * template[m] ** 2))
+            if denom <= 0:
+                continue
+            scale = float(np.sum(ww * template[m] * (fl[m] - beta[0])) / denom)
+            err = float(1.0 / np.sqrt(denom))
+            if np.isfinite(scale) and err < 0.5:
+                scales.append(scale)
+                errs.append(err)
+        out["n_cycles_measured"] = len(scales)
+        if len(scales) >= 8:
+            scales = np.array(scales)
+            errs = np.array(errs)
+            wmean = float(np.sum(scales / errs ** 2) / np.sum(1.0 / errs ** 2))
+            chi2_dof = float(np.sum(((scales - wmean) / errs) ** 2) / max(1, len(scales) - 1))
+            out["amplitude_chi2_dof"] = chi2_dof
+            if abs(wmean) > 0.3:
+                out["amplitude_cv"] = float(np.std(scales) / abs(wmean))
+    # --- expected T14 (stellar fetch only on the spend leg) ---
+    if stellar is None and fetch_stellar and tic is not None and depth_ppm > 800:
+        stellar = _stellar_params_cached(tic)
+        out["stellar"] = stellar
+    t14 = expected_t14_days(period, depth_ppm, stellar)
+    if t14:
+        out["expected_t14_h"] = float(t14 * 24.0)
+        if out["fwhm_h"]:
+            out["fwhm_over_t14"] = float(out["fwhm_h"] / out["expected_t14_h"])
+    flags = []
+    if out["fwhm_over_t14"] is not None and out["fwhm_over_t14"] > 2.0:
+        flags.append("fwhm_%.1fx_expected_t14" % out["fwhm_over_t14"])
+    if out["a1_over_depth"] is not None and out["a1_over_depth"] > 0.35:
+        flags.append("harmonic_a1_%.2f_of_depth" % out["a1_over_depth"])
+    if (out["amplitude_cv"] is not None and out["amplitude_cv"] > 0.4
+            and (out["amplitude_chi2_dof"] or 0) > 5.0
+            and (out["a1_over_depth"] or 0) > 0.2):
+        flags.append("amplitude_unstable_cv_%.2f" % out["amplitude_cv"])
+    out["flags"] = flags
+    out["shape_flag"] = bool(flags)
+    return out
+
+
 def load_candidate(alert, cache):
     """Candidate row (best ephemeris etc.) for an alert, by its run_id;
     falls back to scanning other pipeline run dirs."""
@@ -376,6 +585,12 @@ def diagnose(V, alert, cand):
         except Exception as exc:
             row = {"sector": u["sector"], "error": str(exc)}
         per_sector.append(row)
+    try:
+        shape = shape_gate(t, fl, er, period, t0, duration_d,
+                           main.get("depth_ppm"), tic=tic)
+    except Exception:
+        shape = {"shape_flag": False, "flags": ["shape_gate_error"],
+                 "error": traceback.format_exc()[-500:]}
     quad = float(np.sqrt(sum(r["snr"] ** 2 for r in per_sector if r.get("snr") and r["snr"] > 0)))
     oe = None
     if odd.get("depth_ppm") and even.get("depth_ppm"):
@@ -404,6 +619,8 @@ def diagnose(V, alert, cand):
         "even": even,
         "odd_even_ratio_refined": oe,
         "secondary": secondary,
+        "shape_gate": shape,
+        "shape_flag": bool(shape.get("shape_flag")),
         "per_sector_refined": per_sector,
         "quadrature_snr_refined_persector": quad,
         "n_points": int(len(t)),
@@ -535,8 +752,14 @@ def run_validation(args, selected, out_dir, claim_owner):
             r["coherent_snr"] = d.get("coherent_snr")
             r["ls_depth_ppm"] = (d.get("ls_depth") or {}).get("depth_ppm")
             r["centroid_verdict"] = (centroids.get(tic) or {}).get("verdict")
+            r["shape_gate"] = d.get("shape_gate")
+            r["shape_flag"] = bool(d.get("shape_flag"))
+            depth_for_trigger = r.get("depth_measured_ppm") or r["ls_depth_ppm"] or 0
+            r["formal_spend_trigger"] = bool(r.get("FPP") is not None and r["FPP"] < 0.15 and depth_for_trigger > 800)
+            # Credible trigger: formal legs AND free shape gate passes.
+            r["spend_trigger"] = bool(r["formal_spend_trigger"] and not r["shape_flag"])
             if r.get("FPP") is not None:
-                update_registry(args.registry, tic, {"status": "validated", "fpp": r.get("FPP"), "nfpp": r.get("NFPP"), "depth_measured_ppm": r.get("depth_measured_ppm"), "period_days": r.get("period_days"), "coherent_snr": d.get("coherent_snr"), "centroid_verdict": r["centroid_verdict"], "source_files": [os.path.relpath(str(out_dir / "triceratops_results.json"), REPO)], "validated_at": now_iso(), "out_dir": str(out_dir), "claimed_by": claim_owner})
+                update_registry(args.registry, tic, {"status": "validated", "fpp": r.get("FPP"), "nfpp": r.get("NFPP"), "depth_measured_ppm": r.get("depth_measured_ppm"), "period_days": r.get("period_days"), "coherent_snr": d.get("coherent_snr"), "centroid_verdict": r["centroid_verdict"], "shape_flag": r["shape_flag"], "formal_spend_trigger": r["formal_spend_trigger"], "spend_trigger": r["spend_trigger"], "source_files": [os.path.relpath(str(out_dir / "triceratops_results.json"), REPO)], "validated_at": now_iso(), "out_dir": str(out_dir), "claimed_by": claim_owner})
             else:
                 update_registry(args.registry, tic, {"status": "error", "error": r.get("error"), "coherent_snr": d.get("coherent_snr"), "out_dir": str(out_dir), "claimed_by": claim_owner})
         atomic_write_json(out_dir / "triceratops_results.json", tri_results)
@@ -599,12 +822,12 @@ def write_report(out_dir, summary, result):
     tri = {int(r["tic"]): r for r in result.get("triceratops") or []}
     diag = result.get("diagnostics") or {}
     cent = result.get("centroids") or {}
-    lines = ["# Validation backlog run", "", "- Generated: %s" % summary["generated_at"], "- Cap (total across shards): %s; shard: %s; prescreen: %s" % (summary["cap_total_across_shards"], summary["shard"], summary["prescreen"]), "- Alerts: %d; eligible unseen: %d; selected this shard: %d; backlog after cap: %d" % (summary["alerts_total"], summary["eligible_unseen"], summary["selected_this_shard"], summary["backlog_remaining_after_cap"]), "- Deferred vetting (not yet vetted, not selected): %d" % summary["deferred_vetting"]["count"], "- Prescreened out (no TRICERATOPS): %s" % (result.get("prescreened_out") or []), "- Errors: %s" % list((result.get("errors") or {}).keys()), "", "| rank | TIC | verdict | priority | spend leg | LS depth ppm | coherent SNR | centroid | FPP |", "|---:|---:|---|---:|---|---:|---:|---|---:|"]
+    lines = ["# Validation backlog run", "", "- Generated: %s" % summary["generated_at"], "- Cap (total across shards): %s; shard: %s; prescreen: %s" % (summary["cap_total_across_shards"], summary["shard"], summary["prescreen"]), "- Alerts: %d; eligible unseen: %d; selected this shard: %d; backlog after cap: %d" % (summary["alerts_total"], summary["eligible_unseen"], summary["selected_this_shard"], summary["backlog_remaining_after_cap"]), "- Deferred vetting (not yet vetted, not selected): %d" % summary["deferred_vetting"]["count"], "- Prescreened out (no TRICERATOPS): %s" % (result.get("prescreened_out") or []), "- Errors: %s" % list((result.get("errors") or {}).keys()), "- Credible spend triggers (FPP<0.15, depth>800ppm, shape gate pass): %s" % [r["tic"] for r in (result.get("triceratops") or []) if r.get("spend_trigger")], "- Formal triggers blocked by shape gate: %s" % [r["tic"] for r in (result.get("triceratops") or []) if r.get("formal_spend_trigger") and not r.get("spend_trigger")], "", "| rank | TIC | verdict | priority | spend leg | LS depth ppm | coherent SNR | shape flag | centroid | FPP |", "|---:|---:|---|---:|---|---:|---:|---|---|---:|"]
     for row in summary["selected"]:
         tic = row["tic"]
         d = diag.get(str(tic)) or {}
         ls = (d.get("ls_depth") or {}).get("depth_ppm")
-        lines.append("| %s | %d | %s | %s | %s | %s | %s | %s | %s |" % (row["rank"], tic, row["vetting_verdict"], row["priority_score"], row["spend_depth_leg"], ("%.0f" % ls) if ls is not None else "-", ("%.2f" % d["coherent_snr"]) if d.get("coherent_snr") is not None else "-", (cent.get(str(tic)) or {}).get("verdict") or "-", ("%.4f" % tri[tic]["FPP"]) if tic in tri and tri[tic].get("FPP") is not None else "-"))
+        lines.append("| %s | %d | %s | %s | %s | %s | %s | %s | %s | %s |" % (row["rank"], tic, row["vetting_verdict"], row["priority_score"], row["spend_depth_leg"], ("%.0f" % ls) if ls is not None else "-", ("%.2f" % d["coherent_snr"]) if d.get("coherent_snr") is not None else "-", ((d.get("shape_gate") or {}).get("flags") or "-"), (cent.get(str(tic)) or {}).get("verdict") or "-", ("%.4f" % tri[tic]["FPP"]) if tic in tri and tri[tic].get("FPP") is not None else "-"))
     lines += ["", "No spend or submission was made by this runner."]
     (out_dir / "validation_report.md").write_text("\n".join(lines) + "\n")
 
@@ -660,15 +883,20 @@ def main(argv=None):
         capped = manifest["capped_selection"]
         ranked = capped
         excluded = manifest.get("excluded") or {}
-        # Re-filter against the live registry: a target validated or
-        # claimed since the manifest was written must not re-run.
-        live, _ex = rank_alerts(capped, registry, prescreen=args.prescreen, spend_first=args.spend_first, claim_ttl_hours=args.claim_ttl_hours, include_claimed=args.include_claimed, claim_owner=claim_owner)
+        # Slice FIRST, then re-filter only this shard's slice against
+        # the live registry. Filtering the whole capped list before
+        # slicing breaks disjointness when shards start concurrently:
+        # targets claimed by a sibling shard vanish from the list, the
+        # round-robin indices shift, and later shards get wrong/zero
+        # targets (cap8 test Dec 16: shard 3/4 selected 0).
+        selected = capped[shard[0]::shard[1]] if shard else list(capped)
+        live, _ex = rank_alerts(selected, registry, prescreen=args.prescreen, spend_first=args.spend_first, claim_ttl_hours=args.claim_ttl_hours, include_claimed=args.include_claimed, claim_owner=claim_owner)
         live_tics = {int(r["tic"]) for r in live}
-        capped = [r for r in capped if int(r["tic"]) in live_tics]
+        selected = [r for r in selected if int(r["tic"]) in live_tics]
     else:
         ranked, excluded = rank_alerts(alerts, registry, prescreen=args.prescreen, spend_first=args.spend_first, claim_ttl_hours=args.claim_ttl_hours, include_claimed=args.include_claimed, claim_owner=claim_owner)
         capped = ranked[:args.cap]
-    selected = capped[shard[0]::shard[1]] if shard else list(capped)
+        selected = capped[shard[0]::shard[1]] if shard else list(capped)
     summary = selection_summary(args, alerts, ranked, excluded, capped, selected, shard, deferred, seeded)
     if args.selection_in:
         summary["eligible_unseen"] = manifest.get("eligible_unseen", summary["eligible_unseen"])
@@ -702,7 +930,9 @@ def main(argv=None):
     summary["prescreened_out"] = result["prescreened_out"]
     summary["eligible_for_triceratops"] = result["eligible_for_triceratops"]
     summary["errors"] = result["errors"]
-    summary["triceratops"] = [{"tic": r.get("tic"), "FPP": r.get("FPP"), "NFPP": r.get("NFPP")} for r in result["triceratops"]]
+    summary["triceratops"] = [{"tic": r.get("tic"), "FPP": r.get("FPP"), "NFPP": r.get("NFPP"), "shape_flag": r.get("shape_flag"), "formal_spend_trigger": r.get("formal_spend_trigger"), "spend_trigger": r.get("spend_trigger")} for r in result["triceratops"]]
+    summary["spend_triggers"] = [r["tic"] for r in result["triceratops"] if r.get("spend_trigger")]
+    summary["formal_triggers_shape_blocked"] = [r["tic"] for r in result["triceratops"] if r.get("formal_spend_trigger") and not r.get("spend_trigger")]
     summary["deferred_vetting"] = deferred_vetting_report(args.deferred)
     atomic_write_json(out_dir / "summary.json", summary)
     write_report(out_dir, summary, result)
