@@ -1,0 +1,77 @@
+catalog toi-2026-12-08.csv 7841 ctoi-2026-12-16.csv 4936 spoc 68793 exominer_ffi-2026-12-11.csv 0
+ TIC 134632898 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+ TIC 137634902 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+ TIC 159873422 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+ESA Gaia probe ok= True
+TIC 134632898 pts 42306 win 6058 binned 1500 depth_meas 982 pipe 2284 ferr0 0.001930 t0 refined ephemeris dP/P -0.00198
+The archive web interface is performing poorly and recovery investigations are ongoing. Please consider using programmatic access: https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access
+Getting TessCut for sector 10
+Getting TessCut for sector 37
+Getting TessCut for sector 64
+Getting TessCut for sector 90
+Getting TessCut for sector 100
+Getting TessCut for sector 101
+Estimated missing stellar parameters for 115 of 196 stars from photometry. See the 'params_estimated' column of the .stars dataframe. 3 appear evolved and were assigned a nominal 1 M_Sun.
+ stars 196
+/Users/sonamsaxena/ml/planet-hunt/run_validation_batch092924.py:132: RuntimeWarning: No SPOC aperture for sector(s) 10, 37, 64, 90, 100, 101. The returned list has None for these; provide an aperture for them or drop those sectors before calling calc_depths().
+  got=targ.get_spoc_apertures()
+Could not get SPOC aperture for sector 10: No SPOC light curve found for TIC 134632898 in sector 10, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 37: No SPOC light curve found for TIC 134632898 in sector 37, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 64: No SPOC light curve found for TIC 134632898 in sector 64, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 90: No SPOC light curve found for TIC 134632898 in sector 90, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 100: No SPOC light curve found for TIC 134632898 in sector 100, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 101: No SPOC light curve found for TIC 134632898 in sector 101, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+ default 5x5 apertures
+No apertures provided, assuming 5x5 centered on target.
+ FPP 1.0000 NFPP 1.0000 top [(134632895, 'NEBx2P', 1.0), (134632895, 'NEB', 0.0), (134632898, 'TP', 0.0)]
+TIC 137634902 pts 46348 win 4603 binned 1500 depth_meas 506 pipe 1084 ferr0 0.001543 t0 refined ephemeris dP/P -0.00126
+INFO: Query finished. [astroquery.utils.tap.core]
+Getting TessCut for sector 14
+Getting TessCut for sector 40
+Getting TessCut for sector 41
+Getting TessCut for sector 54
+Getting TessCut for sector 55
+Getting TessCut for sector 74
+Getting TessCut for sector 81
+Getting TessCut for sector 82
+Estimated missing stellar parameters for 375 of 848 stars from photometry. See the 'params_estimated' column of the .stars dataframe. 27 appear evolved and were assigned a nominal 1 M_Sun.
+ stars 848
+/Users/sonamsaxena/ml/planet-hunt/run_validation_batch092924.py:132: RuntimeWarning: No SPOC aperture for sector(s) 14, 40, 41, 54, 55, 74, 81, 82. The returned list has None for these; provide an aperture for them or drop those sectors before calling calc_depths().
+  got=targ.get_spoc_apertures()
+Could not get SPOC aperture for sector 14: No SPOC light curve found for TIC 137634902 in sector 14, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 40: No SPOC light curve found for TIC 137634902 in sector 40, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 41: No SPOC light curve found for TIC 137634902 in sector 41, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 54: No SPOC light curve found for TIC 137634902 in sector 54, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 55: No SPOC light curve found for TIC 137634902 in sector 55, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 74: No SPOC light curve found for TIC 137634902 in sector 74, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 81: No SPOC light curve found for TIC 137634902 in sector 81, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 82: No SPOC light curve found for TIC 137634902 in sector 82, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+ default 5x5 apertures
+No apertures provided, assuming 5x5 centered on target.
+WARNING: 1876993195 is missing stellar properties. If a mass (in M_Sun), radius (in R_Sun), and/or Teff (in K) are not added to the .stars dataframe, Solar values will be assumed.
+ FPP 0.5259 NFPP 0.3858 top [(137634902, 'TP', 0.367), (137634902, 'PTP', 0.0963), (137634852, 'NEB', 0.0601)]
+TIC 159873422 pts 20455 win 3243 binned 1398 depth_meas 239 pipe 536 ferr0 0.000583 t0 refined ephemeris dP/P -0.00277
+Getting TessCut for sector 16
+Getting TessCut for sector 23
+Getting TessCut for sector 24
+Getting TessCut for sector 50
+Getting TessCut for sector 51
+Getting TessCut for sector 77
+Getting TessCut for sector 78
+Estimated missing stellar parameters for 25 of 53 stars from photometry. See the 'params_estimated' column of the .stars dataframe. 1 appear evolved and were assigned a nominal 1 M_Sun.
+ stars 53
+/Users/sonamsaxena/ml/planet-hunt/run_validation_batch092924.py:132: RuntimeWarning: No SPOC aperture for sector(s) 16, 23, 24, 50, 51, 77, 78. The returned list has None for these; provide an aperture for them or drop those sectors before calling calc_depths().
+  got=targ.get_spoc_apertures()
+Could not get SPOC aperture for sector 16: No SPOC light curve found for TIC 159873422 in sector 16, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 23: No SPOC light curve found for TIC 159873422 in sector 23, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 24: No SPOC light curve found for TIC 159873422 in sector 24, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 50: No SPOC light curve found for TIC 159873422 in sector 50, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 51: No SPOC light curve found for TIC 159873422 in sector 51, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 77: No SPOC light curve found for TIC 159873422 in sector 77, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 78: No SPOC light curve found for TIC 159873422 in sector 78, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+ default 5x5 apertures
+No apertures provided, assuming 5x5 centered on target.
+ FPP 0.3008 NFPP 0.0029 top [(159873422, 'TP', 0.5582), (159873422, 'STP', 0.176), (159873422, 'PTP', 0.14)]
+ALL-DONE tri

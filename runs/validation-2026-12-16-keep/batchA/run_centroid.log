@@ -1,0 +1,117 @@
+catalog toi-2026-12-08.csv 7841 ctoi-2026-12-16.csv 4936 spoc 68793 exominer_ffi-2026-12-11.csv 0
+ TIC 134632898 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+ TIC 137634902 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+ TIC 159873422 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+=== TIC 134632898 ===
+  sector 10: downloading TPF...
+    ok: author=TESS-SPOC exptime=1800.0
+  sector 37: downloading TPF...
+    ok: author=TESS-SPOC exptime=600.0
+  sector 64: downloading TPF...
+    no TPF: failed after 2 attempts: no TPF on MAST for this sector
+  sector 90: downloading TPF...
+    no TPF: failed after 2 attempts: no TPF on MAST for this sector
+  sector 100: downloading TPF...
+    no TPF: failed after 2 attempts: no TPF on MAST for this sector
+  sector 101: downloading TPF...
+    no TPF: failed after 2 attempts: no TPF on MAST for this sector
+  ephemeris: dip offset 0.260 d (1.62 x duration); t0 corrected
+  sector 10: measuring centroid...
+    shift +5.41/+-20.77 arcsec (sig 0.26/0.95 pix), depth 1462 ppm
+  sector 37: measuring centroid...
+    shift -10.12/+14.04 arcsec (sig 0.42/0.71 pix), depth 479 ppm
+  gaia: ok (37 sources)
+  VERDICT ON-TARGET: centroid shift 1.9 +/- 9.9 arcsec (0.2 sigma, 0.09 pix) is consistent with the target star
+  plot: /Users/sonamsaxena/ml/planet-hunt/runs/centroid-checks/plots/tic_134632898_centroid.png
+CENT 134632898 ON-TARGET 1.9383928525670204 9.914952357176691 2
+=== TIC 137634902 ===
+  sector 14: downloading TPF...
+    ok: author=TESS-SPOC exptime=1800.0
+  sector 40: downloading TPF...
+    ok: author=TESS-SPOC exptime=600.0
+  sector 41: downloading TPF...
+    ok: author=TESS-SPOC exptime=600.0
+  sector 54: downloading TPF...
+    ok: author=TESS-SPOC exptime=600.0
+  sector 55: downloading TPF...
+    ok: author=TESS-SPOC exptime=600.0
+  sector 74: downloading TPF...
+    no TPF: failed after 2 attempts: no TPF on MAST for this sector
+  sector 81: downloading TPF...
+    no TPF: failed after 2 attempts: no TPF on MAST for this sector
+  sector 82: downloading TPF...
+    no TPF: failed after 2 attempts: no TPF on MAST for this sector
+  ephemeris: dip offset -0.030 d (0.38 x duration); t0 corrected
+  sector 14: measuring centroid...
+    skipped: too few in/out cadences: 3/8
+  sector 40: measuring centroid...
+    skipped: too few in/out cadences: 18/46
+  sector 41: measuring centroid...
+    shift -8.92/+0.10 arcsec (sig 0.37/0.65 pix), depth 554 ppm
+  sector 54: measuring centroid...
+    shift +12.93/+-11.42 arcsec (sig 0.39/0.47 pix), depth -4043 ppm
+  sector 55: measuring centroid...
+    shift +8.75/+-12.87 arcsec (sig 0.47/0.37 pix), depth 197 ppm
+  gaia: ok (145 sources)
+  VERDICT INCONCLUSIVE: centroid shift 10.7 +/- 5.5 arcsec (2.0 sigma) is neither clearly on-target nor clearly offset
+  plot: /Users/sonamsaxena/ml/planet-hunt/runs/centroid-checks/plots/tic_137634902_centroid.png
+CENT 137634902 INCONCLUSIVE 10.737951988549687 5.493628347292993 3
+=== TIC 159873422 ===
+  sector 16: downloading TPF...
+    ok: author=TESS-SPOC exptime=1800.0
+  sector 23: downloading TPF...
+    ok: author=TESS-SPOC exptime=1800.0
+  sector 24: downloading TPF...
+    ok: author=TESS-SPOC exptime=1800.0
+  sector 50: downloading TPF...
+    ok: author=TESS-SPOC exptime=600.0
+  sector 51: downloading TPF...
+    ok: author=TESS-SPOC exptime=600.0
+  sector 77: downloading TPF...
+Warning: 37% (4441/12125) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+    ok: author=TESS-SPOC exptime=200.0
+  sector 78: downloading TPF...
+    ok: author=TESS-SPOC exptime=200.0
+  ephemeris: dip offset 0.340 d (2.12 x duration); t0 corrected
+  sector 16: measuring centroid...
+    shift +7.95/+14.19 arcsec (sig 0.33/0.76 pix), depth -262 ppm
+  sector 23: measuring centroid...
+    skipped: too few in/out cadences: 19/48
+  sector 24: measuring centroid...
+    shift +2.96/+29.70 arcsec (sig 0.42/0.79 pix), depth -60 ppm
+  sector 50: measuring centroid...
+    shift -2.77/+-4.75 arcsec (sig 0.39/0.68 pix), depth 253 ppm
+  sector 51: measuring centroid...
+    shift +3.38/+15.54 arcsec (sig 0.28/0.60 pix), depth -96 ppm
+  sector 77: measuring centroid...
+    shift -17.09/+4.04 arcsec (sig 0.42/0.44 pix), depth -46 ppm
+  sector 78: measuring centroid...
+    shift -20.20/+-2.32 arcsec (sig 0.18/0.32 pix), depth -2569 ppm
+  gaia: ok (5 sources)
+  VERDICT INCONCLUSIVE: centroid shift 9.6 +/- 3.0 arcsec (3.2 sigma) is neither clearly on-target nor clearly offset
+  plot: /Users/sonamsaxena/ml/planet-hunt/runs/centroid-checks/plots/tic_159873422_centroid.png
+CENT 159873422 INCONCLUSIVE 9.599639763110405 2.974962722890599 6
+Traceback (most recent call last):
+  File "/Users/sonamsaxena/ml/planet-hunt/run_validation_2026_12_16_keep_batchA.py", line 147, in <module>
+    if __name__=="__main__": main()
+  File "/Users/sonamsaxena/ml/planet-hunt/run_validation_2026_12_16_keep_batchA.py", line 141, in main
+    if which in ("all","centroid"): cent=centroids(cands,diag)
+  File "/Users/sonamsaxena/ml/planet-hunt/run_validation_2026_12_16_keep_batchA.py", line 87, in centroids
+    json.dump(results,open(os.path.join(OUT,"centroid_refined_results.json"),"w"),indent=1)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 429, in _iterencode
+    yield from _iterencode_list(o, _current_indent_level)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 325, in _iterencode_list
+    yield from chunks
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 325, in _iterencode_list
+    yield from chunks
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type TessTargetPixelFile is not JSON serializable

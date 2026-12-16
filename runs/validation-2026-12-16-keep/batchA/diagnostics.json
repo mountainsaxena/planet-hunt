@@ -1,0 +1,941 @@
+{
+ "134632898": {
+  "tic": 134632898,
+  "run_id": "2026-12-16T040921",
+  "tmag": 11.2983,
+  "sectors": [
+   10,
+   37,
+   64,
+   90,
+   100,
+   101
+  ],
+  "best_sector": 10,
+  "duration_h": 3.84,
+  "period_pipeline": 6.266436747783477,
+  "t0_pipeline": 1573.28212018217,
+  "depth_pipeline_ppm": 2283.544505238882,
+  "combined_snr_pipeline": 26.79945348307401,
+  "odd_even_ratio_pipeline": 1.1449530357007316,
+  "implied_radius_rearth": 5.573958261629125,
+  "period_refined": 6.254034876877645,
+  "t0_refined": 1573.09652018217,
+  "dP_over_P": -0.0019790945644218016,
+  "t0_offset_d": -0.1856000000000222,
+  "depth_refined_ppm": 982.2972337256708,
+  "refine_half_dur": {
+   "period": 6.248599370012152,
+   "t0": 1573.2101201821702,
+   "depth_ppm": 735.7747710466933
+  },
+  "main": {
+   "depth_ppm": 982.2972337256708,
+   "err_ppm": 201.861646698891,
+   "snr": 4.866190530937878,
+   "n_in": 921,
+   "n_out": 3948
+  },
+  "odd": {
+   "depth_ppm": 1609.3291506141804,
+   "err_ppm": 341.1320645875748,
+   "snr": 4.7176132579616725,
+   "n_in": 445,
+   "n_out": 2053
+  },
+  "even": {
+   "depth_ppm": 614.3278444017408,
+   "err_ppm": 246.83012078806695,
+   "snr": 2.488869034461213,
+   "n_in": 476,
+   "n_out": 1895
+  },
+  "odd_even_ratio_refined": 2.6196584857412986,
+  "secondary": {
+   "depth_ppm": -367.0924680938548,
+   "err_ppm": 170.37607979205455,
+   "snr": -2.1546009776835704,
+   "n_in": 1174,
+   "n_out": 4698
+  },
+  "secondary_scan": [
+   {
+    "phase": 0.2,
+    "depth_ppm": -365.1926948124995,
+    "snr": -2.0610884216606165
+   },
+   {
+    "phase": 0.3,
+    "depth_ppm": -39.89925191461019,
+    "snr": -0.23766237510952418
+   },
+   {
+    "phase": 0.4,
+    "depth_ppm": 169.8669590810553,
+    "snr": 0.9368507121751249
+   },
+   {
+    "phase": 0.5,
+    "depth_ppm": -367.0924680938548,
+    "snr": -2.1546009776835704
+   },
+   {
+    "phase": 0.6,
+    "depth_ppm": -93.96338827016848,
+    "snr": -0.4341302844982472
+   },
+   {
+    "phase": 0.7,
+    "depth_ppm": -423.46521832392625,
+    "snr": -1.916795665260414
+   },
+   {
+    "phase": 0.8,
+    "depth_ppm": 42.88572934318946,
+    "snr": 0.24241100573909535
+   }
+  ],
+  "duration_scan": [
+   {
+    "duration_h": 0.96,
+    "depth_ppm": 32.90333355754349,
+    "err_ppm": 408.7843033381083,
+    "snr": 0.08049069714481898,
+    "n_in": 217
+   },
+   {
+    "duration_h": 1.44,
+    "depth_ppm": 258.4893888787354,
+    "err_ppm": 341.298252533123,
+    "snr": 0.7573709708743644,
+    "n_in": 331
+   },
+   {
+    "duration_h": 1.92,
+    "depth_ppm": 570.7374743507687,
+    "err_ppm": 299.38100085637535,
+    "snr": 1.9063917640671313,
+    "n_in": 441
+   },
+   {
+    "duration_h": 2.88,
+    "depth_ppm": 903.8760236296239,
+    "err_ppm": 238.9694843484818,
+    "snr": 3.7823909864220546,
+    "n_in": 678
+   },
+   {
+    "duration_h": 3.84,
+    "depth_ppm": 982.2972337256708,
+    "err_ppm": 201.861646698891,
+    "snr": 4.866190530937878,
+    "n_in": 921
+   },
+   {
+    "duration_h": 4.8,
+    "depth_ppm": 984.9060009502475,
+    "err_ppm": 183.08419855445757,
+    "snr": 5.379524878315983,
+    "n_in": 1158
+   },
+   {
+    "duration_h": 5.76,
+    "depth_ppm": 1068.0598582317734,
+    "err_ppm": 164.7801700212763,
+    "snr": 6.4817256718078795,
+    "n_in": 1397
+   }
+  ],
+  "per_sector_refined": [
+   {
+    "depth_ppm": -25.556319139363737,
+    "err_ppm": 597.4427171090501,
+    "snr": -0.04277618323481712,
+    "n_in": 30,
+    "n_out": 105,
+    "sector": 10,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000134632898-s0010_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000134632898-s0010_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 311.09137224283324,
+    "err_ppm": 224.76295685052546,
+    "snr": 1.3840864909501922,
+    "n_in": 92,
+    "n_out": 368,
+    "sector": 37,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000134632898-s0037_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000134632898-s0037_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 528.718894628799,
+    "err_ppm": 203.86101244378156,
+    "snr": 2.593526286810741,
+    "n_in": 242,
+    "n_out": 1034,
+    "sector": 64,
+    "flux": "flux",
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0064-0000000134632898_tess_v01_llc/hlsp_qlp_tess_ffi_s0064-0000000134632898_tess_v01_llc.fits"
+   },
+   {
+    "depth_ppm": 3949.2078757319414,
+    "err_ppm": 757.3177767773099,
+    "snr": 5.214730192307648,
+    "n_in": 280,
+    "n_out": 1355,
+    "sector": 90,
+    "flux": "flux",
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0090-0000000134632898_tess_v01_llc/hlsp_qlp_tess_ffi_s0090-0000000134632898_tess_v01_llc.fits"
+   },
+   {
+    "depth_ppm": 361.9479928451685,
+    "err_ppm": 231.24338400145945,
+    "snr": 1.5652252902633712,
+    "n_in": 83,
+    "n_out": 372,
+    "sector": 100,
+    "flux": "flux",
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0100-0000000134632898_tess_v01_llc/hlsp_qlp_tess_ffi_s0100-0000000134632898_tess_v01_llc.fits"
+   },
+   {
+    "depth_ppm": 2693.466282589596,
+    "err_ppm": 712.6016359579677,
+    "snr": 3.7797643826184935,
+    "n_in": 194,
+    "n_out": 714,
+    "sector": 101,
+    "flux": "flux",
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0101-0000000134632898_tess_v01_llc/hlsp_qlp_tess_ffi_s0101-0000000134632898_tess_v01_llc.fits"
+   }
+  ],
+  "per_sector_pipeline": [
+   {
+    "sector": 10,
+    "period_days": 6.261070057895177,
+    "depth_ppm": 2283.544505238882,
+    "snr": 23.621077117862164
+   },
+   {
+    "sector": 37,
+    "period_days": 6.288034408190939,
+    "depth_ppm": 383.00918053839206,
+    "snr": 4.016571312975992
+   },
+   {
+    "sector": 64,
+    "period_days": 6.2976625813759215,
+    "depth_ppm": 699.5965224248274,
+    "snr": 2.6712623495272614
+   },
+   {
+    "sector": 90,
+    "period_days": 6.308390985844308,
+    "depth_ppm": 945.7599638595968,
+    "snr": 2.413604871229226
+   },
+   {
+    "sector": 100,
+    "period_days": 6.267801611948479,
+    "depth_ppm": 466.659328938243,
+    "snr": 3.145189407738413
+   },
+   {
+    "sector": 101,
+    "period_days": 6.247674418604647,
+    "depth_ppm": 1305.116720667862,
+    "snr": 7.938654596472224
+   }
+  ],
+  "quadrature_snr_pipeline_persector": 25.68975892349471,
+  "quadrature_snr_refined_persector": 7.250657486791491,
+  "n_points": 42306,
+  "median_cadence_d": 0.002314813726115972,
+  "lc_files": [
+   {
+    "sector": 10,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000134632898-s0010_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000134632898-s0010_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 979
+   },
+   {
+    "sector": 37,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000134632898-s0037_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000134632898-s0037_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 3080
+   },
+   {
+    "sector": 64,
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0064-0000000134632898_tess_v01_llc/hlsp_qlp_tess_ffi_s0064-0000000134632898_tess_v01_llc.fits",
+    "flux": "flux",
+    "n": 10901
+   },
+   {
+    "sector": 90,
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0090-0000000134632898_tess_v01_llc/hlsp_qlp_tess_ffi_s0090-0000000134632898_tess_v01_llc.fits",
+    "flux": "flux",
+    "n": 11257
+   },
+   {
+    "sector": 100,
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0100-0000000134632898_tess_v01_llc/hlsp_qlp_tess_ffi_s0100-0000000134632898_tess_v01_llc.fits",
+    "flux": "flux",
+    "n": 7948
+   },
+   {
+    "sector": 101,
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0101-0000000134632898_tess_v01_llc/hlsp_qlp_tess_ffi_s0101-0000000134632898_tess_v01_llc.fits",
+    "flux": "flux",
+    "n": 8141
+   }
+  ]
+ },
+ "137634902": {
+  "tic": 137634902,
+  "run_id": "2026-12-15T130915",
+  "tmag": 11.3579,
+  "sectors": [
+   14,
+   40,
+   41,
+   54,
+   55,
+   74,
+   81,
+   82
+  ],
+  "best_sector": 54,
+  "duration_h": 1.92,
+  "period_pipeline": 9.984169082035018,
+  "t0_pipeline": 2773.6245211611763,
+  "depth_pipeline_ppm": 1083.7890639142681,
+  "combined_snr_pipeline": 9.961757502595916,
+  "odd_even_ratio_pipeline": 1.6315439493185386,
+  "implied_radius_rearth": 4.735759114224756,
+  "period_refined": 9.971618014255533,
+  "t0_refined": 2773.6165211611765,
+  "dP_over_P": -0.0012570968777030345,
+  "t0_offset_d": -0.007999999999810825,
+  "depth_refined_ppm": 505.54131255498015,
+  "refine_half_dur": {
+   "period": 9.965923114000828,
+   "t0": 2773.628521161176,
+   "depth_ppm": 771.0804321330311
+  },
+  "main": {
+   "depth_ppm": 505.54131255498015,
+   "err_ppm": 143.64558292242452,
+   "snr": 3.5193655263872374,
+   "n_in": 364,
+   "n_out": 1455
+  },
+  "odd": {
+   "depth_ppm": 483.331741891746,
+   "err_ppm": 227.05088976502748,
+   "snr": 2.1287374931317857,
+   "n_in": 161,
+   "n_out": 636
+  },
+  "even": {
+   "depth_ppm": 609.3606868297074,
+   "err_ppm": 187.97262732579125,
+   "snr": 3.2417522460521493,
+   "n_in": 203,
+   "n_out": 819
+  },
+  "odd_even_ratio_refined": 0.7931784119621396,
+  "secondary": {
+   "depth_ppm": 132.9135674232873,
+   "err_ppm": 156.98024132086343,
+   "snr": 0.8466897891411412,
+   "n_in": 381,
+   "n_out": 1556
+  },
+  "secondary_scan": [
+   {
+    "phase": 0.2,
+    "depth_ppm": -6.544654805984429,
+    "snr": -0.045817906430146646
+   },
+   {
+    "phase": 0.3,
+    "depth_ppm": -63.695092297755274,
+    "snr": -0.4345971926830143
+   },
+   {
+    "phase": 0.4,
+    "depth_ppm": 181.39418765350524,
+    "snr": 1.125656900195348
+   },
+   {
+    "phase": 0.5,
+    "depth_ppm": 132.9135674232873,
+    "snr": 0.8466897891411412
+   },
+   {
+    "phase": 0.6,
+    "depth_ppm": 21.22599395804059,
+    "snr": 0.1483058147312308
+   },
+   {
+    "phase": 0.7,
+    "depth_ppm": 34.94643010970577,
+    "snr": 0.25699627518596546
+   },
+   {
+    "phase": 0.8,
+    "depth_ppm": -210.21478443383756,
+    "snr": -1.3803843482578166
+   }
+  ],
+  "duration_scan": [
+   {
+    "duration_h": 0.96,
+    "depth_ppm": 347.3599739746147,
+    "err_ppm": 197.44981148602005,
+    "snr": 1.75923173266341,
+    "n_in": 186
+   },
+   {
+    "duration_h": 1.44,
+    "depth_ppm": 373.8080859297943,
+    "err_ppm": 165.2435812990568,
+    "snr": 2.26216403076667,
+    "n_in": 278
+   },
+   {
+    "duration_h": 1.92,
+    "depth_ppm": 505.54131255498015,
+    "err_ppm": 143.64558292242452,
+    "snr": 3.5193655263872374,
+    "n_in": 364
+   },
+   {
+    "duration_h": 2.88,
+    "depth_ppm": 410.2114951691771,
+    "err_ppm": 118.64350712642955,
+    "snr": 3.457513226847258,
+    "n_in": 551
+   },
+   {
+    "duration_h": 3.84,
+    "depth_ppm": 250.5463248296813,
+    "err_ppm": 102.74950517417763,
+    "snr": 2.438418797297012,
+    "n_in": 735
+   },
+   {
+    "duration_h": 4.8,
+    "depth_ppm": 181.57230007620484,
+    "err_ppm": 90.59935093693352,
+    "snr": 2.0041236300092025,
+    "n_in": 917
+   },
+   {
+    "duration_h": 5.76,
+    "depth_ppm": 112.3859364979829,
+    "err_ppm": 83.20876324211552,
+    "snr": 1.3506502454671692,
+    "n_in": 1099
+   }
+  ],
+  "per_sector_refined": [
+   {
+    "depth_ppm": 679.9601223513863,
+    "err_ppm": 499.99562209361756,
+    "snr": 1.3599321520140686,
+    "n_in": 4,
+    "n_out": 15,
+    "sector": 14,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000137634902-s0014_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000137634902-s0014_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 311.9378876519363,
+    "err_ppm": 386.29706192189536,
+    "snr": 0.8075077923191826,
+    "n_in": 22,
+    "n_out": 92,
+    "sector": 40,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000137634902-s0040_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000137634902-s0040_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": -25.632123882513014,
+    "err_ppm": 251.13354715490348,
+    "snr": -0.10206571034774052,
+    "n_in": 34,
+    "n_out": 138,
+    "sector": 41,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000137634902-s0041_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000137634902-s0041_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 949.2407587698981,
+    "err_ppm": 266.85268850755836,
+    "snr": 3.55717142697257,
+    "n_in": 34,
+    "n_out": 115,
+    "sector": 54,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000137634902-s0054_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000137634902-s0054_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 255.06585010703907,
+    "err_ppm": 297.60333816417017,
+    "snr": 0.8570664955590461,
+    "n_in": 32,
+    "n_out": 139,
+    "sector": 55,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000137634902-s0055_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000137634902-s0055_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 759.9819478947278,
+    "err_ppm": 577.2988551751588,
+    "snr": 1.316444578197095,
+    "n_in": 69,
+    "n_out": 277,
+    "sector": 74,
+    "flux": "flux",
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0074-0000000137634902_tess_v02_llc/hlsp_qlp_tess_ffi_s0074-0000000137634902_tess_v02_llc.fits"
+   },
+   {
+    "depth_ppm": 22.766040552846256,
+    "err_ppm": 346.2050569324086,
+    "snr": 0.06575883308744097,
+    "n_in": 100,
+    "n_out": 403,
+    "sector": 81,
+    "flux": "flux",
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0081-0000000137634902_tess_v01_llc/hlsp_qlp_tess_ffi_s0081-0000000137634902_tess_v01_llc.fits"
+   },
+   {
+    "depth_ppm": 905.5825981274523,
+    "err_ppm": 419.9233063961126,
+    "snr": 2.1565428361178376,
+    "n_in": 69,
+    "n_out": 276,
+    "sector": 82,
+    "flux": "flux",
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0082-0000000137634902_tess_v01_llc/hlsp_qlp_tess_ffi_s0082-0000000137634902_tess_v01_llc.fits"
+   }
+  ],
+  "per_sector_pipeline": [
+   {
+    "sector": 14,
+    "period_days": 9.95,
+    "depth_ppm": 1037.2037872754806,
+    "snr": 3.380862261560903
+   },
+   {
+    "sector": 40,
+    "period_days": 10.010171762016213,
+    "depth_ppm": 1543.4385382214232,
+    "snr": 4.094313873186347
+   },
+   {
+    "sector": 41,
+    "period_days": 9.966857673423771,
+    "depth_ppm": 907.1531688359375,
+    "snr": 5.567892099127106
+   },
+   {
+    "sector": 54,
+    "period_days": 9.973102790021532,
+    "depth_ppm": 1083.7890639142681,
+    "snr": 5.795346328771791
+   },
+   {
+    "sector": 55,
+    "period_days": 10.04768212697757,
+    "depth_ppm": 1010.3310628233918,
+    "snr": 3.6912509008493966
+   },
+   {
+    "sector": 74,
+    "period_days": 9.98905383544638,
+    "depth_ppm": 2444.435787940078,
+    "snr": 2.654435000410868
+   },
+   {
+    "sector": 81,
+    "period_days": 9.95,
+    "depth_ppm": 1545.1705547574336,
+    "snr": 2.3780450607102908
+   },
+   {
+    "sector": 82,
+    "period_days": 9.985693142449717,
+    "depth_ppm": 1407.7441566150517,
+    "snr": 2.2477118020163855
+   }
+  ],
+  "quadrature_snr_pipeline_persector": 11.142699953865026,
+  "quadrature_snr_refined_persector": 4.719909256227546,
+  "n_points": 46348,
+  "median_cadence_d": 0.0023148104532992875,
+  "lc_files": [
+   {
+    "sector": 14,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000137634902-s0014_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000137634902-s0014_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 729
+   },
+   {
+    "sector": 40,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000137634902-s0040_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000137634902-s0040_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 3916
+   },
+   {
+    "sector": 41,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000137634902-s0041_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000137634902-s0041_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 3658
+   },
+   {
+    "sector": 54,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000137634902-s0054_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000137634902-s0054_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 3571
+   },
+   {
+    "sector": 55,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000137634902-s0055_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000137634902-s0055_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 3771
+   },
+   {
+    "sector": 74,
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0074-0000000137634902_tess_v02_llc/hlsp_qlp_tess_ffi_s0074-0000000137634902_tess_v02_llc.fits",
+    "flux": "flux",
+    "n": 9671
+   },
+   {
+    "sector": 81,
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0081-0000000137634902_tess_v01_llc/hlsp_qlp_tess_ffi_s0081-0000000137634902_tess_v01_llc.fits",
+    "flux": "flux",
+    "n": 10421
+   },
+   {
+    "sector": 82,
+    "file": "data/mastDownload/HLSP/hlsp_qlp_tess_ffi_s0082-0000000137634902_tess_v01_llc/hlsp_qlp_tess_ffi_s0082-0000000137634902_tess_v01_llc.fits",
+    "flux": "flux",
+    "n": 10611
+   }
+  ]
+ },
+ "159873422": {
+  "tic": 159873422,
+  "run_id": "2026-12-15T152701",
+  "tmag": 10.5257,
+  "sectors": [
+   16,
+   23,
+   24,
+   50,
+   51,
+   77,
+   78
+  ],
+  "best_sector": 50,
+  "duration_h": 3.84,
+  "period_pipeline": 6.127729402890023,
+  "t0_pipeline": 2670.0147888499764,
+  "depth_pipeline_ppm": 536.3783612322372,
+  "combined_snr_pipeline": 12.642113187918715,
+  "odd_even_ratio_pipeline": 1.1535844927917451,
+  "implied_radius_rearth": 3.215567004463985,
+  "period_refined": 6.110785612387617,
+  "t0_refined": 2669.9475888499765,
+  "dP_over_P": -0.002765100967809575,
+  "t0_offset_d": -0.06719999999995707,
+  "depth_refined_ppm": 238.9628376702202,
+  "refine_half_dur": {
+   "period": 6.135251667463072,
+   "t0": 2669.9427888499763,
+   "depth_ppm": 267.6064490134689
+  },
+  "main": {
+   "depth_ppm": 238.9628376702202,
+   "err_ppm": 52.23202630315386,
+   "snr": 4.575025220796215,
+   "n_in": 499,
+   "n_out": 2099
+  },
+  "odd": {
+   "depth_ppm": 294.2026518599761,
+   "err_ppm": 69.20043198377878,
+   "snr": 4.251456868490934,
+   "n_in": 268,
+   "n_out": 1223
+  },
+  "even": {
+   "depth_ppm": 170.48019177190454,
+   "err_ppm": 79.27049052499822,
+   "snr": 2.1506135592556097,
+   "n_in": 231,
+   "n_out": 876
+  },
+  "odd_even_ratio_refined": 1.7257292404598363,
+  "secondary": {
+   "depth_ppm": 96.07687673929277,
+   "err_ppm": 51.61981690988972,
+   "snr": 1.861240168809774,
+   "n_in": 559,
+   "n_out": 2281
+  },
+  "secondary_scan": [
+   {
+    "phase": 0.2,
+    "depth_ppm": 36.04533053591652,
+    "snr": 0.6957903168777404
+   },
+   {
+    "phase": 0.3,
+    "depth_ppm": 3.875360458316379,
+    "snr": 0.08489841834365597
+   },
+   {
+    "phase": 0.4,
+    "depth_ppm": -11.77292681875386,
+    "snr": -0.2226517287319095
+   },
+   {
+    "phase": 0.5,
+    "depth_ppm": 96.07687673929277,
+    "snr": 1.861240168809774
+   },
+   {
+    "phase": 0.6,
+    "depth_ppm": 44.26921131450712,
+    "snr": 0.861494453387246
+   },
+   {
+    "phase": 0.7,
+    "depth_ppm": 20.333827553731254,
+    "snr": 0.33608305950837114
+   },
+   {
+    "phase": 0.8,
+    "depth_ppm": 25.060507263141574,
+    "snr": 0.4213284807902987
+   }
+  ],
+  "duration_scan": [
+   {
+    "duration_h": 0.96,
+    "depth_ppm": 5.4361805090774595,
+    "err_ppm": 110.54950470259307,
+    "snr": 0.04917417335972874,
+    "n_in": 125
+   },
+   {
+    "duration_h": 1.44,
+    "depth_ppm": 85.29605313434274,
+    "err_ppm": 97.03650047006491,
+    "snr": 0.8790099882121778,
+    "n_in": 184
+   },
+   {
+    "duration_h": 1.92,
+    "depth_ppm": 174.40864124362855,
+    "err_ppm": 83.186112711083,
+    "snr": 2.0966076615381,
+    "n_in": 252
+   },
+   {
+    "duration_h": 2.88,
+    "depth_ppm": 113.58723314025542,
+    "err_ppm": 63.088719116363926,
+    "snr": 1.8004365080031117,
+    "n_in": 376
+   },
+   {
+    "duration_h": 3.84,
+    "depth_ppm": 238.9628376702202,
+    "err_ppm": 52.23202630315386,
+    "snr": 4.575025220796215,
+    "n_in": 499
+   },
+   {
+    "duration_h": 4.8,
+    "depth_ppm": 162.63962911622355,
+    "err_ppm": 46.18242872953206,
+    "snr": 3.5216776941014607,
+    "n_in": 623
+   },
+   {
+    "duration_h": 5.76,
+    "depth_ppm": 121.99671192925088,
+    "err_ppm": 41.552112653034065,
+    "snr": 2.935993001076514,
+    "n_in": 748
+   }
+  ],
+  "per_sector_refined": [
+   {
+    "depth_ppm": -30.914310365171005,
+    "err_ppm": 140.1597945557591,
+    "snr": -0.22056475227546452,
+    "n_in": 31,
+    "n_out": 123,
+    "sector": 16,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0016_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0016_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 226.60970185273132,
+    "err_ppm": 134.0094426399227,
+    "snr": 1.6909980176667203,
+    "n_in": 24,
+    "n_out": 106,
+    "sector": 23,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0023_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0023_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 156.98682515963293,
+    "err_ppm": 92.16069851273743,
+    "snr": 1.7034031609247835,
+    "n_in": 29,
+    "n_out": 121,
+    "sector": 24,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0024_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0024_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 523.9831222579871,
+    "err_ppm": 100.29072553913714,
+    "snr": 5.224641854380739,
+    "n_in": 70,
+    "n_out": 231,
+    "sector": 50,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0050_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0050_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": -8.36291081318663,
+    "err_ppm": 103.8551741222623,
+    "snr": -0.08052473922331006,
+    "n_in": 69,
+    "n_out": 276,
+    "sector": 51,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0051_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0051_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 113.43951893705295,
+    "err_ppm": 128.99298540911425,
+    "snr": 0.8794239359393697,
+    "n_in": 207,
+    "n_out": 825,
+    "sector": 77,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0077_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0077_tess_v1_lc.fits"
+   },
+   {
+    "depth_ppm": 516.4166231101941,
+    "err_ppm": 166.13378652333938,
+    "snr": 3.1084382889066644,
+    "n_in": 69,
+    "n_out": 417,
+    "sector": 78,
+    "flux": "pdcsap",
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0078_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0078_tess_v1_lc.fits"
+   }
+  ],
+  "per_sector_pipeline": [
+   {
+    "sector": 16,
+    "period_days": 6.124319954291842,
+    "depth_ppm": 472.7065002002722,
+    "snr": 6.311431807241809
+   },
+   {
+    "sector": 23,
+    "period_days": 6.114974693995988,
+    "depth_ppm": 510.0963233635922,
+    "snr": 5.074833577662459
+   },
+   {
+    "sector": 24,
+    "period_days": 6.155175510377231,
+    "depth_ppm": 451.8390847507128,
+    "snr": 4.735494790801515
+   },
+   {
+    "sector": 50,
+    "period_days": 6.116544356126694,
+    "depth_ppm": 536.3783612322372,
+    "snr": 7.524033580803426
+   },
+   {
+    "sector": 51,
+    "period_days": 6.130484479560957,
+    "depth_ppm": 627.5548075092278,
+    "snr": 4.07330389896333
+   },
+   {
+    "sector": 77,
+    "period_days": 6.109473135798591,
+    "depth_ppm": 415.33903396229175,
+    "snr": 2.5691784550530095
+   },
+   {
+    "sector": 78,
+    "period_days": 6.16324966451197,
+    "depth_ppm": 547.199285869484,
+    "snr": 2.1428231598794025
+   }
+  ],
+  "quadrature_snr_pipeline_persector": 13.130433093349733,
+  "quadrature_snr_refined_persector": 6.5949764355903815,
+  "n_points": 20455,
+  "median_cadence_d": 0.002314841410225199,
+  "lc_files": [
+   {
+    "sector": 16,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0016_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0016_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 998
+   },
+   {
+    "sector": 23,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0023_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0023_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 959
+   },
+   {
+    "sector": 24,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0024_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0024_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 1209
+   },
+   {
+    "sector": 50,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0050_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0050_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 2428
+   },
+   {
+    "sector": 51,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0051_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0051_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 2471
+   },
+   {
+    "sector": 77,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0077_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0077_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 6629
+   },
+   {
+    "sector": 78,
+    "file": "data/mastDownload/HLSP/hlsp_tess-spoc_tess_phot_0000000159873422-s0078_tess_v1_tp/hlsp_tess-spoc_tess_phot_0000000159873422-s0078_tess_v1_lc.fits",
+    "flux": "pdcsap",
+    "n": 5761
+   }
+  ]
+ }
+}

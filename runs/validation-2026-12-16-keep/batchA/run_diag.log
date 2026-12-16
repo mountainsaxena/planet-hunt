@@ -1,0 +1,24 @@
+catalog toi-2026-12-08.csv 7841 ctoi-2026-12-16.csv 4936 spoc 68793 exominer_ffi-2026-12-11.csv 0
+ TIC 134632898 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+ TIC 137634902 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+ TIC 159873422 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+DIAG 134632898 P 6.2540349 dP/P -0.001979 depth 982 pipe 2284 mainSNR 4.9 quadPipe 25.7 quadRef 7.3 oe 2.6196584857412986 sec -367.0924680938548
+DIAG 137634902 P 9.9716180 dP/P -0.001257 depth 506 pipe 1084 mainSNR 3.5 quadPipe 11.1 quadRef 4.7 oe 0.7931784119621396 sec 132.9135674232873
+DIAG 159873422 P 6.1107856 dP/P -0.002765 depth 239 pipe 536 mainSNR 4.6 quadPipe 13.1 quadRef 6.6 oe 1.7257292404598363 sec 96.07687673929277
+COORD 134632898 {'ra': 182.055683343777, 'dec': -40.1725660859279, 'tmag': 11.2983, 'teff': 5934.0, 'rad': 1.06816, 'mass': 1.08, 'contratio': 0.019090496}
+COORD 137634902 {'ra': 292.386059264667, 'dec': 38.3333182513094, 'tmag': 11.3579, 'teff': 5983.0, 'rad': 1.31733, 'mass': 1.1, 'contratio': 0.07276308}
+COORD 159873422 {'ra': 237.869178856065, 'dec': 50.4925611846566, 'tmag': 10.5257, 'teff': 6541.25, 'rad': 1.27145, 'mass': 1.35, 'contratio': 0.00176765572}
+Traceback (most recent call last):
+  File "/Users/sonamsaxena/ml/planet-hunt/run_validation_2026_12_16_keep_batchA.py", line 147, in <module>
+    if __name__=="__main__": main()
+  File "/Users/sonamsaxena/ml/planet-hunt/run_validation_2026_12_16_keep_batchA.py", line 139, in main
+    if which in ("all","diag"): next_transits(diag,coords)
+  File "/Users/sonamsaxena/ml/planet-hunt/run_validation_2026_12_16_keep_batchA.py", line 124, in next_transits
+    row=dict(epoch=i,center_pt=tc.to_datetime(timezone=PT).strftime("%Y-%m-%d %H:%M %Z"),center_utc=tc.to_datetime(timezone=timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
+  File "/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/astropy/time/core.py", line 2819, in to_datetime
+    tm._time.to_value(timezone, leap_second_strict=leap_second_strict)
+  File "/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/astropy/time/formats.py", line 1169, in to_value
+    raise ScaleValueError(
+astropy.time.core.ScaleValueError: scale is tdb, must be 'utc' when timezone is supplied.
