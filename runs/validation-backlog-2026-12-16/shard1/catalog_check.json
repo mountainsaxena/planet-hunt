@@ -1,0 +1,72 @@
+{
+ "toi_file": "toi-2026-12-08.csv",
+ "n_toi": 7841,
+ "ctoi_file": "ctoi-2026-12-16.csv",
+ "n_ctoi": 4936,
+ "n_spoc_tce": 68793,
+ "exominer_file": "exominer_ffi-2026-12-11.csv",
+ "n_exominer": 73874,
+ "hits": {
+  "148317474": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  },
+  "316996396": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  },
+  "278457690": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  },
+  "176192686": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  },
+  "17677877": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  },
+  "173177920": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  },
+  "321084135": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  },
+  "260173861": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  },
+  "234457114": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  },
+  "261588221": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  }
+ },
+ "note": "exominer parsed via target_id skipping #-comments; V.catalog parsed 0 rows"
+}

@@ -1,0 +1,110 @@
+{
+ "toi_file": "toi-2026-12-08.csv",
+ "n_toi": 7841,
+ "ctoi_file": "ctoi-2026-12-16.csv",
+ "n_ctoi": 4936,
+ "n_spoc_tce": 68793,
+ "exominer_file": "exominer_ffi-2026-12-11.csv",
+ "n_exominer": 73874,
+ "hits": {
+  "328960069": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  },
+  "287226313": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  },
+  "453074248": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  },
+  "18749472": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  },
+  "13087668": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  },
+  "271066330": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  },
+  "469324850": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  },
+  "202228556": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  },
+  "399591142": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  },
+  "248432241": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  },
+  "406525778": {
+   "toi": false,
+   "toi_detail": [],
+   "ctoi": false,
+   "ctoi_detail": [],
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "exominer_detail": []
+  }
+ }
+}

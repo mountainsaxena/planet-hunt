@@ -1,0 +1,101 @@
+{
+ "toi_file": "toi-2026-12-08.csv",
+ "n_toi": 7841,
+ "ctoi_file": "ctoi-2026-12-16.csv",
+ "n_ctoi": 4936,
+ "n_spoc_tce": 68793,
+ "exominer_file": "exominer_ffi-2026-12-11.csv",
+ "n_exominer": 73874,
+ "hits": {
+  "411311578": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "toi_detail": null,
+   "ctoi_detail": null,
+   "exominer_detail": null
+  },
+  "183984112": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "toi_detail": null,
+   "ctoi_detail": null,
+   "exominer_detail": null
+  },
+  "330479096": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "toi_detail": null,
+   "ctoi_detail": null,
+   "exominer_detail": null
+  },
+  "138572527": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "toi_detail": null,
+   "ctoi_detail": null,
+   "exominer_detail": null
+  },
+  "388290445": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "toi_detail": null,
+   "ctoi_detail": null,
+   "exominer_detail": null
+  },
+  "400114351": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "toi_detail": null,
+   "ctoi_detail": null,
+   "exominer_detail": null
+  },
+  "165551083": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "toi_detail": null,
+   "ctoi_detail": null,
+   "exominer_detail": null
+  },
+  "390530279": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "toi_detail": null,
+   "ctoi_detail": null,
+   "exominer_detail": null
+  },
+  "11668488": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "toi_detail": null,
+   "ctoi_detail": null,
+   "exominer_detail": null
+  },
+  "341411048": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false,
+   "toi_detail": null,
+   "ctoi_detail": null,
+   "exominer_detail": null
+  }
+ }
+}

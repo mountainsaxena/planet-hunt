@@ -74,7 +74,16 @@ QUEUE_TARGET = 4000  # refill buffer target
 REFILL_TIME_BUDGET_MIN = 60
 SEARCH_WORKERS = 6  # parallel search processes (RAM-safe on 16 GB)
 VETTING_CAP_PER_BATCH = 40  # pre-screen: vet top-N plausible per batch
-ALERT_VALIDATION_DAILY_CAP = 40  # watcher validates top-N alerts/day
+# Watcher validates top-N alerts/day, TOTAL across shards (validate_backlog.py
+# --cap; each shard takes a round-robin slice).  At ~8,000 stars/day the
+# pipeline emits ~120 alerts/day (128 first seen Dec 15, 2026), so the old
+# cap of 40 grew the unseen backlog by ~80/day.  TRICERATOPS measured
+# median 3.9 min/target (n=85 on disk): 120/day over 4 shards is
+# 30 targets/shard, ~2 h of TRICERATOPS per shard plus diagnostics/
+# centroid overhead, and the --prescreen coherent-SNR<5 gate cuts that
+# further.  120/day therefore keeps pace; use a temporary --cap 160
+# (~2.7 h/shard) to draw down an accumulated backlog.
+ALERT_VALIDATION_DAILY_CAP = 120
 # Sector verification is MAST-latency-bound; 6 worker processes (each
 # keeps the SIGALRM hard timeout in fetch.mast_timeout, which is a
 # no-op in threads) refill roughly 6x faster than sequential checks.
