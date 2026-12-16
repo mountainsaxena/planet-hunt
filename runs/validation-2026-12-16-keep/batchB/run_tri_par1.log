@@ -1,0 +1,22 @@
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+ESA Gaia probe ok= True
+TRI 414027683 depth_ls 72 med 168 pipe 447 binned 1326 ferr0 0.000657
+The archive web interface is performing poorly and recovery investigations are ongoing. Please consider using programmatic access: https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access
+INFO: Query finished. [astroquery.utils.tap.core]
+Getting TessCut for sector 16
+Getting TessCut for sector 17
+Getting TessCut for sector 24
+Getting TessCut for sector 57
+Estimated missing stellar parameters for 519 of 753 stars from photometry. See the 'params_estimated' column of the .stars dataframe. 53 appear evolved and were assigned a nominal 1 M_Sun.
+ stars 753
+/Users/sonamsaxena/ml/planet-hunt/runs/validation-2026-12-16-keep/batchB/run_batchB.py:281: RuntimeWarning: No SPOC aperture for sector(s) 16, 17, 24, 57. The returned list has None for these; provide an aperture for them or drop those sectors before calling calc_depths().
+  got = targ.get_spoc_apertures()
+Could not get SPOC aperture for sector 16: No SPOC light curve found for TIC 414027683 in sector 16, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 17: No SPOC light curve found for TIC 414027683 in sector 17, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 24: No SPOC light curve found for TIC 414027683 in sector 24, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 57: No SPOC light curve found for TIC 414027683 in sector 57, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+ default 5x5 apertures
+No apertures provided, assuming 5x5 centered on target.
+TRI-RESULT 414027683 FPP 0.5540 NFPP 0.2605 TP 0.3567 top [(414027683, 'TP', 0.3567), (414027683, 'STP', 0.1481), (414019879, 'NTP', 0.0925)]
+TRI-DONE 1

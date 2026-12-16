@@ -1,0 +1,19 @@
+catalog toi-2026-12-08.csv 7841 ctoi-2026-12-16.csv 4936 spoc 68793 exominer_ffi-2026-12-11.csv 0
+ TIC 213005629 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+ TIC 414027683 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+ TIC 178006583 {'toi': False, 'ctoi': False, 'spoc_tce': False, 'exominer_ffi': False}
+EPH 213005629
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+/Users/sonamsaxena/ml/planet-hunt/runs/validation-2026-12-16-keep/batchB/run_batchB.py:147: UserWarning: Warning: converting a masked element to nan.
+  out[k] = float(row[k])
+ TIC 213005629 P 7.2709896 dP/P -0.00175 t0off +0.0000 meddepth 946 LS 596+-139 SNR 4.28 quad 5.45 oe 570/627 sec -291+-165 RA 10.2770885840963 Dec -1.48072337747761 Tmag 11.8928
+EPH 414027683
+/Users/sonamsaxena/ml/planet-hunt/runs/validation-2026-12-16-keep/batchB/run_batchB.py:147: UserWarning: Warning: converting a masked element to nan.
+  out[k] = float(row[k])
+ TIC 414027683 P 6.1208645 dP/P -0.00282 t0off +0.0320 meddepth 168 LS 72+-27 SNR 2.67 quad 2.76 oe 108/49 sec 31+-24 RA 336.781988463126 Dec 59.5161997882678 Tmag 9.531
+EPH 178006583
+/Users/sonamsaxena/ml/planet-hunt/runs/validation-2026-12-16-keep/batchB/run_batchB.py:147: UserWarning: Warning: converting a masked element to nan.
+  out[k] = float(row[k])
+ TIC 178006583 P 3.1443564 dP/P +0.00235 t0off +0.0000 meddepth 214 LS 211+-31 SNR 6.86 quad 6.79 oe 219/202 sec -24+-31 RA 113.26158681608 Dec -1.78281859932875 Tmag 10.1032
+EPH-DONE

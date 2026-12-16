@@ -1,0 +1,18 @@
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+ESA Gaia probe ok= True
+TRI 178006583 depth_ls 211 med 214 pipe 244 binned 1434 ferr0 0.000477
+The archive web interface is performing poorly and recovery investigations are ongoing. Please consider using programmatic access: https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access
+INFO: Query finished. [astroquery.utils.tap.core]
+Getting TessCut for sector 7
+Getting TessCut for sector 34
+Estimated missing stellar parameters for 195 of 342 stars from photometry. See the 'params_estimated' column of the .stars dataframe. 7 appear evolved and were assigned a nominal 1 M_Sun.
+ stars 342
+/Users/sonamsaxena/ml/planet-hunt/runs/validation-2026-12-16-keep/batchB/run_batchB.py:281: RuntimeWarning: No SPOC aperture for sector(s) 7, 34. The returned list has None for these; provide an aperture for them or drop those sectors before calling calc_depths().
+  got = targ.get_spoc_apertures()
+Could not get SPOC aperture for sector 7: No SPOC light curve found for TIC 178006583 in sector 7, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 34: No SPOC light curve found for TIC 178006583 in sector 34, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+ default 5x5 apertures
+No apertures provided, assuming 5x5 centered on target.
+TRI-RESULT 178006583 FPP 0.1519 NFPP 0.1344 TP 0.6794 top [(178006583, 'TP', 0.6794), (178006583, 'PTP', 0.1605), (178006594, 'NEB', 0.1184)]
+TRI-DONE 2
