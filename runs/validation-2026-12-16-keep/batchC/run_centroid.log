@@ -1,0 +1,26 @@
+=== TIC 179243816 ===
+  sector 9: downloading TPF...
+    ok: author=TESS-SPOC exptime=1800.0
+  sector 36: downloading TPF...
+    ok: author=TESS-SPOC exptime=600.0
+  sector 62: downloading TPF...
+    ok: author=TESS-SPOC exptime=200.0
+  sector 89: downloading TPF...
+    no TPF: failed after 2 attempts: no TPF on MAST for this sector
+  ephemeris: dip at phase -0.020 d, within tolerance
+  sector 9: measuring centroid...
+    skipped: too few in/out cadences: 12/28
+  sector 36: measuring centroid...
+    shift +10.13/+6.18 arcsec (sig 0.74/0.60 pix), depth -2534 ppm
+  sector 62: measuring centroid...
+    shift -1.81/+20.09 arcsec (sig 0.28/0.09 pix), depth 1114 ppm
+  gaia: ok (15 sources)
+  VERDICT OFFSET: centroid shift 19.8 +/- 1.9 arcsec (10.5 sigma, 0.94 pix) is significantly offset from the target; difference centroid lands 0.96 pix from Gaia G=12.2 neighbour (sep 2.3 arcsec), which would need a 0% eclipse to produce the 464 ppm depth
+  plot: /Users/sonamsaxena/ml/planet-hunt/runs/centroid-checks/plots/tic_179243816_centroid.png
+CENTROID OFFSET centroid shift 19.8 +/- 1.9 arcsec (10.5 sigma, 0.94 pix) is significantly offset from the target; difference centroid lands 0.96 pix from Gaia G=12.2 neighbour (sep 2.3 arcsec), which would need a 0% eclipse to produce the 464 ppm depth {'dx_arcsec': -0.27158865332179394, 'dy_arcsec': 19.77745828755305, 'sx_arcsec': 5.563800579428945, 'sy_arcsec': 1.8780973919122501, 'r_arcsec': 19.779322958901144, 'sr_arcsec': 1.8794736417167308, 'n_sectors': 2, 'r_pix': 0.9418725218524354}
+ sector 89 False failed after 2 attempts: no TPF on MAST for this sector None None None None None
+ sector 9 False too few in/out cadences: 12/28 None None None None None
+ sector 36 True None 10.126467510945773 6.17831441253134 0.7389584054419893 0.5995989135961486 -2534.462629629848
+ sector 62 True None -1.8054040954309567 20.08688547435279 0.28381181231530245 0.09044494259956437 1114.0765989808374
+TESSCUT failed 'sector'
+DONE centroid

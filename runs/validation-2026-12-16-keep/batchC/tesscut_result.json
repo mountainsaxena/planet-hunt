@@ -1,0 +1,122 @@
+{
+ "tesscut_sectors": [
+  9,
+  36,
+  62,
+  89
+ ],
+ "results": {
+  "9": {
+   "sector": 9,
+   "ok": true,
+   "target_x": 10.606863332051116,
+   "target_y": 10.415810174670328,
+   "n_in": 28,
+   "n_epochs": 4,
+   "shape": [
+    21,
+    21
+   ],
+   "centroid_x": 10.549048927832503,
+   "centroid_y": 10.482210512894627,
+   "dx_arcsec": -1.2141024885908696,
+   "dy_arcsec": 1.394407102710261,
+   "offset_arcsec": 1.8488958923885808,
+   "jackknife_std_arcsec": [
+    0.03896078671869119,
+    0.173713571600435
+   ],
+   "n_jackknife": 3,
+   "aperture_depth_ppm": 20645.116734928197,
+   "top_pixel_yx": [
+    10,
+    11
+   ],
+   "top_pixel_snr": 3.7312138892716975
+  },
+  "36": {
+   "sector": 36,
+   "ok": true,
+   "target_x": 10.18608977182895,
+   "target_y": 10.323046140669014,
+   "n_in": 92,
+   "n_epochs": 4,
+   "shape": [
+    21,
+    21
+   ],
+   "centroid_x": 10.191036822616452,
+   "centroid_y": 10.351259288814823,
+   "dx_arcsec": 0.10388806653753768,
+   "dy_arcsec": 0.5924761110619983,
+   "offset_arcsec": 0.6015153136438482,
+   "jackknife_std_arcsec": [
+    2.480591248342941,
+    0.6469173639418919
+   ],
+   "n_jackknife": 4,
+   "aperture_depth_ppm": 11871.072732825438,
+   "top_pixel_yx": [
+    14,
+    11
+   ],
+   "top_pixel_snr": 26.04269827380279
+  },
+  "62": {
+   "sector": 62,
+   "ok": true,
+   "target_x": 10.952319619178898,
+   "target_y": 10.404998224663036,
+   "n_in": 152,
+   "n_epochs": 3,
+   "shape": [
+    21,
+    21
+   ],
+   "centroid_x": 10.794170826600173,
+   "centroid_y": 10.536844477145216,
+   "dx_arcsec": -3.321124644153226,
+   "dy_arcsec": 2.7687713021257885,
+   "offset_arcsec": 4.3238829107039,
+   "jackknife_std_arcsec": [
+    4.762379429988259,
+    1.3351107569182639
+   ],
+   "n_jackknife": 3,
+   "aperture_depth_ppm": 1562.433632445566,
+   "top_pixel_yx": [
+    11,
+    8
+   ],
+   "top_pixel_snr": 4.9682460496398075
+  },
+  "89": {
+   "sector": 89,
+   "ok": true,
+   "target_x": 10.793644562775853,
+   "target_y": 10.974648102168407,
+   "n_in": 261,
+   "n_epochs": 4,
+   "shape": [
+    21,
+    21
+   ],
+   "centroid_x": 10.9362136653002,
+   "centroid_y": 10.12955920095777,
+   "dx_arcsec": 2.993951153011272,
+   "dy_arcsec": -17.746866925423383,
+   "offset_arcsec": 17.997639544543166,
+   "jackknife_std_arcsec": [
+    8.072131261981658,
+    8.384602058066813
+   ],
+   "n_jackknife": 4,
+   "aperture_depth_ppm": -1101.5878346433844,
+   "top_pixel_yx": [
+    10,
+    11
+   ],
+   "top_pixel_snr": 7.584923683804976
+  }
+ }
+}

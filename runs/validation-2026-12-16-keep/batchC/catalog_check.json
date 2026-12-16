@@ -1,0 +1,17 @@
+{
+ "toi_file": "toi-2026-12-08.csv",
+ "n_toi": 7841,
+ "ctoi_file": "ctoi-2026-12-16.csv",
+ "n_ctoi": 4936,
+ "n_spoc_tce": 68793,
+ "exominer_file": "exominer_ffi-2026-12-11.csv",
+ "n_exominer": 0,
+ "hits": {
+  "179243816": {
+   "toi": false,
+   "ctoi": false,
+   "spoc_tce": false,
+   "exominer_ffi": false
+  }
+ }
+}

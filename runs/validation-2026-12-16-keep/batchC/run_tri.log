@@ -1,0 +1,37 @@
+/Users/sonamsaxena/ml/planet-hunt/.venv/lib/python3.9/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+tri input pts 23911 win 2851 binned 1197 depth_ls 464.3875774848981 ferr0 0.001133589586996174 exptime_d 0.002314873674094997
+ESA Gaia probe ok= True
+The archive web interface is performing poorly and recovery investigations are ongoing. Please consider using programmatic access: https://www.cosmos.esa.int/web/gaia-users/archive/programmatic-access
+Getting TessCut for sector 9
+Getting TessCut for sector 36
+Getting TessCut for sector 62
+Getting TessCut for sector 89
+Estimated missing stellar parameters for 33 of 55 stars from photometry. See the 'params_estimated' column of the .stars dataframe.
+stars 55
+star cols ['ID', 'Tmag', 'Vmag', 'GAIAmag', 'gaiabp', 'gaiarp', 'Jmag', 'Hmag', 'Kmag', 'ebv', 'ra', 'dec', 'mass', 'rad', 'Teff', 'logg', 'plx', 'disposition', 'duplicate_id', 'sep (arcsec)', 'PA (E of N)', 'params_estimated']
+          ID     Tmag     Vmag  GAIAmag   gaiabp   gaiarp    Jmag    Hmag    Kmag       ebv          ra        dec      mass       rad         Teff     logg       plx disposition duplicate_id  sep (arcsec)  PA (E of N) params_estimated
+0  179243816  11.5902  12.1560  12.1775  12.6858  11.5361  10.733  10.277  10.156  0.011558  159.178094 -20.015307  0.813000  0.727639  4941.000000  4.62433  6.343870         NaN          NaN         0.000        0.000                 
+1  841453343  18.7461  19.7815  19.4288  19.8373  18.4661     NaN     NaN     NaN  0.036178  159.180443 -20.013083  0.735115  0.717297  4623.529547      NaN  0.476622         NaN          NaN        11.281       44.774    Teff,rad,mass
+2  179243819  17.6316  18.5156  18.2418  18.7319  17.5353  16.583  15.751  15.706  0.036183  159.178128 -20.018585  0.791704  0.563225  4909.000000      NaN  0.635475         NaN          NaN        11.801      179.446         rad,mass
+3  179243815  17.3299  18.0292  17.8388  18.2427  17.2636  16.798  16.096  15.421  0.036217  159.173454 -20.008633  0.950000  0.689953  5443.000000  4.73815  0.105612         NaN          NaN        28.699      326.838                 
+4  841453342  19.5341  20.5258  20.1982  20.8376  19.5194     NaN     NaN     NaN  0.039670  159.169722 -20.022777  0.746739  0.727061  4677.000000      NaN -1.635640         NaN          NaN        39.053      226.478         rad,mass
+5  841453291  19.1771  21.3172  20.2479  21.4846  19.0401     NaN     NaN     NaN  0.036194  159.173117 -20.026230  0.500000  0.467498  3590.000000  4.79748 -1.252860         NaN          NaN        42.774      203.177                 
+6  179243820  16.6138  17.5401  17.2440  17.6650  16.4166  15.688  15.059  14.815       NaN  159.183960 -20.027532  0.765231  0.742594  4762.061538      NaN       NaN         NaN          NaN        48.273      155.736    Teff,rad,mass
+7  179243825  17.7418  18.8694  18.4687  19.1014  17.6339  16.618  15.831  15.574  0.036177  159.182077 -20.030782  0.700000  0.459108  4440.000000  4.95934  0.678349         NaN          NaN        57.316      166.409                 
+/Users/sonamsaxena/ml/planet-hunt/runs/validation-2026-12-16-keep/validate_179243816.py:370: RuntimeWarning: No SPOC aperture for sector(s) 9, 36, 62, 89. The returned list has None for these; provide an aperture for them or drop those sectors before calling calc_depths().
+  got = targ.get_spoc_apertures()
+Could not get SPOC aperture for sector 9: No SPOC light curve found for TIC 179243816 in sector 9, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 36: No SPOC light curve found for TIC 179243816 in sector 36, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 62: No SPOC light curve found for TIC 179243816 in sector 62, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+Could not get SPOC aperture for sector 89: No SPOC light curve found for TIC 179243816 in sector 89, so no aperture is available. This target may not have 2-minute cadence data in that sector.
+default 5x5 apertures
+No apertures provided, assuming 5x5 centered on target.
+TRI FPP 0.2508 NFPP 0.0588
+  179243816 TP 0.6074
+  179243816 STP 0.1404
+  179243816 PTP 0.1402
+  179243816 SEB 0.0206
+  179243816 EBx2P 0.0113
+  179243826 NEB 0.0085
+DONE tri
