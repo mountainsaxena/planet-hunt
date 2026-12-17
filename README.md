@@ -277,7 +277,11 @@ then under Custom domain enter `planet-hunt.sonamsaxena.com` → Save
   so failed stars are never rechecked.
 - Alerts carry `priority_score` and `spend_depth_leg` (depth >800 ppm);
   watcher validates top-40/day and applies the spend trigger
-  FPP<0.15 AND measured depth>800 ppm. No spend or external
+  FPP<0.15 AND measured depth>800 ppm. **Potential Exoplanet
+  Identified** (site category, currently 0) additionally requires
+  shape-gate pass and centroid ON-TARGET; entry automatically runs
+  a free deep check (odd/even, secondary, per-sector, shape,
+  centroid, catalog) with no waiting. No spend or external
   submission is ever done by the loop.
 - Stop: `touch runs/pipeline/STOP` (graceful, between cycles) or
   `launchctl bootout gui/$(id -u)/com.sonam.planethunt`.
