@@ -30,7 +30,8 @@
     noise: "No credible signal.",
     KEEP: "Survived full vetting - ping-worthy candidate.",
     UNCERTAIN: "Vetting inconclusive - needs more data or follow-up.",
-    REJECT: "Failed vetting - false positive."
+    REJECT: "Failed vetting - false positive.",
+    POTENTIAL: "FPP < 0.15, measured depth > 800 ppm, shape gate pass, centroid on-target."
   };
   var VERDICT_NEXT_STEPS = {
     pass: "Section-5 vetting, then centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.15 and measured depth > 800 ppm.",
@@ -40,7 +41,8 @@
     noise: "Discarded.",
     KEEP: "Centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.15 and measured depth > 800 ppm.",
     UNCERTAIN: "Centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.15 and measured depth > 800 ppm.",
-    REJECT: "No follow-up."
+    REJECT: "No follow-up.",
+    POTENTIAL: "Automatic deep check runs immediately (free/local/catalog); spend or submission only with Sonam."
   };
 
   function pill(text, cls) {
@@ -88,7 +90,7 @@
   }
 
   function render(data) {
-    ["status-cards", "alerts", "latest-batch", "recent"].forEach(function (id) {
+    ["status-cards", "alerts", "latest-batch", "recent", "potential"].forEach(function (id) {
       document.getElementById(id).innerHTML = "";
     });
     document.getElementById("loading").style.display = "none";
@@ -110,6 +112,7 @@
       ["Queue depth", fmtNum(data.queue_depth), "stars waiting"],
       ["Stars searched", fmtNum(data.stars_searched_total), "total"],
       ["Runs completed", fmtNum(data.runs_completed), "batches"],
+      ["Potential Exoplanet Identified", fmtNum((data.potential_exoplanets || {}).count || 0), "FPP<0.15, >800ppm, shape+centroid pass"],
       ["Ping-worthy", fmtNum((data.alerts || []).length), "candidates"],
       ["Last run", fmtDate(status.last_run_finished), "finished"],
     ];
@@ -126,6 +129,26 @@
       cards.appendChild(err);
     }
 
+    var potBox = document.getElementById("potential");
+    var pot = data.potential_exoplanets || {count: 0, candidates: []};
+    if (!pot.count) {
+      potBox.appendChild(el("div", "empty",
+        "0 so far. Entry needs FPP < 0.15, measured depth > 800 ppm, " +
+        "shape gate pass, and centroid on-target. When one qualifies, " +
+        "automatic deep testing runs immediately; spend or submission " +
+        "still needs Sonam."));
+    } else {
+      var pgrid = el("div", "grid");
+      (pot.candidates || []).forEach(function (c) {
+        pgrid.appendChild(candidateCard({tic: c.tic,
+          period_days: c.period_days, depth_ppm: c.depth_ppm,
+          vetting_verdict: "POTENTIAL",
+          note: "FPP " + fmtNum(c.fpp, 3) + " - centroid " +
+            c.centroid_verdict + " - auto deep check: " +
+            ((c.auto_deep_check || {}).status || "pending")}));
+      });
+      potBox.appendChild(pgrid);
+    }
     var alertsBox = document.getElementById("alerts");
     var alerts = data.alerts || [];
     if (!alerts.length) {
