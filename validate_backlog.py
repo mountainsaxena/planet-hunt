@@ -774,8 +774,23 @@ def run_validation(args, selected, out_dir, claim_owner):
             r["formal_spend_trigger"] = bool(r.get("FPP") is not None and r["FPP"] < 0.15 and depth_for_trigger > 800)
             # Credible trigger: formal legs AND free shape gate passes.
             r["spend_trigger"] = bool(r["formal_spend_trigger"] and not r["shape_flag"])
+            from planet_hunt.potential import deep_check, is_potential
+            r["potential_exoplanet"] = is_potential(
+                r.get("FPP"), depth_for_trigger, r["shape_flag"],
+                r["centroid_verdict"])
+            r["auto_deep_check"] = None
+            if r["potential_exoplanet"]:
+                # Automatic deep testing on threshold entry (Sonam
+                # Dec 17): free/local/catalog only, no spend/submit.
+                r["auto_deep_check"] = deep_check(
+                    tic, d, centroids.get(tic), catalog_meta)
+                atomic_write_json(
+                    out_dir / ("deep_check_tic_%d.json" % tic),
+                    r["auto_deep_check"])
+                print("POTENTIAL EXOPLANET TIC %d auto deep check %s"
+                      % (tic, r["auto_deep_check"]["all_pass"]), flush=True)
             if r.get("FPP") is not None:
-                update_registry(args.registry, tic, {"status": "validated", "fpp": r.get("FPP"), "nfpp": r.get("NFPP"), "depth_measured_ppm": r.get("depth_measured_ppm"), "period_days": r.get("period_days"), "coherent_snr": d.get("coherent_snr"), "centroid_verdict": r["centroid_verdict"], "shape_flag": r["shape_flag"], "formal_spend_trigger": r["formal_spend_trigger"], "spend_trigger": r["spend_trigger"], "source_files": [os.path.relpath(str(out_dir / "triceratops_results.json"), REPO)], "validated_at": now_iso(), "out_dir": str(out_dir), "claimed_by": claim_owner})
+                update_registry(args.registry, tic, {"status": "validated", "fpp": r.get("FPP"), "nfpp": r.get("NFPP"), "depth_measured_ppm": r.get("depth_measured_ppm"), "period_days": r.get("period_days"), "coherent_snr": d.get("coherent_snr"), "centroid_verdict": r["centroid_verdict"], "shape_flag": r["shape_flag"], "formal_spend_trigger": r["formal_spend_trigger"], "spend_trigger": r["spend_trigger"], "potential_exoplanet": r["potential_exoplanet"], "auto_deep_check": r["auto_deep_check"], "source_files": [os.path.relpath(str(out_dir / "triceratops_results.json"), REPO)], "validated_at": now_iso(), "out_dir": str(out_dir), "claimed_by": claim_owner})
             else:
                 update_registry(args.registry, tic, {"status": "error", "error": r.get("error"), "coherent_snr": d.get("coherent_snr"), "out_dir": str(out_dir), "claimed_by": claim_owner})
         atomic_write_json(out_dir / "triceratops_results.json", tri_results)
@@ -949,6 +964,7 @@ def main(argv=None):
     summary["triceratops"] = [{"tic": r.get("tic"), "FPP": r.get("FPP"), "NFPP": r.get("NFPP"), "shape_flag": r.get("shape_flag"), "formal_spend_trigger": r.get("formal_spend_trigger"), "spend_trigger": r.get("spend_trigger")} for r in result["triceratops"]]
     summary["spend_triggers"] = [r["tic"] for r in result["triceratops"] if r.get("spend_trigger")]
     summary["formal_triggers_shape_blocked"] = [r["tic"] for r in result["triceratops"] if r.get("formal_spend_trigger") and not r.get("spend_trigger")]
+    summary["potential_exoplanets"] = [r["tic"] for r in result["triceratops"] if r.get("potential_exoplanet")]
     summary["deferred_vetting"] = deferred_vetting_report(args.deferred)
     atomic_write_json(out_dir / "summary.json", summary)
     write_report(out_dir, summary, result)
