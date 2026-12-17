@@ -87,6 +87,22 @@ from pathlib import Path
 
 import numpy as np
 
+# Dec 17 2026: astropy/lightkurve MAST download progress (in a worker
+# thread) can close sys.stdout; the next print then raised
+# ValueError: I/O operation on closed file and killed validation
+# shards 2/3. Shadow print with a self-healing version that reopens
+# fd 1 (the log file) if stdout was closed under us.
+def print(*args, **kwargs):
+    import builtins, sys
+    try:
+        builtins.print(*args, **kwargs)
+    except ValueError:
+        try:
+            sys.stdout = os.fdopen(os.dup(1), "w", buffering=1)
+            builtins.print(*args, **kwargs)
+        except Exception:
+            pass
+
 REPO = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO))
 

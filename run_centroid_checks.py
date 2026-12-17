@@ -35,6 +35,22 @@ from scipy import ndimage
 
 PIX_SCALE = 21.0  # TESS arcsec / pixel
 
+# Dec 17 2026: astropy/lightkurve MAST download progress (in a worker
+# thread) can close sys.stdout; the next print then raised
+# ValueError: I/O operation on closed file and killed validation
+# shards 2/3. Shadow print with a self-healing version that reopens
+# fd 1 (the log file) if stdout was closed under us.
+def print(*args, **kwargs):
+    import builtins, sys
+    try:
+        builtins.print(*args, **kwargs)
+    except ValueError:
+        try:
+            sys.stdout = os.fdopen(os.dup(1), "w", buffering=1)
+            builtins.print(*args, **kwargs)
+        except Exception:
+            pass
+
 TARGETS = {
     191600157: dict(period=4.832074249936984, t0=1521.3856092624467,
                     duration_d=0.16, depth_ppm=2736.65,
@@ -83,7 +99,7 @@ def _get_tpf_once(tic, sector):
     except Exception:
         idx, note = 0, "first result"
     try:
-        return sr[idx].download(), note
+        return sr[idx].download(show_progress=False), note
     except Exception as e:
         return None, "download failed: %s" % e
 
