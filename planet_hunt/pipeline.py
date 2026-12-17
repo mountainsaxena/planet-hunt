@@ -1021,8 +1021,13 @@ def write_dashboard_data(root=PROJECT_ROOT, summary=None):
             elif plot.startswith("plots/"):
                 b["fold_plot"] = plot
         dash_alerts.append(b)
+    from planet_hunt.potential import CRITERIA, potential_from_registry
+    _potential = potential_from_registry(
+        root / "runs" / "pipeline" / "validation_state.json")
     data = {
         "generated": utcnow_iso(),
+        "potential_exoplanets": {"count": len(_potential),
+            "criteria": CRITERIA, "candidates": _potential},
         "site": "planet-hunt autonomous pipeline",
         "status": {
             "current_state": status.get("current_state"),
