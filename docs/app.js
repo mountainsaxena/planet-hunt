@@ -21,7 +21,7 @@
     try { return new Date(iso).toLocaleString(); } catch (e) { return iso; }
   }
 
-  var VERDICT_LABELS = { pass: "Pass", watch: "Watch", suspect: "Suspect", noise: "Noise", likely_eb: "Likely Eclipsing Binary" };
+  var VERDICT_LABELS = { pass: "Pass", watch: "Watch", suspect: "Suspect", noise: "Noise", likely_eb: "Likely Eclipsing Binary", POTENTIAL: "Potential Exoplanet Identified" };
   var VERDICT_DEFINITIONS = {
     pass: "Passes vetting checks.",
     watch: "Plausible transit shape, passes basic checks, not yet vetted.",
@@ -195,10 +195,11 @@
         ["Vetting verdict", "All-time", "Definition", "Next step"].forEach(function (h) { vtr.appendChild(el("th", null, h)); });
         vthead.appendChild(vtr); vtable.appendChild(vthead);
         var vtbody = document.createElement("tbody");
-        ["KEEP","UNCERTAIN","REJECT"].forEach(function (k) {
+        ["POTENTIAL","KEEP","UNCERTAIN","REJECT"].forEach(function (k) {
           var vrow = document.createElement("tr");
           var vtd = document.createElement("td"); vtd.appendChild(pill(k)); vrow.appendChild(vtd);
-          vrow.appendChild(el("td", null, fmtNum(vetting[k] || 0)));
+          var vcount = k === "POTENTIAL" ? ((data.potential_exoplanets || {}).count || 0) : (vetting[k] || 0);
+          vrow.appendChild(el("td", null, fmtNum(vcount)));
           vrow.appendChild(el("td", null, VERDICT_DEFINITIONS[k] || ""));
           vrow.appendChild(el("td", null, VERDICT_NEXT_STEPS[k] || ""));
           vtbody.appendChild(vrow);
