@@ -1,24 +1,24 @@
 {
-  "generated": "2026-12-17T21:24:37",
+  "generated": "2026-12-17T21:42:39",
   "site": "planet-hunt autonomous pipeline",
   "status": {
     "current_state": "running",
     "last_run_started": "2026-12-17T21:24:37",
     "last_run_finished": "2026-12-17T21:24:27",
-    "queue_depth": 2361,
+    "queue_depth": 2091,
     "last_error": null,
     "run_id": "2026-12-17T212437",
-    "progress_done": 0,
+    "progress_done": 270,
     "progress_total": 500
   },
-  "queue_depth": 2361,
-  "stars_searched_total": 37654,
+  "queue_depth": 2091,
+  "stars_searched_total": 37924,
   "cumulative_verdict_counts": {
-    "pass": 2250,
-    "watch": 8900,
-    "suspect": 8478,
-    "likely_eb": 11014,
-    "noise": 7012
+    "pass": 2265,
+    "watch": 8955,
+    "suspect": 8543,
+    "likely_eb": 11088,
+    "noise": 7073
   },
   "cumulative_vetting_verdict_counts": {
     "KEEP": 23,
