@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-20T07:59:02",
+  "generated": "2026-12-20T07:59:59",
   "potential_exoplanets": {
     "count": 0,
     "criteria": {
       "fpp_max": 0.15,
       "depth_min_ppm": 800,
-      "shape_gate": "pass",
+      "shape_gate": "a1-a12+negsec pass",
       "centroid": "ON-TARGET"
     },
     "candidates": []
@@ -13,12 +13,12 @@
   "site": "planet-hunt autonomous pipeline",
   "status": {
     "current_state": "running",
-    "last_run_started": "2026-12-20T03:15:55",
-    "last_run_finished": "2026-12-20T03:15:44",
+    "last_run_started": "2026-12-20T07:59:57",
+    "last_run_finished": "2026-12-20T07:59:02",
     "queue_depth": 741,
     "last_error": null,
-    "run_id": "2026-12-20T031555",
-    "progress_done": 500,
+    "run_id": "2026-12-20T075957",
+    "progress_done": 0,
     "progress_total": 500
   },
   "queue_depth": 741,
@@ -37,7 +37,7 @@
   },
   "cumulative_n_vetted": 2293,
   "cumulative_fetch_failed": 11,
-  "runs_completed": 116,
+  "runs_completed": 117,
   "latest_batch": {
     "run_id": "2026-12-20T031555",
     "n_targets": 500,
@@ -9772,38 +9772,6 @@
       "spend_depth_leg": true
     },
     {
-      "tic": 274072448,
-      "period_days": 0.7139453296721997,
-      "depth_ppm": 2093.159565569099,
-      "duration_hours": 1.92,
-      "combined_snr": 14.896735737854264,
-      "sectors": [
-        14,
-        15,
-        41,
-        55,
-        75,
-        81,
-        82
-      ],
-      "n_sectors": 7,
-      "vetting_verdict": "UNCERTAIN",
-      "vetting_reasons": [
-        "fold shape ambiguous (no detail)",
-        "per-transit depths too noisy to judge individually (median SE 1389 ppm vs median depth 1400 ppm)",
-        "crowded aperture (contratio 0.31)"
-      ],
-      "implied_radius_rearth": 6.67952315713062,
-      "odd_even_ratio": 1.8703256336316583,
-      "per_sector_depth_ratio": 1.367930917262005,
-      "fold_plot": "plots/2026-12-17T021156/tic_274072448_fold.png",
-      "first_seen": "2026-12-17",
-      "run_id": "2026-12-17T021156",
-      "why_ping_worthy": "UNCERTAIN with strong numbers (SNR 14.9, depth 2093 ppm, depth ratio 1.37, no secondary, Rp 6.7 R_earth)",
-      "priority_score": 19.6,
-      "spend_depth_leg": true
-    },
-    {
       "tic": 446216188,
       "period_days": 3.810007692456022,
       "depth_ppm": 2357.9824650458636,
@@ -12958,36 +12926,6 @@
       "spend_depth_leg": true
     },
     {
-      "tic": 241039866,
-      "period_days": 0.6000399656023555,
-      "depth_ppm": 1014.1184825550578,
-      "duration_hours": 0.96,
-      "combined_snr": 11.014107282328403,
-      "sectors": [
-        17,
-        18,
-        58,
-        85
-      ],
-      "n_sectors": 4,
-      "vetting_verdict": "UNCERTAIN",
-      "vetting_reasons": [
-        "fold centre deeper than shoulders (ratio 1.748592334561026) but the box fit is not worse than the triangle -- shape not decisive",
-        "per-transit depths too noisy to judge individually (median SE 521 ppm vs median depth 927 ppm)",
-        "flare(s) inside raw transit windows",
-        "crowded aperture (contratio 0.14)"
-      ],
-      "implied_radius_rearth": 3.1503217072428003,
-      "odd_even_ratio": 1.1601358969419653,
-      "per_sector_depth_ratio": 1.153466249034884,
-      "fold_plot": "plots/2026-12-18T153550/tic_241039866_fold.png",
-      "first_seen": "2026-12-18",
-      "run_id": "2026-12-18T153550",
-      "why_ping_worthy": "UNCERTAIN with strong numbers (SNR 11.0, depth 1014 ppm, depth ratio 1.15, no secondary, Rp 3.2 R_earth)",
-      "priority_score": 17.19,
-      "spend_depth_leg": true
-    },
-    {
       "tic": 353371867,
       "period_days": 8.431458248608575,
       "depth_ppm": 2988.682115514643,
@@ -13473,36 +13411,6 @@
       "why_ping_worthy": "UNCERTAIN with strong numbers (SNR 22.1, depth 673 ppm, depth ratio 1.57, no secondary, Rp 2.7 R_earth)",
       "priority_score": 16.94,
       "spend_depth_leg": false
-    },
-    {
-      "tic": 252760182,
-      "period_days": 0.6080935647609677,
-      "depth_ppm": 1925.1037515048624,
-      "duration_hours": 0.96,
-      "combined_snr": 14.375616973621685,
-      "sectors": [
-        16,
-        17,
-        57,
-        77,
-        84
-      ],
-      "n_sectors": 5,
-      "vetting_verdict": "UNCERTAIN",
-      "vetting_reasons": [
-        "fold shape ambiguous (no detail)",
-        "per-transit depths too noisy to judge individually (median SE 1021 ppm vs median depth 968 ppm)",
-        "crowded aperture (contratio 1.26)"
-      ],
-      "implied_radius_rearth": 4.222259142547175,
-      "odd_even_ratio": 1.317310977865082,
-      "per_sector_depth_ratio": 1.5315030062523587,
-      "fold_plot": "plots/2026-12-17T220117/tic_252760182_fold.png",
-      "first_seen": "2026-12-17",
-      "run_id": "2026-12-17T220117",
-      "why_ping_worthy": "UNCERTAIN with strong numbers (SNR 14.4, depth 1925 ppm, depth ratio 1.53, no secondary, Rp 4.2 R_earth)",
-      "priority_score": 16.9,
-      "spend_depth_leg": true
     },
     {
       "tic": 307997292,
@@ -14142,33 +14050,6 @@
       "run_id": "2026-12-17T212437",
       "why_ping_worthy": "UNCERTAIN with strong numbers (SNR 14.5, depth 2080 ppm, depth ratio 1.60, no secondary, Rp 6.2 R_earth)",
       "priority_score": 16.32,
-      "spend_depth_leg": true
-    },
-    {
-      "tic": 80854557,
-      "period_days": 0.6123034714690109,
-      "depth_ppm": 828.7569886294048,
-      "duration_hours": 0.96,
-      "combined_snr": 10.26471454530153,
-      "sectors": [
-        6,
-        33
-      ],
-      "n_sectors": 2,
-      "vetting_verdict": "UNCERTAIN",
-      "vetting_reasons": [
-        "per-transit depths too noisy to judge individually (median SE 623 ppm vs median depth 929 ppm)",
-        "ramp(s) in raw transit windows",
-        "crowded aperture (contratio 0.77)"
-      ],
-      "implied_radius_rearth": 3.366362079586783,
-      "odd_even_ratio": 1.1246299997904092,
-      "per_sector_depth_ratio": 1.1335584819035929,
-      "fold_plot": "plots/2026-12-16T180903/tic_80854557_fold.png",
-      "first_seen": "2026-12-16",
-      "run_id": "2026-12-16T180903",
-      "why_ping_worthy": "UNCERTAIN with strong numbers (SNR 10.3, depth 829 ppm, depth ratio 1.13, no secondary, Rp 3.4 R_earth)",
-      "priority_score": 16.3,
       "spend_depth_leg": true
     },
     {
