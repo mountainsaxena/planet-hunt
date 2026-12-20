@@ -1006,8 +1006,14 @@ def write_dashboard_data(root=PROJECT_ROOT, summary=None):
                         row["vetting_verdict"] = v.get("verdict", "")
     # Alerts carry fold plots from their own run dirs; re-point them at
     # the docs/ copies (same filenames, under docs/plots/<run-id>/).
+    _reg = load_json(root / "runs" / "pipeline" / "validation_state.json", {}) or {}
+    _killed = {int(t) for t, r in (_reg.get("targets") or {}).items()
+               if isinstance(r, dict)
+               and (r.get("status") == "killed" or r.get("killed"))}
     dash_alerts = []
     for a in alerts:
+        if a.get("tic") in _killed:
+            continue  # deep-vet alias kill: never resurface
         b = dict(a)
         plot = a.get("fold_plot") or ""
         if plot:

@@ -112,7 +112,7 @@
       ["Queue depth", fmtNum(data.queue_depth), "stars waiting"],
       ["Stars searched", fmtNum(data.stars_searched_total), "total"],
       ["Runs completed", fmtNum(data.runs_completed), "batches"],
-      ["Potential Exoplanet Identified", fmtNum((data.potential_exoplanets || {}).count || 0), "FPP<0.15, >800ppm, shape+centroid pass"],
+      ["Potential Exoplanet Identified", fmtNum((data.potential_exoplanets || {}).count || 0), "FPP<0.15, >800ppm, a1-a12 shape+centroid pass"],
       ["Ping-worthy", fmtNum((data.alerts || []).length), "candidates"],
       ["Last run", fmtDate(status.last_run_finished), "finished"],
     ];
@@ -134,7 +134,9 @@
     if (!pot.count) {
       potBox.appendChild(el("div", "empty",
         "0 so far. Entry needs FPP < 0.15, measured depth > 800 ppm, " +
-        "shape gate pass, and centroid on-target. When one qualifies, " +
+        "harmonic shape gate pass (a1-a12 + negative-secondary, " +
+        "added Dec 20 after pulsator-alias kills), and centroid " +
+        "on-target. When one qualifies, " +
         "automatic deep testing runs immediately; spend or submission " +
         "still needs Sonam."));
     } else {

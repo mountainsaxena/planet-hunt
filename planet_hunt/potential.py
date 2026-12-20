@@ -1,7 +1,10 @@
 """Potential Exoplanet Identified category (Sonam, Dec 17 2026).
 
 Entry only when ALL hold: FPP < 0.15, measured depth > 800 ppm,
-shape gate pass, centroid ON-TARGET. Missing/unmeasured fields
+a1-a12 harmonic + negative-secondary shape gate pass (registry
+must carry the current harmonic_gate marker; old-gate results
+never qualify), centroid ON-TARGET, not marked killed.
+Missing/unmeasured fields
 never qualify (inconclusive/untestable centroid is not in).
 Currently zero. Entry triggers automatic deep testing (free,
 local/catalog only); spend/submission still needs Sonam.
@@ -10,7 +13,8 @@ import json
 from pathlib import Path
 
 CRITERIA = {"fpp_max": 0.15, "depth_min_ppm": 800,
-            "shape_gate": "pass", "centroid": "ON-TARGET"}
+            "shape_gate": "a1-a12+negsec pass", "centroid": "ON-TARGET"}
+HARMONIC_GATE_VERSION = "a1-a12+negsec-v1"
 
 
 def is_potential(fpp, depth_ppm, shape_flag, centroid_verdict):
@@ -29,6 +33,10 @@ def potential_from_registry(registry_path):
     out = []
     for tic, r in (reg.get("targets") or {}).items():
         if not isinstance(r, dict):
+            continue
+        if r.get("status") == "killed" or r.get("killed"):
+            continue
+        if r.get("harmonic_gate") != HARMONIC_GATE_VERSION:
             continue
         if is_potential(r.get("fpp"), r.get("depth_measured_ppm"),
                         r.get("shape_flag"), r.get("centroid_verdict")):
@@ -59,11 +67,23 @@ def deep_check(tic, diag, centroid, catalog):
     if sec.get("depth_ppm") is not None and main.get("depth_ppm"):
         sec_ratio = sec["depth_ppm"] / main["depth_ppm"]
     checks.append({"name": "secondary_eclipse_ratio", "value": sec_ratio,
-                   "pass": bool(sec_ratio is not None and sec_ratio < 0.5)})
+                   "pass": bool(sec_ratio is not None
+                                and -0.3 < sec_ratio < 0.5)})
     sectors = [s for s in (diag.get("per_sector_refined") or [])
                if s.get("depth_ppm") and s["depth_ppm"] > 0]
     checks.append({"name": "per_sector_depths_positive",
                    "value": len(sectors), "pass": len(sectors) >= 2})
+    rows = [(s["depth_ppm"], s["err_ppm"])
+            for s in (diag.get("per_sector_refined") or [])
+            if s.get("depth_ppm") is not None and s.get("err_ppm")]
+    chi2_dof = None
+    if len(rows) >= 2:
+        wsum = sum(1.0 / e ** 2 for _, e in rows)
+        mean = sum(d / e ** 2 for d, e in rows) / wsum
+        chi2_dof = sum(((d - mean) / e) ** 2 for d, e in rows) / (len(rows) - 1)
+    checks.append({"name": "per_sector_depth_consistency_chi2_dof",
+                   "value": chi2_dof,
+                   "pass": bool(chi2_dof is not None and chi2_dof <= 10.0)})
     checks.append({"name": "shape_gate", "value": diag.get("shape_flag"),
                    "pass": diag.get("shape_flag") is False})
     checks.append({"name": "centroid", "value": centroid.get("verdict"),

@@ -276,10 +276,18 @@ then under Custom domain enter `planet-hunt.sonamsaxena.com` → Save
   weekly. Refill rejects are ledgered in `targets/refill_rejected.csv`
   so failed stars are never rechecked.
 - Alerts carry `priority_score` and `spend_depth_leg` (depth >800 ppm);
-  watcher validates top-40/day and applies the spend trigger
-  FPP<0.15 AND measured depth>800 ppm. **Potential Exoplanet
-  Identified** (site category, currently 0) additionally requires
-  shape-gate pass and centroid ON-TARGET; entry automatically runs
+  watcher validates cap 160/day in 4 shards; spend trigger is
+  FPP<0.15 AND measured depth>800 ppm AND shape-gate pass.
+  Shape gate (Dec 20, 2026): harmonics a1-a12 (flag any
+  a_k/depth>0.35 at >=5 sigma) + negative-secondary gate
+  (brightening <-0.3x depth at >=5 sigma), before TRICERATOPS --
+  flagged targets get no FPP read. Added after four pulsator
+  aliases cleared the old a1-only gate with excellent FPPs
+  (TIC 274072448 P/3, 80854557 P/5, 241039866 P/5, 252760182
+  a9/9x); all four marked killed in the registry, never
+  resurface. **Potential Exoplanet Identified** (site category,
+  currently 0) additionally requires the current harmonic-gate
+  marker and centroid ON-TARGET; entry automatically runs
   a free deep check (odd/even, secondary, per-sector, shape,
   centroid, catalog) with no waiting. No spend or external
   submission is ever done by the loop.
