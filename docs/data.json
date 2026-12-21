@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T20:40:28",
+  "generated": "2026-12-20T21:40:43",
   "potential_exoplanets": {
     "count": 0,
     "criteria": {
@@ -13,12 +13,12 @@
   "site": "planet-hunt autonomous pipeline",
   "status": {
     "current_state": "running",
-    "last_run_started": "2026-12-20T17:59:16",
-    "last_run_finished": "2026-12-20T17:59:05",
+    "last_run_started": "2026-12-20T21:40:43",
+    "last_run_finished": "2026-12-20T21:40:32",
     "queue_depth": 0,
     "last_error": null,
-    "run_id": "2026-12-20T175916",
-    "progress_done": 362,
+    "run_id": "2026-12-20T214043",
+    "progress_done": 0,
     "progress_total": 500
   },
   "queue_depth": 0,
@@ -37,7 +37,7 @@
   },
   "cumulative_n_vetted": 2337,
   "cumulative_fetch_failed": 11,
-  "runs_completed": 119,
+  "runs_completed": 120,
   "latest_batch": {
     "run_id": "2026-12-20T175916",
     "n_targets": 362,
