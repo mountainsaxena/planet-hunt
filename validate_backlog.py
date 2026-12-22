@@ -34,7 +34,11 @@ Per-target validation (reusing existing script functions)
 ---------------------------------------------------------
 1. Catalog re-check (TOI/CTOI/SPOC-TCE/ExoMiner) via
    run_validation_batch092924.catalog.
-2. Refined ephemeris (run_validation_batch092924.refine_ephemeris:
+2. Light curves: cached files under data/mastDownload, with any
+   sector missing from cache (daily >24h prune) re-downloaded from
+   MAST by run_validation_batch092924.ensure_cached (Dec 22 2026 fix
+   for 99/160 no-cached-LCs errors). Refined ephemeris
+   (run_validation_batch092924.refine_ephemeris:
    period/t0 grid search across sectors, Dec 14 method) + least-squares
    box depth at the refined ephemeris; the LS depth error is rescaled
    by the residual scatter, giving a coherent SNR.  Odd/even, secondary

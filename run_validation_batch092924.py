@@ -79,7 +79,47 @@ def lc_files(tic,sectors):
   low=f.lower(); rank=0 if '/tess/' in low else 1 if 'tess-spoc' in low else 2 if 'qlp' in low else 3
   if s not in by or rank<by[s][0]: by[s]=(rank,f)
  return [(s,by[s][1]) for s in sorted(by)]
+def ensure_cached(tic,sectors):
+ # Dec 22 2026: daily cache prune (>24h) deletes alert LCs before the
+ # backlog validator reaches them (99/160 'no cached LCs' errors), and
+ # errored targets stay eligible, so the same backlog reselected daily.
+ # Re-download any missing sector from MAST (best pipeline per sector,
+ # same selection as planet_hunt.fetch) into data/mastDownload, then
+ # let lc_files() pick the files up. Partial failures are logged and
+ # validation proceeds on whatever sectors are readable.
+ cached={sec for sec,_ in lc_files(tic,sectors)}
+ missing=[sec for sec in sectors if sec not in cached]
+ if not missing: return
+ print('cache miss TIC %d sectors %s: re-downloading from MAST'%(tic,missing),flush=True)
+ try:
+  from lightkurve import search_lightcurve
+  from planet_hunt.fetch import select_per_sector,mast_timeout,FLUX_COLUMN
+  with mast_timeout(300):
+   result=search_lightcurve('TIC %d'%tic,mission='TESS')
+  picks=dict(select_per_sector(result))
+  for sec in missing:
+   if sec not in picks:
+    print(' TIC %d sector %d: no MAST product, skipping'%(tic,sec),flush=True); continue
+   row=result[picks[sec]]; author=str(row.table[0]['author'])
+   # lightkurve's read-back after download raises a spurious 'corrupt
+   # file' error for these HLSP products even though the FITS landed
+   # fine and stitched() reads it (verified Dec 22 2026 on QLP and
+   # TESS-SPOC). Judge success by the file appearing in cache, not by
+   # download() returning; retry once with the default flux column
+   # (planet_hunt.fetch._download_one fallback) before giving up.
+   try:
+    row.download(download_dir=os.path.join(REPO,'data'),flux_column=FLUX_COLUMN.get(author),show_progress=False)
+   except Exception:
+    if sec not in {x for x,_ in lc_files(tic,[sec])}:
+     try:
+      row.download(download_dir=os.path.join(REPO,'data'),show_progress=False)
+     except Exception as exc:
+      if sec not in {x for x,_ in lc_files(tic,[sec])}:
+       print(' TIC %d sector %d: re-download failed (%s), skipping'%(tic,sec,exc),flush=True)
+ except Exception as exc:
+  print(' TIC %d: MAST re-download failed (%s); using cached sectors only'%(tic,exc),flush=True)
 def stitched(tic,sectors):
+ ensure_cached(tic,sectors)
  from lightkurve import read
  T,F,E,used=[],[],[],[]
  for s,f in lc_files(tic,sectors):
@@ -94,7 +134,7 @@ def stitched(tic,sectors):
   if len(t)<50: continue
   med=np.nanmedian(fl); T.append(t); F.append(fl/med); E.append(er/med)
   used.append(dict(sector=s,file=os.path.relpath(f,REPO),flux=kind,n=int(len(t))))
- if not T: raise RuntimeError('no cached LCs %d'%tic)
+ if not T: raise RuntimeError('no LCs for TIC %d after MAST re-download'%tic)
  t,fl,er=np.concatenate(T),np.concatenate(F),np.concatenate(E)
  dt=np.diff(np.sort(t)); dt=dt[(dt>0)&(dt<0.1)]
  return t,fl,er,float(np.median(dt)),used
