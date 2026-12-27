@@ -1,0 +1,7360 @@
+[
+  {
+    "tic": 445155858,
+    "tmag": 11.8206,
+    "status": "failed",
+    "sectors": [
+      39,
+      91,
+      92
+    ],
+    "n_points": 25055,
+    "skipped_sectors": [
+      39,
+      91,
+      92
+    ],
+    "error": "no sector could be cleaned/flattened",
+    "elapsed_s": 517.456699848175,
+    "target_sectors": "39;91;92",
+    "priority_score": 0.0
+  },
+  {
+    "tic": 379843791,
+    "tmag": 11.3113,
+    "status": "ok",
+    "sectors": [
+      55,
+      82
+    ],
+    "n_points": 14643,
+    "coarse_period_days": 7.941176470588233,
+    "coarse_combined_snr": 10.167056187116332,
+    "per_sector": [
+      {
+        "sector": 55,
+        "period_days": 7.980153142571821,
+        "depth_ppm": 1055.519728796213,
+        "snr": 9.274056623249413
+      },
+      {
+        "sector": 82,
+        "period_days": 7.9693338439872505,
+        "depth_ppm": 1507.445453367237,
+        "snr": 5.4559677331327014
+      }
+    ],
+    "best_sector": 55,
+    "best": {
+      "period_days": 7.976145698826695,
+      "depth": 0.001055519728796213,
+      "depth_ppm": 1055.519728796213,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 9.274056623249413,
+      "t0": 2801.291679103532
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 2147.4225755541142,
+        "n_in_transit": 23
+      },
+      "even": {
+        "depth_ppm": 475.3203543430562,
+        "n_in_transit": 46
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.4281546921784503,
+    "odd_even_ratio": 4.517842663233059,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 4.52)",
+    "elapsed_s": 500.17277812957764,
+    "target_sectors": "55;82",
+    "priority_score": 12.81
+  },
+  {
+    "tic": 231311428,
+    "tmag": 11.9527,
+    "status": "ok",
+    "sectors": [
+      5,
+      32,
+      98
+    ],
+    "n_points": 28900,
+    "coarse_period_days": 1.0305343511450369,
+    "coarse_combined_snr": 10.84177576661647,
+    "per_sector": [
+      {
+        "sector": 5,
+        "period_days": 1.0303615638759256,
+        "depth_ppm": 499.6929867080203,
+        "snr": 6.952731260780962
+      },
+      {
+        "sector": 32,
+        "period_days": 1.0318326851170108,
+        "depth_ppm": 368.5393173901491,
+        "snr": 5.485358448342873
+      },
+      {
+        "sector": 98,
+        "period_days": 1.031727337951558,
+        "depth_ppm": 646.9006394633094,
+        "snr": 8.281469676974714
+      }
+    ],
+    "best_sector": 98,
+    "best": {
+      "period_days": 1.031296923724083,
+      "depth": 0.0006469006394633094,
+      "depth_ppm": 646.9006394633094,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 8.281469676974714,
+      "t0": 3989.1731700622972
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 615.4810113362386,
+        "n_in_transit": 1810
+      },
+      "even": {
+        "depth_ppm": 566.7114971595888,
+        "n_in_transit": 1810
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.755309702216865,
+    "odd_even_ratio": 1.0860570403478438,
+    "max_single_sector_vs_median_depth": 1.2945961954060907,
+    "scattered_light_suspect": false,
+    "verdict": "pass",
+    "verdict_reason": "all candidate gates pass",
+    "elapsed_s": 605.3056147098541,
+    "target_sectors": "5;32;98",
+    "priority_score": 7.41
+  },
+  {
+    "tic": 329133202,
+    "tmag": 11.8037,
+    "status": "ok",
+    "sectors": [
+      25,
+      52,
+      78,
+      79
+    ],
+    "n_points": 21346,
+    "coarse_period_days": 3.253012048192768,
+    "coarse_combined_snr": 6.882967048422921,
+    "per_sector": [
+      {
+        "sector": 25,
+        "period_days": 3.263227200051311,
+        "depth_ppm": 1031.0112667510623,
+        "snr": 4.113894161922284
+      },
+      {
+        "sector": 52,
+        "period_days": 3.2565377785416554,
+        "depth_ppm": 1150.876163401331,
+        "snr": 5.837395313091378
+      },
+      {
+        "sector": 78,
+        "period_days": 3.236746987951804,
+        "depth_ppm": 851.3348358941566,
+        "snr": 1.6611343503625533
+      },
+      {
+        "sector": 79,
+        "period_days": 3.2648980611583447,
+        "depth_ppm": 794.2830182877422,
+        "snr": 1.9475908683502652
+      }
+    ],
+    "best_sector": 52,
+    "best": {
+      "period_days": 3.2573435903607035,
+      "depth": 0.001150876163401331,
+      "depth_ppm": 1150.876163401331,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 5.837395313091378,
+      "t0": 2720.9220811486757
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": null,
+        "n_in_transit": 0
+      },
+      "even": {
+        "depth_ppm": 1075.8620212839576,
+        "n_in_transit": 46
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 587.3405711650848,
+    "target_sectors": "25;52;78;79",
+    "priority_score": 6.19
+  },
+  {
+    "tic": 321543761,
+    "tmag": 10.8166,
+    "status": "ok",
+    "sectors": [
+      24,
+      50,
+      51,
+      77,
+      78
+    ],
+    "n_points": 47126,
+    "coarse_period_days": 5.6249999999999964,
+    "coarse_combined_snr": 4.948429780050262,
+    "per_sector": [
+      {
+        "sector": 24,
+        "period_days": 5.638435375071313,
+        "depth_ppm": 467.0780810915336,
+        "snr": 3.20219023234784
+      },
+      {
+        "sector": 50,
+        "period_days": 5.6114757024211235,
+        "depth_ppm": 582.66397879389,
+        "snr": 1.5625089853007408
+      },
+      {
+        "sector": 51,
+        "period_days": 5.6534529232306285,
+        "depth_ppm": 608.6857521910905,
+        "snr": 1.4605689396489012
+      },
+      {
+        "sector": 77,
+        "period_days": 5.6032498185819515,
+        "depth_ppm": 1106.6372969515405,
+        "snr": 2.1521443886539413
+      },
+      {
+        "sector": 78,
+        "period_days": 5.655455961006015,
+        "depth_ppm": 597.1861353016565,
+        "snr": 1.6796828448925705
+      }
+    ],
+    "best_sector": 24,
+    "best": {
+      "period_days": 5.631741018947128,
+      "depth": 0.0004670780810915336,
+      "depth_ppm": 467.0780810915336,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 3.20219023234784,
+      "t0": 1957.9897434450363
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 410.5101647228215,
+        "n_in_transit": 8
+      },
+      "even": {
+        "depth_ppm": 334.0725558563795,
+        "n_in_transit": 6
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.2288054122569205,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 360.96779227256775,
+    "target_sectors": "24;50;51;77;78",
+    "priority_score": 2.97
+  },
+  {
+    "tic": 143693524,
+    "tmag": 11.0465,
+    "status": "ok",
+    "sectors": [
+      19,
+      59,
+      73,
+      86
+    ],
+    "n_points": 33341,
+    "coarse_period_days": 3.9130434782608665,
+    "coarse_combined_snr": 14.330474370097303,
+    "per_sector": [
+      {
+        "sector": 19,
+        "period_days": 3.9043607670565463,
+        "depth_ppm": 1108.89793095121,
+        "snr": 12.832179296552106
+      },
+      {
+        "sector": 59,
+        "period_days": 3.9162020184772146,
+        "depth_ppm": 747.793892245866,
+        "snr": 2.25078109260514
+      },
+      {
+        "sector": 73,
+        "period_days": 3.8934782608695615,
+        "depth_ppm": 644.1447103351563,
+        "snr": 3.566220579081107
+      },
+      {
+        "sector": 86,
+        "period_days": 3.902954719010834,
+        "depth_ppm": 1096.3845808901415,
+        "snr": 4.222300451765489
+      }
+    ],
+    "best_sector": 19,
+    "best": {
+      "period_days": 3.9035696460236795,
+      "depth": 0.00110889793095121,
+      "depth_ppm": 1108.89793095121,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 12.832179296552106,
+      "t0": 1819.535676900882
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 910.8330513699636,
+        "n_in_transit": 22
+      },
+      "even": {
+        "depth_ppm": 1107.823423058374,
+        "n_in_transit": 23
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.2162749489515357,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 581.9109718799591,
+    "target_sectors": "19;59;73;86",
+    "priority_score": 12.9
+  },
+  {
+    "tic": 304552991,
+    "tmag": 11.9218,
+    "status": "ok",
+    "sectors": [
+      13,
+      39,
+      66,
+      93,
+      100,
+      101,
+      102,
+      103
+    ],
+    "n_points": 70814,
+    "coarse_period_days": 9.310344827586205,
+    "coarse_combined_snr": 128.53908627329182,
+    "per_sector": [
+      {
+        "sector": 13,
+        "period_days": 9.28086179951761,
+        "depth_ppm": 771.8976773198787,
+        "snr": 3.5151920926461715
+      },
+      {
+        "sector": 39,
+        "period_days": 9.312450216685209,
+        "depth_ppm": 2115.5710550664817,
+        "snr": 4.124412689081261
+      },
+      {
+        "sector": 66,
+        "period_days": 9.327576054399984,
+        "depth_ppm": 1557.2063665169287,
+        "snr": 2.225241485441643
+      },
+      {
+        "sector": 93,
+        "period_days": 9.26893690740829,
+        "depth_ppm": 1556.1889670013788,
+        "snr": 4.756037796009867
+      },
+      {
+        "sector": 100,
+        "period_days": 9.366923588537814,
+        "depth_ppm": 4171.169457722234,
+        "snr": 4.002140319647182
+      },
+      {
+        "sector": 101,
+        "period_days": 9.33238146640348,
+        "depth_ppm": 8118.38053719653,
+        "snr": 69.57028763029129
+      },
+      {
+        "sector": 102,
+        "period_days": 9.36301793567133,
+        "depth_ppm": 3416.276951350953,
+        "snr": 7.050160737206094
+      },
+      {
+        "sector": 103,
+        "period_days": 9.320172755874806,
+        "depth_ppm": 8303.316514306724,
+        "snr": 107.72474514739137
+      }
+    ],
+    "best_sector": 103,
+    "best": {
+      "period_days": 9.324810379948197,
+      "depth": 0.008303316514306724,
+      "depth_ppm": 8303.316514306724,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 107.72474514739137,
+      "t0": 4156.479272887132
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 10035.135016300379,
+        "n_in_transit": 10
+      },
+      "even": {
+        "depth_ppm": 289.38333343453417,
+        "n_in_transit": 35
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 2.430516211814505,
+    "odd_even_ratio": 34.67765367548571,
+    "max_single_sector_vs_median_depth": 1.0227799098924792,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 842.1624939441681,
+    "target_sectors": "13;39;66;93;100;101;102;103",
+    "priority_score": 79.33
+  },
+  {
+    "tic": 354034106,
+    "tmag": 11.891,
+    "status": "ok",
+    "sectors": [
+      15,
+      22,
+      49,
+      76
+    ],
+    "n_points": 15021,
+    "coarse_period_days": 10.0,
+    "coarse_combined_snr": 10.140287081008964,
+    "per_sector": [
+      {
+        "sector": 15,
+        "period_days": 9.99805225968593,
+        "depth_ppm": 1173.8833288916626,
+        "snr": 4.20655595856378
+      },
+      {
+        "sector": 22,
+        "period_days": 9.95,
+        "depth_ppm": 1310.966631740308,
+        "snr": 3.87723275613125
+      },
+      {
+        "sector": 49,
+        "period_days": 9.972427322467498,
+        "depth_ppm": 1861.3917863176523,
+        "snr": 8.778094699050158
+      },
+      {
+        "sector": 76,
+        "period_days": 10.037228454639688,
+        "depth_ppm": 1240.4476148748977,
+        "snr": 2.5809131259202354
+      }
+    ],
+    "best_sector": 49,
+    "best": {
+      "period_days": 9.982100975907972,
+      "depth": 0.0018613917863176523,
+      "depth_ppm": 1861.3917863176523,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 8.778094699050158,
+      "t0": 2643.927810766768
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": null,
+        "n_in_transit": 0
+      },
+      "even": {
+        "depth_ppm": 1871.6425536644542,
+        "n_in_transit": 43
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 101.1635639667511,
+    "target_sectors": "15;22;49;76",
+    "priority_score": 9.13
+  },
+  {
+    "tic": 329489710,
+    "tmag": 11.6216,
+    "status": "ok",
+    "sectors": [
+      11,
+      38,
+      65,
+      101,
+      102
+    ],
+    "n_points": 37938,
+    "coarse_period_days": 6.428571428571425,
+    "coarse_combined_snr": 12.356837835412382,
+    "per_sector": [
+      {
+        "sector": 11,
+        "period_days": 6.434894280206954,
+        "depth_ppm": 1694.7576886386933,
+        "snr": 3.9561250622907993
+      },
+      {
+        "sector": 38,
+        "period_days": 6.46149015566145,
+        "depth_ppm": 1250.166880912724,
+        "snr": 3.95294491861524
+      },
+      {
+        "sector": 65,
+        "period_days": 6.447508891388188,
+        "depth_ppm": 1262.5629522372908,
+        "snr": 2.4701927002219612
+      },
+      {
+        "sector": 101,
+        "period_days": 6.45697449985025,
+        "depth_ppm": 2267.435986746417,
+        "snr": 7.522797876274168
+      },
+      {
+        "sector": 102,
+        "period_days": 6.401967601388036,
+        "depth_ppm": 3408.3672474214427,
+        "snr": 10.072506906564167
+      }
+    ],
+    "best_sector": 102,
+    "best": {
+      "period_days": 6.433848451018666,
+      "depth": 0.0034083672474214425,
+      "depth_ppm": 3408.3672474214427,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 10.072506906564167,
+      "t0": 4133.43265304974
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 6758.646128198986,
+        "n_in_transit": 43
+      },
+      "even": {
+        "depth_ppm": 508.33283958806595,
+        "n_in_transit": 54
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 1.5031812440765606,
+    "odd_even_ratio": 13.295710215527176,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 723.3155698776245,
+    "target_sectors": "11;38;65;101;102",
+    "priority_score": 14.8
+  },
+  {
+    "tic": 225206053,
+    "tmag": 11.5986,
+    "status": "ok",
+    "sectors": [
+      66,
+      93
+    ],
+    "n_points": 29622,
+    "coarse_period_days": 7.941176470588233,
+    "coarse_combined_snr": 6.103144545807081,
+    "per_sector": [
+      {
+        "sector": 66,
+        "period_days": 7.939029012782711,
+        "depth_ppm": 1322.8896651136806,
+        "snr": 2.4549174586333216
+      },
+      {
+        "sector": 93,
+        "period_days": 7.951853446658794,
+        "depth_ppm": 3696.708876839125,
+        "snr": 5.982007721153077
+      }
+    ],
+    "best_sector": 93,
+    "best": {
+      "period_days": 7.948121882617557,
+      "depth": 0.003696708876839125,
+      "depth_ppm": 3696.708876839125,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 5.982007721153077,
+      "t0": 3833.849384182377
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 3319.8844728733466,
+        "n_in_transit": 35
+      },
+      "even": {
+        "depth_ppm": 3327.618161123813,
+        "n_in_transit": 70
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.0023295052323833,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 49.480037212371826,
+    "target_sectors": "66;93",
+    "priority_score": 5.49
+  },
+  {
+    "tic": 94249111,
+    "tmag": 11.6634,
+    "status": "ok",
+    "sectors": [
+      10,
+      37,
+      64,
+      90,
+      99,
+      100,
+      101
+    ],
+    "n_points": 58286,
+    "coarse_period_days": 5.744680851063826,
+    "coarse_combined_snr": 11.583331619742275,
+    "per_sector": [
+      {
+        "sector": 10,
+        "period_days": 5.773612725407035,
+        "depth_ppm": 773.9855665879109,
+        "snr": 4.815984776343003
+      },
+      {
+        "sector": 37,
+        "period_days": 5.730271153387386,
+        "depth_ppm": 1051.844682439907,
+        "snr": 3.584341292880702
+      },
+      {
+        "sector": 64,
+        "period_days": 5.7268065618178,
+        "depth_ppm": 1509.3643892071077,
+        "snr": 3.1770535112356786
+      },
+      {
+        "sector": 90,
+        "period_days": 5.720995129195116,
+        "depth_ppm": 1119.255396931149,
+        "snr": 2.413378256193654
+      },
+      {
+        "sector": 99,
+        "period_days": 5.721086688135785,
+        "depth_ppm": 1067.5727690316733,
+        "snr": 4.195349764001787
+      },
+      {
+        "sector": 100,
+        "period_days": 5.755411510442238,
+        "depth_ppm": 1857.1950810808653,
+        "snr": 4.71585193930297
+      },
+      {
+        "sector": 101,
+        "period_days": 5.766206844545195,
+        "depth_ppm": 1719.7527216787228,
+        "snr": 8.378914577128677
+      }
+    ],
+    "best_sector": 101,
+    "best": {
+      "period_days": 5.748060517104438,
+      "depth": 0.0017197527216787228,
+      "depth_ppm": 1719.7527216787228,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 8.378914577128677,
+      "t0": 4102.490693751807
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 742.8750152431718,
+        "n_in_transit": 137
+      },
+      "even": {
+        "depth_ppm": 2263.847777498329,
+        "n_in_transit": 207
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 3.0474140751082923,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 77.4583969116211,
+    "target_sectors": "10;37;64;90;99;100;101",
+    "priority_score": 10.42
+  },
+  {
+    "tic": 7326527,
+    "tmag": 9.98255,
+    "status": "ok",
+    "sectors": [
+      7,
+      34,
+      61,
+      88
+    ],
+    "n_points": 26914,
+    "coarse_period_days": 9.642857142857142,
+    "coarse_combined_snr": 7.383752071420468,
+    "per_sector": [
+      {
+        "sector": 7,
+        "period_days": 9.625642941984863,
+        "depth_ppm": 542.3332888078791,
+        "snr": 4.955509131419172
+      },
+      {
+        "sector": 34,
+        "period_days": 9.642008812203859,
+        "depth_ppm": 547.7241698451753,
+        "snr": 4.8629663111647545
+      },
+      {
+        "sector": 61,
+        "period_days": 9.626326491990328,
+        "depth_ppm": 707.9279514733346,
+        "snr": 3.1732502071006397
+      },
+      {
+        "sector": 88,
+        "period_days": 9.628198943615088,
+        "depth_ppm": 646.3501613678884,
+        "snr": 2.8271972043126103
+      }
+    ],
+    "best_sector": 7,
+    "best": {
+      "period_days": 9.63126798183168,
+      "depth": 0.0005423332888078791,
+      "depth_ppm": 542.3332888078791,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 4.955509131419172,
+      "t0": 1500.4770351622426
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 370.9488406438144,
+        "n_in_transit": 4
+      },
+      "even": {
+        "depth_ppm": 405.0542147120417,
+        "n_in_transit": 4
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.091940910258769,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 612.1113610267639,
+    "target_sectors": "7;34;61;88",
+    "priority_score": 4.43
+  },
+  {
+    "tic": 231292318,
+    "tmag": 11.7618,
+    "status": "ok",
+    "sectors": [
+      29,
+      30,
+      69,
+      97
+    ],
+    "n_points": 40701,
+    "coarse_period_days": 4.576271186440675,
+    "coarse_combined_snr": 161.70764626062436,
+    "per_sector": [
+      {
+        "sector": 29,
+        "period_days": 4.5824908106050595,
+        "depth_ppm": 564.4557795028206,
+        "snr": 3.2736731358190463
+      },
+      {
+        "sector": 30,
+        "period_days": 4.557053671949458,
+        "depth_ppm": 835.2980564389076,
+        "snr": 3.7218131117799604
+      },
+      {
+        "sector": 69,
+        "period_days": 4.5624502835475695,
+        "depth_ppm": 847.443020510213,
+        "snr": 2.0562612150294415
+      },
+      {
+        "sector": 97,
+        "period_days": 4.562303499566485,
+        "depth_ppm": 429109.10672676045,
+        "snr": 163.1805518676849
+      }
+    ],
+    "best_sector": 97,
+    "best": {
+      "period_days": 4.5625755136251795,
+      "depth": 0.42910910672676045,
+      "depth_ppm": 429109.10672676045,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 163.1805518676849,
+      "t0": 3934.3071763033176
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 8992.908100565855,
+        "n_in_transit": 70
+      },
+      "even": {
+        "depth_ppm": 38652.130158088105,
+        "n_in_transit": 85
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 4.298067958200976,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 530.404639005661,
+    "target_sectors": "29;30;69;97",
+    "priority_score": 121.28
+  },
+  {
+    "tic": 361332284,
+    "tmag": 10.5676,
+    "status": "ok",
+    "sectors": [
+      12,
+      39,
+      66,
+      93,
+      100,
+      101,
+      102,
+      103
+    ],
+    "n_points": 70805,
+    "coarse_period_days": 6.2790697674418565,
+    "coarse_combined_snr": 22.269592578306533,
+    "per_sector": [
+      {
+        "sector": 12,
+        "period_days": 6.304426197828922,
+        "depth_ppm": 653.7165302499511,
+        "snr": 4.690230806930014
+      },
+      {
+        "sector": 39,
+        "period_days": 6.253687438552833,
+        "depth_ppm": 649.8360334910246,
+        "snr": 4.1755196444411595
+      },
+      {
+        "sector": 66,
+        "period_days": 6.301323839780013,
+        "depth_ppm": 399.123693138121,
+        "snr": 2.7221072270215267
+      },
+      {
+        "sector": 93,
+        "period_days": 6.2640855963171855,
+        "depth_ppm": 864.440779459368,
+        "snr": 4.564270532959588
+      },
+      {
+        "sector": 100,
+        "period_days": 6.298723849935321,
+        "depth_ppm": 1888.196800368737,
+        "snr": 11.219939847031556
+      },
+      {
+        "sector": 101,
+        "period_days": 6.247674418604647,
+        "depth_ppm": 2170.0539081582324,
+        "snr": 11.90344051407155
+      },
+      {
+        "sector": 102,
+        "period_days": 6.247674418604647,
+        "depth_ppm": 1045.9673760933001,
+        "snr": 9.399116443613297
+      },
+      {
+        "sector": 103,
+        "period_days": 6.275321619182305,
+        "depth_ppm": 3753.266837325875,
+        "snr": 11.067376352103464
+      }
+    ],
+    "best_sector": 101,
+    "best": {
+      "period_days": 6.270957610478175,
+      "depth": 0.0021700539081582326,
+      "depth_ppm": 2170.0539081582324,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 11.90344051407155,
+      "t0": 4100.825152714212
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": -103.88941242367444,
+        "n_in_transit": 95
+      },
+      "even": {
+        "depth_ppm": 1090.4373143130197,
+        "n_in_transit": 129
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 3.5883211303820666,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.7295730872010209,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 390.74416613578796,
+    "target_sectors": "12;39;66;93;100;101;102;103",
+    "priority_score": 11.17
+  },
+  {
+    "tic": 85271260,
+    "tmag": 10.472,
+    "status": "ok",
+    "sectors": [
+      20,
+      47,
+      60,
+      74
+    ],
+    "n_points": 56008,
+    "coarse_period_days": 9.642857142857142,
+    "coarse_combined_snr": 7.3676105393416025,
+    "per_sector": [
+      {
+        "sector": 20,
+        "period_days": 9.637380797132188,
+        "depth_ppm": 614.5393802495768,
+        "snr": 1.9941244504596902
+      },
+      {
+        "sector": 47,
+        "period_days": 9.650743925666651,
+        "depth_ppm": 720.9592515613529,
+        "snr": 1.805491344757558
+      },
+      {
+        "sector": 60,
+        "period_days": 9.635273993747898,
+        "depth_ppm": 929.830433542812,
+        "snr": 3.133331299488954
+      },
+      {
+        "sector": 74,
+        "period_days": 9.68856740241605,
+        "depth_ppm": 846.5191741110085,
+        "snr": 5.8300425509336105
+      }
+    ],
+    "best_sector": 74,
+    "best": {
+      "period_days": 9.66213563871217,
+      "depth": 0.0008465191741110085,
+      "depth_ppm": 846.5191741110085,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 5.8300425509336105,
+      "t0": 3313.1625180265423
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 30.281096752737824,
+        "n_in_transit": 69
+      },
+      "even": {
+        "depth_ppm": 1699.257431192258,
+        "n_in_transit": 69
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 56.116112473324534,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 56.12)",
+    "elapsed_s": 317.10710978507996,
+    "target_sectors": "20;47;60;74",
+    "priority_score": 6.63
+  },
+  {
+    "tic": 262825575,
+    "tmag": 10.5734,
+    "status": "ok",
+    "sectors": [
+      1,
+      95,
+      102,
+      103,
+      104
+    ],
+    "n_points": 44336,
+    "coarse_period_days": 0.5202312138728317,
+    "coarse_combined_snr": 464.4642066657241,
+    "per_sector": [
+      {
+        "sector": 1,
+        "period_days": 0.518907900903959,
+        "depth_ppm": 124.94686409519491,
+        "snr": 3.0875761698488393
+      },
+      {
+        "sector": 95,
+        "period_days": 0.5214890477025375,
+        "depth_ppm": 2234.5328630756735,
+        "snr": 190.9024301462611
+      },
+      {
+        "sector": 102,
+        "period_days": 0.5223677921217815,
+        "depth_ppm": 1037.4908255985436,
+        "snr": 79.78651771748804
+      },
+      {
+        "sector": 103,
+        "period_days": 0.520804017346856,
+        "depth_ppm": 3213.7485625821137,
+        "snr": 395.39500048532057
+      },
+      {
+        "sector": 104,
+        "period_days": 0.5206643462521345,
+        "depth_ppm": 491.5640776803223,
+        "snr": 33.907922474964636
+      }
+    ],
+    "best_sector": 103,
+    "best": {
+      "period_days": 0.521152415730368,
+      "depth": 0.0032137485625821135,
+      "depth_ppm": 3213.7485625821137,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 395.39500048532057,
+      "t0": 4152.513250596815
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": -1.3714045798973729,
+        "n_in_transit": 1544
+      },
+      "even": {
+        "depth_ppm": 49.908112655261405,
+        "n_in_transit": 1613
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 6.537801903157177,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.4382194219147084,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 322.20313119888306,
+    "target_sectors": "1;95;102;103;104",
+    "priority_score": 127.88
+  },
+  {
+    "tic": 219392835,
+    "tmag": 11.7204,
+    "status": "ok",
+    "sectors": [
+      4,
+      5,
+      6,
+      30,
+      31,
+      32,
+      33,
+      67,
+      87,
+      94,
+      98
+    ],
+    "n_points": 75235,
+    "coarse_period_days": 6.7499999999999964,
+    "coarse_combined_snr": 14.663068637450978,
+    "per_sector": [
+      {
+        "sector": 4,
+        "period_days": 6.716249999999996,
+        "depth_ppm": 551.5237592263059,
+        "snr": 3.950047629534953
+      },
+      {
+        "sector": 5,
+        "period_days": 6.716249999999996,
+        "depth_ppm": 661.1311645216579,
+        "snr": 5.221938786588423
+      },
+      {
+        "sector": 6,
+        "period_days": 6.750842249884403,
+        "depth_ppm": 644.3424058566601,
+        "snr": 3.3077304849893587
+      },
+      {
+        "sector": 30,
+        "period_days": 6.7405869745350975,
+        "depth_ppm": 1925.2261774277738,
+        "snr": 6.0927568662748754
+      },
+      {
+        "sector": 31,
+        "period_days": 6.72744075870852,
+        "depth_ppm": 822.9160535438084,
+        "snr": 4.379891217221557
+      },
+      {
+        "sector": 32,
+        "period_days": 6.727082100199599,
+        "depth_ppm": 1151.0500448442926,
+        "snr": 4.013213948750166
+      },
+      {
+        "sector": 33,
+        "period_days": 6.784602988320039,
+        "depth_ppm": 1259.1682093037477,
+        "snr": 4.358039988264098
+      },
+      {
+        "sector": 67,
+        "period_days": 6.772496148912418,
+        "depth_ppm": 1446.705534416145,
+        "snr": 2.2678466098065373
+      },
+      {
+        "sector": 87,
+        "period_days": 6.781767509011836,
+        "depth_ppm": 1514.2067356515647,
+        "snr": 5.590935833819236
+      },
+      {
+        "sector": 94,
+        "period_days": 6.728254418718531,
+        "depth_ppm": 8110.633719845432,
+        "snr": 8.010631824012084
+      },
+      {
+        "sector": 98,
+        "period_days": 6.740993871873511,
+        "depth_ppm": 804.7653471093962,
+        "snr": 3.546246556060297
+      }
+    ],
+    "best_sector": 94,
+    "best": {
+      "period_days": 6.742479081073203,
+      "depth": 0.008110633719845432,
+      "depth_ppm": 8110.633719845432,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 8.010631824012084,
+      "t0": 3862.411615853597
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 8024.856310088202,
+        "n_in_transit": 9
+      },
+      "even": {
+        "depth_ppm": null,
+        "n_in_transit": 0
+      }
+    },
+    "flags": [
+      "single_sector_dominant"
+    ],
+    "per_sector_depth_ratio": 12.26781334035833,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 4.212821233649421,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: single_sector_dominant",
+    "elapsed_s": 102.66065788269043,
+    "target_sectors": "4;5;6;30;31;32;33;67;87;94;98",
+    "priority_score": 1.79
+  },
+  {
+    "tic": 176220457,
+    "tmag": 11.7815,
+    "status": "ok",
+    "sectors": [
+      29,
+      42,
+      69,
+      70,
+      92
+    ],
+    "n_points": 38626,
+    "coarse_period_days": 6.136363636363633,
+    "coarse_combined_snr": 10.49446474703976,
+    "per_sector": [
+      {
+        "sector": 29,
+        "period_days": 6.138673231720064,
+        "depth_ppm": 1312.5559900307442,
+        "snr": 3.996054790098114
+      },
+      {
+        "sector": 42,
+        "period_days": 6.158168090469999,
+        "depth_ppm": 1858.8031901501565,
+        "snr": 6.899830809367963
+      },
+      {
+        "sector": 69,
+        "period_days": 6.163432761060305,
+        "depth_ppm": 2150.215722617339,
+        "snr": 3.8033548972674036
+      },
+      {
+        "sector": 70,
+        "period_days": 6.128366864621799,
+        "depth_ppm": 1654.6685201478713,
+        "snr": 2.436284931385665
+      },
+      {
+        "sector": 92,
+        "period_days": 6.150037962362679,
+        "depth_ppm": 2274.3873529556,
+        "snr": 6.957622940001509
+      }
+    ],
+    "best_sector": 92,
+    "best": {
+      "period_days": 6.150404482598776,
+      "depth": 0.0022743873529555998,
+      "depth_ppm": 2274.3873529556,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 6.957622940001509,
+      "t0": 3804.437627191658
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 387.36746275858104,
+        "n_in_transit": 126
+      },
+      "even": {
+        "depth_ppm": 3349.5514026492533,
+        "n_in_transit": 188
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.2235762048438663,
+    "odd_even_ratio": 8.646961153618609,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 8.65)",
+    "elapsed_s": 225.13884210586548,
+    "target_sectors": "29;42;69;70;92",
+    "priority_score": 15.44
+  },
+  {
+    "tic": 301456221,
+    "tmag": 11.2639,
+    "status": "ok",
+    "sectors": [
+      12,
+      13,
+      39,
+      66,
+      93,
+      100,
+      101
+    ],
+    "n_points": 50724,
+    "coarse_period_days": 6.428571428571425,
+    "coarse_combined_snr": 20.83830441042119,
+    "per_sector": [
+      {
+        "sector": 12,
+        "period_days": 6.44111176765379,
+        "depth_ppm": 1147.7123746205966,
+        "snr": 4.124070399791125
+      },
+      {
+        "sector": 13,
+        "period_days": 6.457934309372386,
+        "depth_ppm": 689.0740228049583,
+        "snr": 3.6370907413175018
+      },
+      {
+        "sector": 39,
+        "period_days": 6.440789106029026,
+        "depth_ppm": 783.1483336151512,
+        "snr": 3.53616389598943
+      },
+      {
+        "sector": 66,
+        "period_days": 6.431466825498461,
+        "depth_ppm": 643.592729845424,
+        "snr": 2.630471159193597
+      },
+      {
+        "sector": 93,
+        "period_days": 6.431002131138934,
+        "depth_ppm": 1105.3902065266761,
+        "snr": 4.69889700206096
+      },
+      {
+        "sector": 100,
+        "period_days": 6.396428571428568,
+        "depth_ppm": 3689.672931610396,
+        "snr": 17.882735094257573
+      },
+      {
+        "sector": 101,
+        "period_days": 6.396428571428568,
+        "depth_ppm": 4946.9356811053985,
+        "snr": 8.014052690267262
+      }
+    ],
+    "best_sector": 100,
+    "best": {
+      "period_days": 6.414833903010412,
+      "depth": 0.003689672931610396,
+      "depth_ppm": 3689.672931610396,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 17.882735094257573,
+      "t0": 4087.566141925987
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 412.2321483552849,
+        "n_in_transit": 131
+      },
+      "even": {
+        "depth_ppm": 3006.39102470901,
+        "n_in_transit": 186
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 1.340751815350272,
+    "odd_even_ratio": 7.2929562546343005,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 213.63038301467896,
+    "target_sectors": "12;13;39;66;93;100;101",
+    "priority_score": 27.98
+  },
+  {
+    "tic": 167723227,
+    "tmag": 10.4403,
+    "status": "ok",
+    "sectors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      27,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      39,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      87,
+      88,
+      89,
+      90,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98
+    ],
+    "n_points": 552408,
+    "coarse_period_days": 9.642857142857142,
+    "coarse_combined_snr": 19.571040848456686,
+    "per_sector": [
+      {
+        "sector": 1,
+        "period_days": 9.671071053285617,
+        "depth_ppm": 494.9635098948588,
+        "snr": 1.4812837961234402
+      },
+      {
+        "sector": 2,
+        "period_days": 9.653851003532532,
+        "depth_ppm": 517.0671679965866,
+        "snr": 1.3927082756568394
+      },
+      {
+        "sector": 3,
+        "period_days": 9.694172284431097,
+        "depth_ppm": 483.9123540684365,
+        "snr": 1.4666390190732395
+      },
+      {
+        "sector": 4,
+        "period_days": 9.600387076366903,
+        "depth_ppm": 510.9754244271025,
+        "snr": 1.6745153197961995
+      },
+      {
+        "sector": 5,
+        "period_days": 9.657825593453992,
+        "depth_ppm": 617.8815730651594,
+        "snr": 2.035755537317535
+      },
+      {
+        "sector": 6,
+        "period_days": 9.680870355819598,
+        "depth_ppm": 657.4766642576354,
+        "snr": 1.4830094036949952
+      },
+      {
+        "sector": 7,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 438.6435660922892,
+        "snr": 1.663549921729625
+      },
+      {
+        "sector": 8,
+        "period_days": 9.652559406416595,
+        "depth_ppm": 708.7962384741483,
+        "snr": 1.860564751410265
+      },
+      {
+        "sector": 9,
+        "period_days": 9.600970169747525,
+        "depth_ppm": 627.7967637889533,
+        "snr": 1.6848105902799742
+      },
+      {
+        "sector": 10,
+        "period_days": 9.67028933330898,
+        "depth_ppm": 546.5355539805367,
+        "snr": 1.7572901360422153
+      },
+      {
+        "sector": 11,
+        "period_days": 9.614652449471054,
+        "depth_ppm": 680.5819509718833,
+        "snr": 1.88113847059244
+      },
+      {
+        "sector": 12,
+        "period_days": 9.663917093937643,
+        "depth_ppm": 427.7276954716203,
+        "snr": 1.7925163635562396
+      },
+      {
+        "sector": 13,
+        "period_days": 9.599200635286918,
+        "depth_ppm": 531.3147841910913,
+        "snr": 1.5617674908333288
+      },
+      {
+        "sector": 27,
+        "period_days": 9.635242416365523,
+        "depth_ppm": 763.4599319751559,
+        "snr": 4.250302813945297
+      },
+      {
+        "sector": 29,
+        "period_days": 9.64532557881498,
+        "depth_ppm": 706.7291606326494,
+        "snr": 7.8873501733163325
+      },
+      {
+        "sector": 30,
+        "period_days": 9.692964262746113,
+        "depth_ppm": 404.09817366431537,
+        "snr": 4.804056384899018
+      },
+      {
+        "sector": 31,
+        "period_days": 9.67511317333276,
+        "depth_ppm": 568.2425050330035,
+        "snr": 4.683769752618029
+      },
+      {
+        "sector": 32,
+        "period_days": 9.67384255579938,
+        "depth_ppm": 662.3552096722882,
+        "snr": 6.74665308053173
+      },
+      {
+        "sector": 33,
+        "period_days": 9.65016885151529,
+        "depth_ppm": 527.7330536940478,
+        "snr": 3.8488410472533925
+      },
+      {
+        "sector": 34,
+        "period_days": 9.624373846470853,
+        "depth_ppm": 493.7820623302033,
+        "snr": 3.684945324267728
+      },
+      {
+        "sector": 35,
+        "period_days": 9.632975585571327,
+        "depth_ppm": 434.49919931053114,
+        "snr": 4.568931969695881
+      },
+      {
+        "sector": 36,
+        "period_days": 9.614244397055709,
+        "depth_ppm": 272.56520000943146,
+        "snr": 3.986715268110147
+      },
+      {
+        "sector": 37,
+        "period_days": 9.690492671788888,
+        "depth_ppm": 448.94127129578055,
+        "snr": 3.839837898319311
+      },
+      {
+        "sector": 39,
+        "period_days": 9.661216989478081,
+        "depth_ppm": 562.4821064901934,
+        "snr": 3.803655432268276
+      },
+      {
+        "sector": 61,
+        "period_days": 9.654107617947863,
+        "depth_ppm": 585.518155148592,
+        "snr": 2.402273464663128
+      },
+      {
+        "sector": 62,
+        "period_days": 9.626126312953451,
+        "depth_ppm": 605.0317648533311,
+        "snr": 2.165228500987709
+      },
+      {
+        "sector": 63,
+        "period_days": 9.66850156061031,
+        "depth_ppm": 649.9991353217152,
+        "snr": 2.8065701010951534
+      },
+      {
+        "sector": 64,
+        "period_days": 9.611440936173912,
+        "depth_ppm": 563.3630907985346,
+        "snr": 2.005080182756633
+      },
+      {
+        "sector": 65,
+        "period_days": 9.60105482245973,
+        "depth_ppm": 655.5487894053753,
+        "snr": 2.203500392797314
+      },
+      {
+        "sector": 66,
+        "period_days": 9.686807101312217,
+        "depth_ppm": 391.82908115027476,
+        "snr": 1.8653943821057601
+      },
+      {
+        "sector": 67,
+        "period_days": 9.62146779517557,
+        "depth_ppm": 580.7030849602874,
+        "snr": 1.9698186362069023
+      },
+      {
+        "sector": 68,
+        "period_days": 9.601137394714637,
+        "depth_ppm": 644.0642963218158,
+        "snr": 2.212455888551929
+      },
+      {
+        "sector": 69,
+        "period_days": 9.682955095715405,
+        "depth_ppm": 698.21577728412,
+        "snr": 1.9778886580683157
+      },
+      {
+        "sector": 87,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 553.8632651084364,
+        "snr": 1.5466339942338698
+      },
+      {
+        "sector": 88,
+        "period_days": 9.670696458187324,
+        "depth_ppm": 611.2791980806691,
+        "snr": 1.6302244389673965
+      },
+      {
+        "sector": 89,
+        "period_days": 9.693325597266517,
+        "depth_ppm": 461.2716266773333,
+        "snr": 1.5990052104813384
+      },
+      {
+        "sector": 90,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 469.6219213999562,
+        "snr": 1.6040576816231042
+      },
+      {
+        "sector": 93,
+        "period_days": 9.607557649815154,
+        "depth_ppm": 659.5099720631791,
+        "snr": 1.8084233429212546
+      },
+      {
+        "sector": 94,
+        "period_days": 9.674046378250903,
+        "depth_ppm": 570.1168981598632,
+        "snr": 1.8481003623027255
+      },
+      {
+        "sector": 95,
+        "period_days": 9.634508936748684,
+        "depth_ppm": 569.3412521709669,
+        "snr": 1.5175847982137871
+      },
+      {
+        "sector": 96,
+        "period_days": 9.687025020790268,
+        "depth_ppm": 641.2219534678399,
+        "snr": 2.051295903436903
+      },
+      {
+        "sector": 97,
+        "period_days": 9.61815334456008,
+        "depth_ppm": 523.2282588620317,
+        "snr": 5.905314911999038
+      },
+      {
+        "sector": 98,
+        "period_days": 9.622887949278569,
+        "depth_ppm": 699.4395110146825,
+        "snr": 8.02449469351636
+      }
+    ],
+    "best_sector": 98,
+    "best": {
+      "period_days": 9.645302986950007,
+      "depth": 0.0006994395110146824,
+      "depth_ppm": 699.4395110146825,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 8.02449469351636,
+      "t0": 3989.0856870294247
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 774.05182640089,
+        "n_in_transit": 208
+      },
+      "even": {
+        "depth_ppm": 572.5877635779364,
+        "n_in_transit": 208
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.350709080908041,
+    "odd_even_ratio": 1.3518483552007166,
+    "max_single_sector_vs_median_depth": 1.0104221301530303,
+    "scattered_light_suspect": false,
+    "verdict": "pass",
+    "verdict_reason": "all candidate gates pass",
+    "elapsed_s": 219.01102685928345,
+    "target_sectors": "1;2;3;4;5;6;7;8;9;10;11;12;13;27;29;30;31;32;33;34;35;36;37;39;61;62;63;64;65;66;67;68;69;87;88;89;90;93;94;95;96;97;98",
+    "priority_score": 17.39
+  },
+  {
+    "tic": 294296521,
+    "tmag": 11.0678,
+    "status": "ok",
+    "sectors": [
+      12,
+      13,
+      39,
+      66,
+      93,
+      100,
+      101,
+      102,
+      103
+    ],
+    "n_points": 72122,
+    "coarse_period_days": 6.428571428571425,
+    "coarse_combined_snr": 499.2553655372227,
+    "per_sector": [
+      {
+        "sector": 12,
+        "period_days": 6.398583556062484,
+        "depth_ppm": 5002.103770407269,
+        "snr": 6.5921173875695604
+      },
+      {
+        "sector": 13,
+        "period_days": 6.414756925645618,
+        "depth_ppm": 3180.4760123755696,
+        "snr": 5.873502019944314
+      },
+      {
+        "sector": 39,
+        "period_days": 6.413247194273875,
+        "depth_ppm": 3555.222422114897,
+        "snr": 6.45521151576109
+      },
+      {
+        "sector": 66,
+        "period_days": 6.426772895668644,
+        "depth_ppm": 5473.563768964004,
+        "snr": 7.151562581271643
+      },
+      {
+        "sector": 93,
+        "period_days": 6.399010711322962,
+        "depth_ppm": 7406.811418879665,
+        "snr": 6.306217843373367
+      },
+      {
+        "sector": 100,
+        "period_days": 6.401452503902941,
+        "depth_ppm": 16416.562202491907,
+        "snr": 22.855691802801466
+      },
+      {
+        "sector": 101,
+        "period_days": 6.396428571428568,
+        "depth_ppm": 17386.77794304193,
+        "snr": 17.481570015830265
+      },
+      {
+        "sector": 102,
+        "period_days": 6.46646610702828,
+        "depth_ppm": 14226.83268289814,
+        "snr": 6.597631438242258
+      },
+      {
+        "sector": 103,
+        "period_days": 6.460447437475264,
+        "depth_ppm": 79758.35137661385,
+        "snr": 498.13079025148227
+      }
+    ],
+    "best_sector": 103,
+    "best": {
+      "period_days": 6.453456399225481,
+      "depth": 0.07975835137661386,
+      "depth_ppm": 79758.35137661385,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 498.13079025148227,
+      "t0": 4158.261037443286
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 56086.09994449309,
+        "n_in_transit": 31
+      },
+      "even": {
+        "depth_ppm": 1340.1765036272773,
+        "n_in_transit": 70
+      }
+    },
+    "flags": [
+      "single_sector_dominant"
+    ],
+    "per_sector_depth_ratio": 25.077488736360735,
+    "odd_even_ratio": 41.84978604884679,
+    "max_single_sector_vs_median_depth": 10.768243832064227,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: single_sector_dominant",
+    "elapsed_s": 104.79040312767029,
+    "target_sectors": "12;13;39;66;93;100;101;102;103",
+    "priority_score": 29.86
+  },
+  {
+    "tic": 71348682,
+    "tmag": 10.9521,
+    "status": "ok",
+    "sectors": [
+      20,
+      47,
+      73,
+      74
+    ],
+    "n_points": 26319,
+    "coarse_period_days": 5.399999999999996,
+    "coarse_combined_snr": 6.769915865987632,
+    "per_sector": [
+      {
+        "sector": 20,
+        "period_days": 5.4254025508590225,
+        "depth_ppm": 583.8807291452156,
+        "snr": 4.320594111559573
+      },
+      {
+        "sector": 47,
+        "period_days": 5.390182817644035,
+        "depth_ppm": 611.3986525180735,
+        "snr": 3.7828349239608836
+      },
+      {
+        "sector": 73,
+        "period_days": 5.400374799062515,
+        "depth_ppm": 785.9515735351234,
+        "snr": 2.3616987420951583
+      },
+      {
+        "sector": 74,
+        "period_days": 5.397418128820613,
+        "depth_ppm": 893.4755806353,
+        "snr": 2.6322885857250693
+      }
+    ],
+    "best_sector": 20,
+    "best": {
+      "period_days": 5.405093085687872,
+      "depth": 0.0005838807291452156,
+      "depth_ppm": 583.8807291452156,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 4.320594111559573,
+      "t0": 1847.5070085030889
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 547.3871850875112,
+        "n_in_transit": 7
+      },
+      "even": {
+        "depth_ppm": 500.02858642905767,
+        "n_in_transit": 8
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.0947117823736114,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 72.80706405639648,
+    "target_sectors": "20;47;73;74",
+    "priority_score": 4.06
+  },
+  {
+    "tic": 123896659,
+    "tmag": 11.8236,
+    "status": "ok",
+    "sectors": [
+      6,
+      33,
+      98
+    ],
+    "n_points": 28609,
+    "coarse_period_days": 1.3170731707317056,
+    "coarse_combined_snr": 6.9273046489888825,
+    "per_sector": [
+      {
+        "sector": 6,
+        "period_days": 1.3172061670376358,
+        "depth_ppm": 709.4004941780669,
+        "snr": 4.161409943557939
+      },
+      {
+        "sector": 33,
+        "period_days": 1.3236995056916048,
+        "depth_ppm": 644.5332038946631,
+        "snr": 4.180324536777692
+      },
+      {
+        "sector": 98,
+        "period_days": 1.3125345750144677,
+        "depth_ppm": 391.7531356758384,
+        "snr": 4.6862440555638125
+      }
+    ],
+    "best_sector": 98,
+    "best": {
+      "period_days": 1.3176093026843312,
+      "depth": 0.0003917531356758384,
+      "depth_ppm": 391.7531356758384,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 4.6862440555638125,
+      "t0": 3989.391945015242
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 418.215000701827,
+        "n_in_transit": 1450
+      },
+      "even": {
+        "depth_ppm": 292.42011960251,
+        "n_in_transit": 1519
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.4301854512278822,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 317.1647369861603,
+    "target_sectors": "6;33;98",
+    "priority_score": 4.16
+  },
+  {
+    "tic": 230979717,
+    "tmag": 11.3683,
+    "status": "ok",
+    "sectors": [
+      28,
+      29,
+      68,
+      69,
+      96,
+      104
+    ],
+    "n_points": 79286,
+    "coarse_period_days": 0.924657534246574,
+    "coarse_combined_snr": 52.580274698560586,
+    "per_sector": [
+      {
+        "sector": 28,
+        "period_days": 0.9232117390462745,
+        "depth_ppm": 182.43956475892202,
+        "snr": 1.3206861136270225
+      },
+      {
+        "sector": 29,
+        "period_days": 0.9207643942703644,
+        "depth_ppm": 222.12059986590128,
+        "snr": 1.1386813714701338
+      },
+      {
+        "sector": 68,
+        "period_days": 0.9247133054613605,
+        "depth_ppm": 201.39091567717568,
+        "snr": 1.9128269168609195
+      },
+      {
+        "sector": 69,
+        "period_days": 0.9271981236355643,
+        "depth_ppm": 201.79727641869172,
+        "snr": 1.8030897004158526
+      },
+      {
+        "sector": 96,
+        "period_days": 0.925215479857804,
+        "depth_ppm": 894.8818711612972,
+        "snr": 50.86388875439546
+      },
+      {
+        "sector": 104,
+        "period_days": 0.920618071346073,
+        "depth_ppm": 417.93646892952506,
+        "snr": 4.248065121329585
+      }
+    ],
+    "best_sector": 96,
+    "best": {
+      "period_days": 0.9248135942353923,
+      "depth": 0.0008948818711612972,
+      "depth_ppm": 894.8818711612972,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 50.86388875439546,
+      "t0": 3908.7711851298623
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 229.31072658582963,
+        "n_in_transit": 437
+      },
+      "even": {
+        "depth_ppm": 91.57628125067151,
+        "n_in_transit": 414
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 2.504040603681405,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 42.06904411315918,
+    "target_sectors": "28;29;68;69;96;104",
+    "priority_score": 47.32
+  },
+  {
+    "tic": 197574741,
+    "tmag": 11.0889,
+    "status": "ok",
+    "sectors": [
+      1,
+      28,
+      68,
+      95
+    ],
+    "n_points": 25804,
+    "coarse_period_days": 8.999999999999998,
+    "coarse_combined_snr": 8.616069603435287,
+    "per_sector": [
+      {
+        "sector": 1,
+        "period_days": 9.039646970352802,
+        "depth_ppm": 633.369787626334,
+        "snr": 6.3033053598531525
+      },
+      {
+        "sector": 28,
+        "period_days": 9.020183685389549,
+        "depth_ppm": 1107.6531472828392,
+        "snr": 4.464772695937008
+      },
+      {
+        "sector": 68,
+        "period_days": 8.993017408386388,
+        "depth_ppm": 593.5394563278352,
+        "snr": 2.493009329447069
+      },
+      {
+        "sector": 95,
+        "period_days": 9.040541640101454,
+        "depth_ppm": 1467.3216584173815,
+        "snr": 4.9806546208620075
+      }
+    ],
+    "best_sector": 1,
+    "best": {
+      "period_days": 9.02875486173712,
+      "depth": 0.000633369787626334,
+      "depth_ppm": 633.369787626334,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 6.3033053598531525,
+      "t0": 1332.5250017442686
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 430.83174144797897,
+        "n_in_transit": 8
+      },
+      "even": {
+        "depth_ppm": 680.9666069038656,
+        "n_in_transit": 16
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.580585972183039,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 39.391342878341675,
+    "target_sectors": "1;28;68;95",
+    "priority_score": 5.17
+  },
+  {
+    "tic": 76674327,
+    "tmag": 11.1512,
+    "status": "ok",
+    "sectors": [
+      13,
+      39,
+      66,
+      93,
+      100,
+      103,
+      104
+    ],
+    "n_points": 60681,
+    "coarse_period_days": 6.2790697674418565,
+    "coarse_combined_snr": 143.3306720368489,
+    "per_sector": [
+      {
+        "sector": 13,
+        "period_days": 6.296485656018377,
+        "depth_ppm": 965.425441146292,
+        "snr": 4.112181409315986
+      },
+      {
+        "sector": 39,
+        "period_days": 6.253681455649258,
+        "depth_ppm": 784.3336281338163,
+        "snr": 4.706036572177939
+      },
+      {
+        "sector": 66,
+        "period_days": 6.247674418604647,
+        "depth_ppm": 823.8364669122795,
+        "snr": 2.023826297403653
+      },
+      {
+        "sector": 93,
+        "period_days": 6.252364631279651,
+        "depth_ppm": 1515.2710282105884,
+        "snr": 3.51163783081364
+      },
+      {
+        "sector": 100,
+        "period_days": 6.294412927788774,
+        "depth_ppm": 919.2327239739934,
+        "snr": 4.677908273317879
+      },
+      {
+        "sector": 103,
+        "period_days": 6.294488643264418,
+        "depth_ppm": 5281.812615043813,
+        "snr": 120.40921093907723
+      },
+      {
+        "sector": 104,
+        "period_days": 6.298629035415422,
+        "depth_ppm": 5667.072832858989,
+        "snr": 78.18249834509149
+      }
+    ],
+    "best_sector": 103,
+    "best": {
+      "period_days": 6.294014685929207,
+      "depth": 0.005281812615043813,
+      "depth_ppm": 5281.812615043813,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 120.40921093907723,
+      "t0": 4152.7572471696285
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 810.8742090179311,
+        "n_in_transit": 8
+      },
+      "even": {
+        "depth_ppm": 3807.76947461825,
+        "n_in_transit": 40
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 1.0729409098531566,
+    "odd_even_ratio": 4.695881842425263,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 37.40159201622009,
+    "target_sectors": "13;39;66;93;100;103;104",
+    "priority_score": 200.38
+  },
+  {
+    "tic": 443175899,
+    "tmag": 11.3727,
+    "status": "ok",
+    "sectors": [
+      9,
+      10,
+      36,
+      37,
+      63,
+      64,
+      90
+    ],
+    "n_points": 42989,
+    "coarse_period_days": 3.139534883720927,
+    "coarse_combined_snr": 8.83741385117004,
+    "per_sector": [
+      {
+        "sector": 9,
+        "period_days": 3.123837209302322,
+        "depth_ppm": 604.3757717516194,
+        "snr": 4.24241207447729
+      },
+      {
+        "sector": 10,
+        "period_days": 3.1282691592786387,
+        "depth_ppm": 840.7728483357781,
+        "snr": 4.464487128137518
+      },
+      {
+        "sector": 36,
+        "period_days": 3.141748557764425,
+        "depth_ppm": 1031.8439105774287,
+        "snr": 4.827137518127886
+      },
+      {
+        "sector": 37,
+        "period_days": 3.137417040283343,
+        "depth_ppm": 755.298339100118,
+        "snr": 4.073706793831004
+      },
+      {
+        "sector": 63,
+        "period_days": 3.1461827350989804,
+        "depth_ppm": 914.0247089540854,
+        "snr": 2.671703749244568
+      },
+      {
+        "sector": 64,
+        "period_days": 3.1515721592779244,
+        "depth_ppm": 1019.7068976136604,
+        "snr": 2.2440028631219633
+      },
+      {
+        "sector": 90,
+        "period_days": 3.151643117184415,
+        "depth_ppm": 842.7046192957666,
+        "snr": 2.4291525221818677
+      }
+    ],
+    "best_sector": 36,
+    "best": {
+      "period_days": 3.137905877966399,
+      "depth": 0.0010318439105774287,
+      "depth_ppm": 1031.8439105774287,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 4.827137518127886,
+      "t0": 2284.7181830515083
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 1433.9078991292276,
+        "n_in_transit": 11
+      },
+      "even": {
+        "depth_ppm": 556.1915332630285,
+        "n_in_transit": 23
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 2.578082932541007,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 2.58)",
+    "elapsed_s": 35.927501916885376,
+    "target_sectors": "9;10;36;37;63;64;90",
+    "priority_score": 7.95
+  },
+  {
+    "tic": 202379163,
+    "tmag": 11.4733,
+    "status": "ok",
+    "sectors": [
+      22,
+      49
+    ],
+    "n_points": 4537,
+    "coarse_period_days": 3.139534883720927,
+    "coarse_combined_snr": 5.4522431397152875,
+    "per_sector": [
+      {
+        "sector": 22,
+        "period_days": 3.128346846426744,
+        "depth_ppm": 540.0638321571656,
+        "snr": 2.8998942972217905
+      },
+      {
+        "sector": 49,
+        "period_days": 3.140016403936865,
+        "depth_ppm": 681.9878664163593,
+        "snr": 5.020805555878773
+      }
+    ],
+    "best_sector": 49,
+    "best": {
+      "period_days": 3.1357439931774223,
+      "depth": 0.0006819878664163593,
+      "depth_ppm": 681.9878664163593,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 5.020805555878773,
+      "t0": 2643.020917633694
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 657.944893800555,
+        "n_in_transit": 23
+      },
+      "even": {
+        "depth_ppm": 589.1470812396938,
+        "n_in_transit": 35
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.116775275226851,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 37.03650116920471,
+    "target_sectors": "22;49",
+    "priority_score": 3.27
+  },
+  {
+    "tic": 458566419,
+    "tmag": 11.8723,
+    "status": "ok",
+    "sectors": [
+      10,
+      36,
+      37,
+      63,
+      64,
+      90,
+      99
+    ],
+    "n_points": 50526,
+    "coarse_period_days": 0.7180851063829777,
+    "coarse_combined_snr": 65.75076686544456,
+    "per_sector": [
+      {
+        "sector": 10,
+        "period_days": 0.7186209652084756,
+        "depth_ppm": 3315.5275052552965,
+        "snr": 13.045568743179487
+      },
+      {
+        "sector": 36,
+        "period_days": 0.7144946808510628,
+        "depth_ppm": 1881.1191356999595,
+        "snr": 10.519364743298166
+      },
+      {
+        "sector": 37,
+        "period_days": 0.7172460923771861,
+        "depth_ppm": 1726.392549129657,
+        "snr": 8.081462216672525
+      },
+      {
+        "sector": 63,
+        "period_days": 0.7165024974900355,
+        "depth_ppm": 9588.500777765972,
+        "snr": 38.59649719365171
+      },
+      {
+        "sector": 64,
+        "period_days": 0.7215572553270314,
+        "depth_ppm": 3460.0286184277043,
+        "snr": 16.42694423243603
+      },
+      {
+        "sector": 90,
+        "period_days": 0.7187138209072166,
+        "depth_ppm": 11642.51649774731,
+        "snr": 43.90324039218333
+      },
+      {
+        "sector": 99,
+        "period_days": 0.7144946808510628,
+        "depth_ppm": 4114.331557026933,
+        "snr": 15.863595600615735
+      }
+    ],
+    "best_sector": 90,
+    "best": {
+      "period_days": 0.7176005304397765,
+      "depth": 0.01164251649774731,
+      "depth_ppm": 11642.51649774731,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 43.90324039218333,
+      "t0": 3747.411420098208
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 11430.452915436428,
+        "n_in_transit": 1208
+      },
+      "even": {
+        "depth_ppm": 11617.222647063441,
+        "n_in_transit": 1313
+      }
+    },
+    "flags": [
+      "single_sector_dominant"
+    ],
+    "per_sector_depth_ratio": 6.743840793113226,
+    "odd_even_ratio": 1.0163396615172429,
+    "max_single_sector_vs_median_depth": 3.364861329683992,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: single_sector_dominant",
+    "elapsed_s": 81.05773591995239,
+    "target_sectors": "10;36;37;63;64;90;99",
+    "priority_score": 14.62
+  },
+  {
+    "tic": 238768508,
+    "tmag": 11.9719,
+    "status": "ok",
+    "sectors": [
+      8,
+      9,
+      34,
+      36,
+      61,
+      62,
+      88,
+      89
+    ],
+    "n_points": 53509,
+    "coarse_period_days": 6.428571428571425,
+    "coarse_combined_snr": 11.93224588689017,
+    "per_sector": [
+      {
+        "sector": 8,
+        "period_days": 6.4335148336709755,
+        "depth_ppm": 1925.0625344650014,
+        "snr": 4.85342383807953
+      },
+      {
+        "sector": 9,
+        "period_days": 6.45246331748323,
+        "depth_ppm": 1435.2259165119585,
+        "snr": 6.670191283552477
+      },
+      {
+        "sector": 34,
+        "period_days": 6.4121520657938795,
+        "depth_ppm": 1038.9566380927683,
+        "snr": 5.508478366769744
+      },
+      {
+        "sector": 36,
+        "period_days": 6.413681558167188,
+        "depth_ppm": 746.8059817782365,
+        "snr": 4.28514087450121
+      },
+      {
+        "sector": 61,
+        "period_days": 6.444900791326707,
+        "depth_ppm": 4146.019046982493,
+        "snr": 4.581974457907068
+      },
+      {
+        "sector": 62,
+        "period_days": 6.461500108246242,
+        "depth_ppm": 1593.5070417202076,
+        "snr": 2.6302622718752486
+      },
+      {
+        "sector": 88,
+        "period_days": 6.402804279620425,
+        "depth_ppm": 1741.4621490014283,
+        "snr": 2.475952636593519
+      },
+      {
+        "sector": 89,
+        "period_days": 6.432146221078008,
+        "depth_ppm": 1602.265630293122,
+        "snr": 2.2383684176575245
+      }
+    ],
+    "best_sector": 9,
+    "best": {
+      "period_days": 6.432624523985907,
+      "depth": 0.0014352259165119586,
+      "depth_ppm": 1435.2259165119585,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 6.670191283552477,
+      "t0": 1549.8594417457039
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": null,
+        "n_in_transit": 0
+      },
+      "even": {
+        "depth_ppm": 1347.0051784959526,
+        "n_in_transit": 15
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.3814107960719408,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "multi-sector signal but depths or odd/even only loosely consistent",
+    "elapsed_s": 50.3859429359436,
+    "target_sectors": "8;9;34;36;61;62;88;89",
+    "priority_score": 15.55
+  },
+  {
+    "tic": 49380724,
+    "tmag": 11.7934,
+    "status": "ok",
+    "sectors": [
+      7,
+      87
+    ],
+    "n_points": 12424,
+    "coarse_period_days": 6.585365853658533,
+    "coarse_combined_snr": 6.565905840552615,
+    "per_sector": [
+      {
+        "sector": 7,
+        "period_days": 6.555322600202919,
+        "depth_ppm": 1078.8915335964703,
+        "snr": 3.721376451077926
+      },
+      {
+        "sector": 87,
+        "period_days": 6.585862991383166,
+        "depth_ppm": 2671.445077505565,
+        "snr": 5.6498963778763445
+      }
+    ],
+    "best_sector": 87,
+    "best": {
+      "period_days": 6.573735258617375,
+      "depth": 0.002671445077505565,
+      "depth_ppm": 2671.445077505565,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 5.6498963778763445,
+      "t0": 3663.5628207118057
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 143.85570986297225,
+        "n_in_transit": 69
+      },
+      "even": {
+        "depth_ppm": 4163.122430280941,
+        "n_in_transit": 100
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 28.939570311435435,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 28.94)",
+    "elapsed_s": 251.72861099243164,
+    "target_sectors": "7;87",
+    "priority_score": 5.91
+  },
+  {
+    "tic": 346597089,
+    "tmag": 11.9948,
+    "status": "ok",
+    "sectors": [
+      18,
+      42,
+      43,
+      44,
+      58,
+      71,
+      86
+    ],
+    "n_points": 44543,
+    "coarse_period_days": 0.5162523900573607,
+    "coarse_combined_snr": 23.982737252457003,
+    "per_sector": [
+      {
+        "sector": 18,
+        "period_days": 0.5161689952361406,
+        "depth_ppm": 257.33036779732385,
+        "snr": 2.484473863756283
+      },
+      {
+        "sector": 42,
+        "period_days": 0.5179869591006089,
+        "depth_ppm": 335.96061931297197,
+        "snr": 3.0015677206912943
+      },
+      {
+        "sector": 43,
+        "period_days": 0.5179272226114225,
+        "depth_ppm": 320.31111637103777,
+        "snr": 3.056269612314845
+      },
+      {
+        "sector": 44,
+        "period_days": 0.518715338163293,
+        "depth_ppm": 328.6041246627939,
+        "snr": 3.128988247812043
+      },
+      {
+        "sector": 58,
+        "period_days": 0.5142764075914888,
+        "depth_ppm": 575.1907865370946,
+        "snr": 2.655238547651936
+      },
+      {
+        "sector": 71,
+        "period_days": 0.515035012313051,
+        "depth_ppm": 324.89309582386034,
+        "snr": 2.7265416808416805
+      },
+      {
+        "sector": 86,
+        "period_days": 0.5168334367998915,
+        "depth_ppm": 5584.073521913419,
+        "snr": 23.30404729855381
+      }
+    ],
+    "best_sector": 86,
+    "best": {
+      "period_days": 0.5168173290463908,
+      "depth": 0.00558407352191342,
+      "depth_ppm": 5584.073521913419,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 23.30404729855381,
+      "t0": 3636.3523124313438
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 2930.291183859013,
+        "n_in_transit": 1580
+      },
+      "even": {
+        "depth_ppm": 6088.1495436831965,
+        "n_in_transit": 1513
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 2.077660260256279,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "depth 5584 ppm with unconfirmed odd/even",
+    "elapsed_s": 344.2090561389923,
+    "target_sectors": "18;42;43;44;58;71;86",
+    "priority_score": 17.99
+  },
+  {
+    "tic": 117178617,
+    "tmag": 11.5534,
+    "status": "ok",
+    "sectors": [
+      18,
+      58,
+      86
+    ],
+    "n_points": 23970,
+    "coarse_period_days": 6.136363636363633,
+    "coarse_combined_snr": 15.517511239768808,
+    "per_sector": [
+      {
+        "sector": 18,
+        "period_days": 6.155293814479999,
+        "depth_ppm": 990.28608594103,
+        "snr": 4.339061686081365
+      },
+      {
+        "sector": 58,
+        "period_days": 6.166460791072245,
+        "depth_ppm": 971.304779443024,
+        "snr": 3.7749165814638164
+      },
+      {
+        "sector": 86,
+        "period_days": 6.139703104506656,
+        "depth_ppm": 4174.349286408532,
+        "snr": 14.94767084154273
+      }
+    ],
+    "best_sector": 86,
+    "best": {
+      "period_days": 6.147016418754236,
+      "depth": 0.004174349286408532,
+      "depth_ppm": 4174.349286408532,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 14.94767084154273,
+      "t0": 3639.1355647961022
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 1195.5197975989097,
+        "n_in_transit": 109
+      },
+      "even": {
+        "depth_ppm": 5922.206316303913,
+        "n_in_transit": 138
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 4.95366645387062,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 4.95)",
+    "elapsed_s": 362.63365602493286,
+    "target_sectors": "18;58;86",
+    "priority_score": 13.97
+  },
+  {
+    "tic": 435874626,
+    "tmag": 11.1259,
+    "status": "ok",
+    "sectors": [
+      17,
+      42,
+      43,
+      57,
+      84
+    ],
+    "n_points": 28891,
+    "coarse_period_days": 1.6265060240963838,
+    "coarse_combined_snr": 8.325991764824716,
+    "per_sector": [
+      {
+        "sector": 17,
+        "period_days": 1.6193436941460309,
+        "depth_ppm": 396.6075660470882,
+        "snr": 5.2060229883411075
+      },
+      {
+        "sector": 42,
+        "period_days": 1.6263293553330098,
+        "depth_ppm": 295.3385347302275,
+        "snr": 5.266586960675068
+      },
+      {
+        "sector": 43,
+        "period_days": 1.6313155399324757,
+        "depth_ppm": 280.9107787191624,
+        "snr": 3.862889072226489
+      },
+      {
+        "sector": 57,
+        "period_days": 1.6288340250843016,
+        "depth_ppm": 219.6676285948284,
+        "snr": 1.9223130611207226
+      },
+      {
+        "sector": 84,
+        "period_days": 1.6304780007008044,
+        "depth_ppm": 384.1234146410495,
+        "snr": 2.2774413621688736
+      }
+    ],
+    "best_sector": 42,
+    "best": {
+      "period_days": 1.6261759515071053,
+      "depth": 0.00029533853473022746,
+      "depth_ppm": 295.3385347302275,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 5.266586960675068,
+      "t0": 2447.9690299371
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 173.0563412506436,
+        "n_in_transit": 115
+      },
+      "even": {
+        "depth_ppm": 366.6916373563645,
+        "n_in_transit": 139
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.342891358248809,
+    "odd_even_ratio": 2.1189147690651335,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "multi-sector signal but depths or odd/even only loosely consistent",
+    "elapsed_s": 320.3288960456848,
+    "target_sectors": "17;42;43;57;84",
+    "priority_score": 7.44
+  },
+  {
+    "tic": 234339977,
+    "tmag": 11.8622,
+    "status": "ok",
+    "sectors": [
+      1,
+      2,
+      27,
+      28,
+      29,
+      67,
+      68,
+      69,
+      94,
+      95,
+      96
+    ],
+    "n_points": 78537,
+    "coarse_period_days": 6.2790697674418565,
+    "coarse_combined_snr": 56.222024606072964,
+    "per_sector": [
+      {
+        "sector": 1,
+        "period_days": 6.253735625328825,
+        "depth_ppm": 663.0312062141927,
+        "snr": 3.4236688504428807
+      },
+      {
+        "sector": 2,
+        "period_days": 6.270723961112242,
+        "depth_ppm": 425.76795687666527,
+        "snr": 3.050351771891292
+      },
+      {
+        "sector": 27,
+        "period_days": 6.266166231615156,
+        "depth_ppm": 1099.5933855249414,
+        "snr": 3.7836164950134856
+      },
+      {
+        "sector": 28,
+        "period_days": 6.247674418604647,
+        "depth_ppm": 973.4830390926095,
+        "snr": 3.436996630847424
+      },
+      {
+        "sector": 29,
+        "period_days": 6.2710661702834525,
+        "depth_ppm": 727.7010664758457,
+        "snr": 3.89256164149823
+      },
+      {
+        "sector": 67,
+        "period_days": 6.286011600900649,
+        "depth_ppm": 1037.1496070079374,
+        "snr": 2.211642897108806
+      },
+      {
+        "sector": 68,
+        "period_days": 6.294097965297821,
+        "depth_ppm": 721.0704576099622,
+        "snr": 1.9030808975550173
+      },
+      {
+        "sector": 69,
+        "period_days": 6.280315530980754,
+        "depth_ppm": 951.4799828092483,
+        "snr": 1.8009958972994842
+      },
+      {
+        "sector": 94,
+        "period_days": 6.247674418604647,
+        "depth_ppm": 3024.516002483434,
+        "snr": 5.699915590347331
+      },
+      {
+        "sector": 95,
+        "period_days": 6.252663595004507,
+        "depth_ppm": 1447.5946339558207,
+        "snr": 32.44483717110168
+      },
+      {
+        "sector": 96,
+        "period_days": 6.293057057945536,
+        "depth_ppm": 1855.0866953485356,
+        "snr": 47.46902769155541
+      }
+    ],
+    "best_sector": 96,
+    "best": {
+      "period_days": 6.2733363554751636,
+      "depth": 0.0018550866953485356,
+      "depth_ppm": 1855.0866953485356,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 47.46902769155541,
+      "t0": 3908.1663926939837
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 721.3765071233391,
+        "n_in_transit": 115
+      },
+      "even": {
+        "depth_ppm": 2356.428246813147,
+        "n_in_transit": 118
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 2.0893390535846237,
+    "odd_even_ratio": 3.2665719267875337,
+    "max_single_sector_vs_median_depth": 1.6303906497023228,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 353.54464411735535,
+    "target_sectors": "1;2;27;28;29;67;68;69;94;95;96",
+    "priority_score": 48.44
+  },
+  {
+    "tic": 338132731,
+    "tmag": 11.3996,
+    "status": "ok",
+    "sectors": [
+      11,
+      12,
+      38,
+      65,
+      99,
+      100,
+      101
+    ],
+    "n_points": 48599,
+    "coarse_period_days": 6.7499999999999964,
+    "coarse_combined_snr": 13.149817909169396,
+    "per_sector": [
+      {
+        "sector": 11,
+        "period_days": 6.745002614938219,
+        "depth_ppm": 1248.3368686754866,
+        "snr": 3.643014135030362
+      },
+      {
+        "sector": 12,
+        "period_days": 6.716249999999996,
+        "depth_ppm": 1221.3933059649153,
+        "snr": 4.8497363122770745
+      },
+      {
+        "sector": 38,
+        "period_days": 6.726398775893525,
+        "depth_ppm": 1563.035836868176,
+        "snr": 4.602487681843768
+      },
+      {
+        "sector": 65,
+        "period_days": 6.7749565064400725,
+        "depth_ppm": 2292.28029770579,
+        "snr": 3.620609832546891
+      },
+      {
+        "sector": 99,
+        "period_days": 6.77573226009473,
+        "depth_ppm": 1648.984484807173,
+        "snr": 5.195996129131219
+      },
+      {
+        "sector": 100,
+        "period_days": 6.726570187815976,
+        "depth_ppm": 1611.0427055332036,
+        "snr": 8.458166219918608
+      },
+      {
+        "sector": 101,
+        "period_days": 6.716249999999996,
+        "depth_ppm": 3333.0593530952315,
+        "snr": 6.210885532312644
+      }
+    ],
+    "best_sector": 100,
+    "best": {
+      "period_days": 6.737035948314682,
+      "depth": 0.0016110427055332035,
+      "depth_ppm": 1611.0427055332036,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 8.458166219918608,
+      "t0": 4080.097161421886
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 2853.016355572446,
+        "n_in_transit": 136
+      },
+      "even": {
+        "depth_ppm": 314.77606719665374,
+        "n_in_transit": 139
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 2.0688833025019626,
+    "odd_even_ratio": 9.063638099875133,
+    "max_single_sector_vs_median_depth": 2.021279996145621,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 362.48577308654785,
+    "target_sectors": "11;12;38;65;99;100;101",
+    "priority_score": 11.44
+  },
+  {
+    "tic": 186887469,
+    "tmag": 11.632,
+    "status": "ok",
+    "sectors": [
+      8,
+      35,
+      61,
+      62,
+      89,
+      99
+    ],
+    "n_points": 41088,
+    "coarse_period_days": 10.0,
+    "coarse_combined_snr": 10.83150718400736,
+    "per_sector": [
+      {
+        "sector": 8,
+        "period_days": 10.019351283492025,
+        "depth_ppm": 962.907856757661,
+        "snr": 4.017920821992278
+      },
+      {
+        "sector": 35,
+        "period_days": 10.011830946671383,
+        "depth_ppm": 1174.9670615733337,
+        "snr": 4.253283529196839
+      },
+      {
+        "sector": 61,
+        "period_days": 9.95,
+        "depth_ppm": 1468.8464326971412,
+        "snr": 2.25924050233319
+      },
+      {
+        "sector": 62,
+        "period_days": 9.95,
+        "depth_ppm": 1949.3323817233206,
+        "snr": 2.975020686827366
+      },
+      {
+        "sector": 89,
+        "period_days": 10.002802485264093,
+        "depth_ppm": 1190.033052593493,
+        "snr": 2.274039854531824
+      },
+      {
+        "sector": 99,
+        "period_days": 9.95,
+        "depth_ppm": 3531.846715193728,
+        "snr": 8.527091410513126
+      }
+    ],
+    "best_sector": 99,
+    "best": {
+      "period_days": 9.977223369616619,
+      "depth": 0.003531846715193728,
+      "depth_ppm": 3531.846715193728,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 8.527091410513126,
+      "t0": 4072.73213027533
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": null,
+        "n_in_transit": 0
+      },
+      "even": {
+        "depth_ppm": 3454.4881078157896,
+        "n_in_transit": 62
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 110.97720289230347,
+    "target_sectors": "8;35;61;62;89;99",
+    "priority_score": 9.75
+  },
+  {
+    "tic": 332642611,
+    "tmag": 11.9204,
+    "status": "ok",
+    "sectors": [
+      10,
+      37,
+      64,
+      99,
+      100,
+      101
+    ],
+    "n_points": 46634,
+    "coarse_period_days": 6.428571428571425,
+    "coarse_combined_snr": 16.445627628402768,
+    "per_sector": [
+      {
+        "sector": 10,
+        "period_days": 6.4020089911715585,
+        "depth_ppm": 999.9238775266518,
+        "snr": 4.700833885110764
+      },
+      {
+        "sector": 37,
+        "period_days": 6.4527721059418495,
+        "depth_ppm": 999.5122268375088,
+        "snr": 3.9290732261776316
+      },
+      {
+        "sector": 64,
+        "period_days": 6.396428571428568,
+        "depth_ppm": 1231.7323733121584,
+        "snr": 2.188086176759107
+      },
+      {
+        "sector": 99,
+        "period_days": 6.396428571428568,
+        "depth_ppm": 911.142079637573,
+        "snr": 4.015412988583354
+      },
+      {
+        "sector": 100,
+        "period_days": 6.438765539055717,
+        "depth_ppm": 1590.2127785651749,
+        "snr": 6.905670671637461
+      },
+      {
+        "sector": 101,
+        "period_days": 6.45697449985025,
+        "depth_ppm": 3262.2745497179644,
+        "snr": 13.16956413862638
+      }
+    ],
+    "best_sector": 101,
+    "best": {
+      "period_days": 6.434738259255353,
+      "depth": 0.003262274549717964,
+      "depth_ppm": 3262.2745497179644,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 13.16956413862638,
+      "t0": 4106.756856979638
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 6592.472459813647,
+        "n_in_transit": 83
+      },
+      "even": {
+        "depth_ppm": 203.75066656563857,
+        "n_in_transit": 138
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 2.051470465896687,
+    "odd_even_ratio": 32.35558720339142,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 316.05714297294617,
+    "target_sectors": "10;37;64;99;100;101",
+    "priority_score": 14.43
+  },
+  {
+    "tic": 331903323,
+    "tmag": 10.0214,
+    "status": "ok",
+    "sectors": [
+      11,
+      38,
+      65,
+      101,
+      102
+    ],
+    "n_points": 51632,
+    "coarse_period_days": 1.666666666666665,
+    "coarse_combined_snr": 1265.864467110071,
+    "per_sector": [
+      {
+        "sector": 11,
+        "period_days": 1.6691046959260019,
+        "depth_ppm": 24210.51579591094,
+        "snr": 778.9324574138761
+      },
+      {
+        "sector": 38,
+        "period_days": 1.6595711435224343,
+        "depth_ppm": 22575.582669461503,
+        "snr": 839.8672890814846
+      },
+      {
+        "sector": 65,
+        "period_days": 1.6584820160300042,
+        "depth_ppm": 1926.39422524388,
+        "snr": 43.14107019602802
+      },
+      {
+        "sector": 101,
+        "period_days": 1.6644169392466595,
+        "depth_ppm": 590.6122373772549,
+        "snr": 8.229510262188914
+      },
+      {
+        "sector": 102,
+        "period_days": 1.6608444376978433,
+        "depth_ppm": 359.4392253832674,
+        "snr": 5.674819037097789
+      }
+    ],
+    "best_sector": 38,
+    "best": {
+      "period_days": 1.6640024070752901,
+      "depth": 0.022575582669461504,
+      "depth_ppm": 22575.582669461503,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 839.8672890814846,
+      "t0": 2335.472994592621
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 20832.209275545298,
+        "n_in_transit": 165
+      },
+      "even": {
+        "depth_ppm": 24201.317432651525,
+        "n_in_transit": 184
+      }
+    },
+    "flags": [
+      "single_sector_dominant"
+    ],
+    "per_sector_depth_ratio": 67.35635424902623,
+    "odd_even_ratio": 1.1617259174263954,
+    "max_single_sector_vs_median_depth": 12.567788814278606,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: single_sector_dominant",
+    "elapsed_s": 271.7554659843445,
+    "target_sectors": "11;38;65;101;102",
+    "priority_score": 28.19
+  },
+  {
+    "tic": 134827274,
+    "tmag": 11.3638,
+    "status": "ok",
+    "sectors": [
+      7,
+      8,
+      34,
+      35,
+      61,
+      62,
+      88,
+      89
+    ],
+    "n_points": 52932,
+    "coarse_period_days": 6.92307692307692,
+    "coarse_combined_snr": 12.64408524739738,
+    "per_sector": [
+      {
+        "sector": 7,
+        "period_days": 6.920446334511412,
+        "depth_ppm": 2068.0174401541262,
+        "snr": 4.379321848428937
+      },
+      {
+        "sector": 8,
+        "period_days": 6.935761429429579,
+        "depth_ppm": 2545.5204739801666,
+        "snr": 8.08546866018535
+      },
+      {
+        "sector": 34,
+        "period_days": 6.909271956488157,
+        "depth_ppm": 1677.188748718367,
+        "snr": 4.7280932403148395
+      },
+      {
+        "sector": 35,
+        "period_days": 6.925159111196572,
+        "depth_ppm": 2345.859928741404,
+        "snr": 4.908175049492948
+      },
+      {
+        "sector": 61,
+        "period_days": 6.897282318924193,
+        "depth_ppm": 1105.961888257827,
+        "snr": 3.0629936169311853
+      },
+      {
+        "sector": 62,
+        "period_days": 6.937657655952128,
+        "depth_ppm": 2790.174591565745,
+        "snr": 5.690603181138253
+      },
+      {
+        "sector": 88,
+        "period_days": 6.905740990229391,
+        "depth_ppm": 726.5996535931894,
+        "snr": 2.406764306811603
+      },
+      {
+        "sector": 89,
+        "period_days": 6.94382833032635,
+        "depth_ppm": 1431.3556544504388,
+        "snr": 2.305233255166299
+      }
+    ],
+    "best_sector": 8,
+    "best": {
+      "period_days": 6.924372134792741,
+      "depth": 0.0025455204739801666,
+      "depth_ppm": 2545.5204739801666,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 8.08546866018535,
+      "t0": 1517.5397350417231
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 1199.0123089210547,
+        "n_in_transit": 7
+      },
+      "even": {
+        "depth_ppm": 2943.791304130916,
+        "n_in_transit": 4
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.0961116282844263,
+    "odd_even_ratio": 2.4551802197759933,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "multi-sector signal but depths or odd/even only loosely consistent",
+    "elapsed_s": 273.27945494651794,
+    "target_sectors": "7;8;34;35;61;62;88;89",
+    "priority_score": 20.76
+  },
+  {
+    "tic": 303220808,
+    "tmag": 10.8212,
+    "status": "ok",
+    "sectors": [
+      9,
+      10,
+      11,
+      12,
+      36,
+      37,
+      38,
+      63,
+      64,
+      65,
+      90
+    ],
+    "n_points": 60296,
+    "coarse_period_days": 6.92307692307692,
+    "coarse_combined_snr": 101.72148174983857,
+    "per_sector": [
+      {
+        "sector": 9,
+        "period_days": 6.888461538461535,
+        "depth_ppm": 732.3705269176329,
+        "snr": 3.484403050957675
+      },
+      {
+        "sector": 10,
+        "period_days": 6.954885700142525,
+        "depth_ppm": 583.6176196174426,
+        "snr": 4.060990923626805
+      },
+      {
+        "sector": 11,
+        "period_days": 6.95902545037248,
+        "depth_ppm": 488.7040108222451,
+        "snr": 4.53807182762235
+      },
+      {
+        "sector": 12,
+        "period_days": 6.944586915838892,
+        "depth_ppm": 717.9004365971215,
+        "snr": 4.381159389547989
+      },
+      {
+        "sector": 36,
+        "period_days": 6.958403858788053,
+        "depth_ppm": 928.5614463629216,
+        "snr": 4.134605962873293
+      },
+      {
+        "sector": 37,
+        "period_days": 6.916447695868845,
+        "depth_ppm": 822.4231724469669,
+        "snr": 3.901407522952801
+      },
+      {
+        "sector": 38,
+        "period_days": 6.915242490565817,
+        "depth_ppm": 675.8250677896218,
+        "snr": 3.56480030581354
+      },
+      {
+        "sector": 63,
+        "period_days": 6.888461538461535,
+        "depth_ppm": 607.9383643782005,
+        "snr": 1.9990033872603061
+      },
+      {
+        "sector": 64,
+        "period_days": 6.954618741331228,
+        "depth_ppm": 518.3084089313608,
+        "snr": 2.8105071469954366
+      },
+      {
+        "sector": 65,
+        "period_days": 6.919872312551099,
+        "depth_ppm": 5314.538067571491,
+        "snr": 98.44850644466617
+      },
+      {
+        "sector": 90,
+        "period_days": 6.935071175892857,
+        "depth_ppm": 451.837418997433,
+        "snr": 2.646811323823807
+      }
+    ],
+    "best_sector": 65,
+    "best": {
+      "period_days": 6.923777959241517,
+      "depth": 0.0053145380675714915,
+      "depth_ppm": 5314.538067571491,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 98.44850644466617,
+      "t0": 3069.1906922793087
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 4469.847662738169,
+        "n_in_transit": 11
+      },
+      "even": {
+        "depth_ppm": 3978.87654167417,
+        "n_in_transit": 17
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.1233944094323207,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 245.1773498058319,
+    "target_sectors": "9;10;11;12;36;37;38;63;64;65;90",
+    "priority_score": 76.29
+  },
+  {
+    "tic": 174905902,
+    "tmag": 11.6219,
+    "status": "ok",
+    "sectors": [
+      19,
+      73
+    ],
+    "n_points": 11011,
+    "coarse_period_days": 4.909090909090906,
+    "coarse_combined_snr": 6.912095019499472,
+    "per_sector": [
+      {
+        "sector": 19,
+        "period_days": 4.909017612044017,
+        "depth_ppm": 1142.5497949631877,
+        "snr": 3.936109512438699
+      },
+      {
+        "sector": 73,
+        "period_days": 4.924593104748939,
+        "depth_ppm": 1582.6659149625095,
+        "snr": 6.030727309349994
+      }
+    ],
+    "best_sector": 73,
+    "best": {
+      "period_days": 4.918442021301607,
+      "depth": 0.0015826659149625094,
+      "depth_ppm": 1582.6659149625095,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 6.030727309349994,
+      "t0": 3287.7322077004815
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 2024.8658850644529,
+        "n_in_transit": 205
+      },
+      "even": {
+        "depth_ppm": 754.0367219012189,
+        "n_in_transit": 207
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 2.685367736413395,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 2.69)",
+    "elapsed_s": 273.57495880126953,
+    "target_sectors": "19;73",
+    "priority_score": 6.22
+  },
+  {
+    "tic": 259863832,
+    "tmag": 11.0626,
+    "status": "ok",
+    "sectors": [
+      1,
+      2,
+      27,
+      28,
+      29,
+      67,
+      68,
+      69,
+      94,
+      95,
+      96
+    ],
+    "n_points": 78538,
+    "coarse_period_days": 0.5094339622641503,
+    "coarse_combined_snr": 111.23371380695748,
+    "per_sector": [
+      {
+        "sector": 1,
+        "period_days": 0.5114717856723355,
+        "depth_ppm": 168.66020878608373,
+        "snr": 3.40679072310967
+      },
+      {
+        "sector": 2,
+        "period_days": 0.5117986632724119,
+        "depth_ppm": 136.05931545537334,
+        "snr": 2.6294544027832107
+      },
+      {
+        "sector": 27,
+        "period_days": 0.5074248212590613,
+        "depth_ppm": 165.8292867786344,
+        "snr": 3.2118060708431155
+      },
+      {
+        "sector": 28,
+        "period_days": 0.5119743738361386,
+        "depth_ppm": 103.26099650009257,
+        "snr": 2.9763199513966354
+      },
+      {
+        "sector": 29,
+        "period_days": 0.5091928605922093,
+        "depth_ppm": 166.31097107510007,
+        "snr": 3.1886161254145815
+      },
+      {
+        "sector": 67,
+        "period_days": 0.5096970510256558,
+        "depth_ppm": 191.35619100800804,
+        "snr": 2.0248211688728275
+      },
+      {
+        "sector": 68,
+        "period_days": 0.5110422347563998,
+        "depth_ppm": 189.16456555577946,
+        "snr": 1.9939835208929801
+      },
+      {
+        "sector": 69,
+        "period_days": 0.5078873743367998,
+        "depth_ppm": 98.94942512808353,
+        "snr": 1.8802975999622065
+      },
+      {
+        "sector": 94,
+        "period_days": 0.5120172644529588,
+        "depth_ppm": 252.0902340132476,
+        "snr": 3.5801598716640206
+      },
+      {
+        "sector": 95,
+        "period_days": 0.510282638661684,
+        "depth_ppm": 673.4392207507448,
+        "snr": 88.86699657875019
+      },
+      {
+        "sector": 96,
+        "period_days": 0.5094281455810209,
+        "depth_ppm": 758.4108701864574,
+        "snr": 72.22956857952431
+      }
+    ],
+    "best_sector": 95,
+    "best": {
+      "period_days": 0.5099639887018889,
+      "depth": 0.0006734392207507448,
+      "depth_ppm": 673.4392207507448,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 88.86699657875019,
+      "t0": 3883.0510700542477
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 87.5632913260871,
+        "n_in_transit": 1605
+      },
+      "even": {
+        "depth_ppm": -18.16936127929658,
+        "n_in_transit": 1588
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 1.126175676761129,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 173.96100401878357,
+    "target_sectors": "1;2;27;28;29;67;68;69;94;95;96",
+    "priority_score": 118.53
+  },
+  {
+    "tic": 140346460,
+    "tmag": 11.5031,
+    "status": "ok",
+    "sectors": [
+      6,
+      33,
+      87
+    ],
+    "n_points": 15810,
+    "coarse_period_days": 10.0,
+    "coarse_combined_snr": 8.79261350093365,
+    "per_sector": [
+      {
+        "sector": 6,
+        "period_days": 9.975193267300552,
+        "depth_ppm": 3073.9471023139445,
+        "snr": 3.5641319186925884
+      },
+      {
+        "sector": 33,
+        "period_days": 9.973805460329213,
+        "depth_ppm": 1259.1005070781125,
+        "snr": 3.5197095286122297
+      },
+      {
+        "sector": 87,
+        "period_days": 10.010616501649165,
+        "depth_ppm": 4280.081027415334,
+        "snr": 7.726649947444161
+      }
+    ],
+    "best_sector": 87,
+    "best": {
+      "period_days": 9.993343796356761,
+      "depth": 0.004280081027415334,
+      "depth_ppm": 4280.081027415334,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 7.726649947444161,
+      "t0": 3669.5842553330294
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 1060.209035682047,
+        "n_in_transit": 35
+      },
+      "even": {
+        "depth_ppm": 6561.699321441683,
+        "n_in_transit": 19
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 6.189061874218467,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 6.19)",
+    "elapsed_s": 174.77148389816284,
+    "target_sectors": "6;33;87",
+    "priority_score": 7.91
+  },
+  {
+    "tic": 224305620,
+    "tmag": 11.3867,
+    "status": "ok",
+    "sectors": [
+      15,
+      22,
+      48,
+      49,
+      75,
+      76
+    ],
+    "n_points": 28940,
+    "coarse_period_days": 0.7871720116618065,
+    "coarse_combined_snr": 7.7370947497823765,
+    "per_sector": [
+      {
+        "sector": 15,
+        "period_days": 0.7890265162339124,
+        "depth_ppm": 298.12115067014867,
+        "snr": 2.6847130704663162
+      },
+      {
+        "sector": 22,
+        "period_days": 0.7832728830519354,
+        "depth_ppm": 206.38052328108932,
+        "snr": 2.9956783029001604
+      },
+      {
+        "sector": 48,
+        "period_days": 0.785896959786091,
+        "depth_ppm": 366.71597900799617,
+        "snr": 4.458552188170723
+      },
+      {
+        "sector": 49,
+        "period_days": 0.7863319675692213,
+        "depth_ppm": 359.7421051791369,
+        "snr": 5.2567026529488
+      },
+      {
+        "sector": 75,
+        "period_days": 0.7849354796711119,
+        "depth_ppm": 313.9757114411252,
+        "snr": 1.890337496390871
+      },
+      {
+        "sector": 76,
+        "period_days": 0.7861942086373531,
+        "depth_ppm": 308.9133021406405,
+        "snr": 1.7119779237801356
+      }
+    ],
+    "best_sector": 49,
+    "best": {
+      "period_days": 0.7859769230746412,
+      "depth": 0.0003597421051791369,
+      "depth_ppm": 359.7421051791369,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 5.2567026529488,
+      "t0": 2641.915082202958
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 398.75130196453944,
+        "n_in_transit": 114
+      },
+      "even": {
+        "depth_ppm": 250.3548632509789,
+        "n_in_transit": 127
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.5927443820605722,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 136.86156105995178,
+    "target_sectors": "15;22;48;49;75;76",
+    "priority_score": 4.64
+  },
+  {
+    "tic": 219396413,
+    "tmag": 10.0776,
+    "status": "ok",
+    "sectors": [
+      4,
+      5,
+      6,
+      31,
+      32,
+      33,
+      87,
+      98
+    ],
+    "n_points": 77542,
+    "coarse_period_days": 6.7499999999999964,
+    "coarse_combined_snr": 9.90688496379491,
+    "per_sector": [
+      {
+        "sector": 4,
+        "period_days": 6.783290935420117,
+        "depth_ppm": 325.27688518358445,
+        "snr": 1.5315313931465753
+      },
+      {
+        "sector": 5,
+        "period_days": 6.772424346542414,
+        "depth_ppm": 304.68514625131746,
+        "snr": 4.47121558570864
+      },
+      {
+        "sector": 6,
+        "period_days": 6.7738421203409755,
+        "depth_ppm": 301.43203061972486,
+        "snr": 1.4494827423695593
+      },
+      {
+        "sector": 31,
+        "period_days": 6.744296995522705,
+        "depth_ppm": 423.18997647708494,
+        "snr": 4.420028663471556
+      },
+      {
+        "sector": 32,
+        "period_days": 6.746026032230981,
+        "depth_ppm": 281.226604042127,
+        "snr": 3.6224156764006503
+      },
+      {
+        "sector": 33,
+        "period_days": 6.7570955149051,
+        "depth_ppm": 293.4443318767265,
+        "snr": 4.4560009002496015
+      },
+      {
+        "sector": 87,
+        "period_days": 6.743813818966882,
+        "depth_ppm": 766.0836912921069,
+        "snr": 4.857495614443012
+      },
+      {
+        "sector": 98,
+        "period_days": 6.783216464401203,
+        "depth_ppm": 236.91969576468296,
+        "snr": 3.856760636749771
+      }
+    ],
+    "best_sector": 87,
+    "best": {
+      "period_days": 6.759624385977152,
+      "depth": 0.0007660836912921069,
+      "depth_ppm": 766.0836912921069,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 4.857495614443012,
+      "t0": 3669.572351957142
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 988.0326494172698,
+        "n_in_transit": 65
+      },
+      "even": {
+        "depth_ppm": 228.71533588109116,
+        "n_in_transit": 34
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 4.319923041500579,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 4.32)",
+    "elapsed_s": 143.87898802757263,
+    "target_sectors": "4;5;6;31;32;33;87;98",
+    "priority_score": 5.94
+  },
+  {
+    "tic": 392796590,
+    "tmag": 10.2617,
+    "status": "ok",
+    "sectors": [
+      45,
+      46,
+      1751
+    ],
+    "n_points": 36160,
+    "coarse_period_days": 2.967032967032964,
+    "coarse_combined_snr": 2.9759529258034054,
+    "per_sector": [
+      {
+        "sector": 45,
+        "period_days": 2.965825774177914,
+        "depth_ppm": 331.8732241245409,
+        "snr": 1.7416380870300623
+      },
+      {
+        "sector": 46,
+        "period_days": 2.967416855750395,
+        "depth_ppm": 267.39126041174296,
+        "snr": 1.3790342087456766
+      },
+      {
+        "sector": 1751,
+        "period_days": 2.9521978021977993,
+        "depth_ppm": 578.9085994243123,
+        "snr": 1.5494040746512951
+      }
+    ],
+    "best_sector": 45,
+    "best": {
+      "period_days": 2.961774217437282,
+      "depth": 0.0003318732241245409,
+      "depth_ppm": 331.8732241245409,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 1.7416380870300623,
+      "t0": 2529.368017284176
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 282.8982240288269,
+        "n_in_transit": 86
+      },
+      "even": {
+        "depth_ppm": 310.53036701078616,
+        "n_in_transit": 116
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.0976752083786272,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 148.03172302246094,
+    "target_sectors": "45;46;1751",
+    "priority_score": 1.79
+  },
+  {
+    "tic": 459144476,
+    "tmag": 11.3294,
+    "status": "ok",
+    "sectors": [
+      19,
+      59,
+      73,
+      86
+    ],
+    "n_points": 33758,
+    "coarse_period_days": 6.2790697674418565,
+    "coarse_combined_snr": 17.218454468911837,
+    "per_sector": [
+      {
+        "sector": 19,
+        "period_days": 6.257738911516878,
+        "depth_ppm": 468.5871364306952,
+        "snr": 3.3173943175191285
+      },
+      {
+        "sector": 59,
+        "period_days": 6.279155644251026,
+        "depth_ppm": 741.3685075252376,
+        "snr": 2.3102125345984525
+      },
+      {
+        "sector": 73,
+        "period_days": 6.293522105018159,
+        "depth_ppm": 1041.4387431902828,
+        "snr": 4.528804587431138
+      },
+      {
+        "sector": 86,
+        "period_days": 6.2676540749566,
+        "depth_ppm": 6572.60593249761,
+        "snr": 16.74127625154842
+      }
+    ],
+    "best_sector": 86,
+    "best": {
+      "period_days": 6.271774496651681,
+      "depth": 0.00657260593249761,
+      "depth_ppm": 6572.60593249761,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 16.74127625154842,
+      "t0": 3638.2190243975633
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 6646.910792963756,
+        "n_in_transit": 126
+      },
+      "even": {
+        "depth_ppm": 5035.288436308738,
+        "n_in_transit": 127
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.3200655487844235,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 92.88531494140625,
+    "target_sectors": "19;59;73;86",
+    "priority_score": 12.91
+  },
+  {
+    "tic": 121025581,
+    "tmag": 11.2712,
+    "status": "ok",
+    "sectors": [
+      4,
+      31
+    ],
+    "n_points": 4469,
+    "coarse_period_days": 1.0546874999999987,
+    "coarse_combined_snr": 5.625978562043803,
+    "per_sector": [
+      {
+        "sector": 4,
+        "period_days": 1.055488132503978,
+        "depth_ppm": 460.8282610817212,
+        "snr": 4.946252255169359
+      },
+      {
+        "sector": 31,
+        "period_days": 1.0550355419457842,
+        "depth_ppm": 349.5793466186237,
+        "snr": 4.297197016334921
+      }
+    ],
+    "best_sector": 4,
+    "best": {
+      "period_days": 1.0552777271954006,
+      "depth": 0.0004608282610817212,
+      "depth_ppm": 460.8282610817212,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 4.946252255169359,
+      "t0": 1411.4321058104676
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 423.5242992454147,
+        "n_in_transit": 15
+      },
+      "even": {
+        "depth_ppm": 434.48955182900926,
+        "n_in_transit": 16
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.0258904922412508,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 71.41352701187134,
+    "target_sectors": "4;31",
+    "priority_score": 3.38
+  },
+  {
+    "tic": 261462074,
+    "tmag": 10.8576,
+    "status": "ok",
+    "sectors": [
+      27,
+      28,
+      67,
+      68,
+      94,
+      95,
+      101,
+      102,
+      103,
+      104
+    ],
+    "n_points": 121258,
+    "coarse_period_days": 5.744680851063826,
+    "coarse_combined_snr": 155.42751080120854,
+    "per_sector": [
+      {
+        "sector": 27,
+        "period_days": 5.740284015716277,
+        "depth_ppm": 661.0695844839486,
+        "snr": 1.7746832894470865
+      },
+      {
+        "sector": 28,
+        "period_days": 5.73208930400234,
+        "depth_ppm": 558.031585869751,
+        "snr": 1.536534757393874
+      },
+      {
+        "sector": 67,
+        "period_days": 5.718351725441828,
+        "depth_ppm": 531.1069929018631,
+        "snr": 1.9803173674550758
+      },
+      {
+        "sector": 68,
+        "period_days": 5.751841123237676,
+        "depth_ppm": 636.2649183340443,
+        "snr": 2.0416251004785764
+      },
+      {
+        "sector": 94,
+        "period_days": 5.722251389502456,
+        "depth_ppm": 3005.1372597608015,
+        "snr": 44.79639095571669
+      },
+      {
+        "sector": 95,
+        "period_days": 5.768479569788219,
+        "depth_ppm": 1043.9579054266073,
+        "snr": 6.3275621941409845
+      },
+      {
+        "sector": 101,
+        "period_days": 5.757804549369748,
+        "depth_ppm": 1160.3028752979435,
+        "snr": 5.591556725840489
+      },
+      {
+        "sector": 102,
+        "period_days": 5.715957446808507,
+        "depth_ppm": 3622.613561377701,
+        "snr": 126.6193431597404
+      },
+      {
+        "sector": 103,
+        "period_days": 5.771701975506173,
+        "depth_ppm": 3704.027027808685,
+        "snr": 69.66195081770765
+      },
+      {
+        "sector": 104,
+        "period_days": 5.768979119390956,
+        "depth_ppm": 787.5857386330096,
+        "snr": 48.419355357244655
+      }
+    ],
+    "best_sector": 102,
+    "best": {
+      "period_days": 5.740070156612263,
+      "depth": 0.003622613561377701,
+      "depth_ppm": 3622.613561377701,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 126.6193431597404,
+      "t0": 4128.788283697049
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 408.60832890421415,
+        "n_in_transit": 30
+      },
+      "even": {
+        "depth_ppm": 1857.3896509158637,
+        "n_in_transit": 34
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 4.703014346396953,
+    "odd_even_ratio": 4.545648043682616,
+    "max_single_sector_vs_median_depth": 1.2325650070651057,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 92.14168810844421,
+    "target_sectors": "27;28;67;68;94;95;101;102;103;104",
+    "priority_score": 59.49
+  },
+  {
+    "tic": 312885439,
+    "tmag": 11.2525,
+    "status": "ok",
+    "sectors": [
+      15,
+      16,
+      22,
+      23,
+      49,
+      76
+    ],
+    "n_points": 30241,
+    "coarse_period_days": 5.399999999999996,
+    "coarse_combined_snr": 38.7473827830286,
+    "per_sector": [
+      {
+        "sector": 15,
+        "period_days": 5.4131396293690806,
+        "depth_ppm": 440.3934987831168,
+        "snr": 3.9112747050559213
+      },
+      {
+        "sector": 16,
+        "period_days": 5.384910677878944,
+        "depth_ppm": 663.0498095913888,
+        "snr": 5.628693309431182
+      },
+      {
+        "sector": 22,
+        "period_days": 5.403628251342983,
+        "depth_ppm": 536.2290572005949,
+        "snr": 3.5134369530585903
+      },
+      {
+        "sector": 23,
+        "period_days": 5.425619295607364,
+        "depth_ppm": 7363.309480274368,
+        "snr": 36.61973406199508
+      },
+      {
+        "sector": 49,
+        "period_days": 5.398390557190213,
+        "depth_ppm": 723.5737806072786,
+        "snr": 1.6816885091134899
+      },
+      {
+        "sector": 76,
+        "period_days": 5.380887134241713,
+        "depth_ppm": 852.4211992680988,
+        "snr": 4.473764551878858
+      }
+    ],
+    "best_sector": 23,
+    "best": {
+      "period_days": 5.414851994005527,
+      "depth": 0.007363309480274368,
+      "depth_ppm": 7363.309480274368,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 36.61973406199508,
+      "t0": 1936.3166158442411
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 2109.9305197810336,
+        "n_in_transit": 8
+      },
+      "even": {
+        "depth_ppm": 10658.093036969962,
+        "n_in_transit": 16
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 11.105213173671045,
+    "odd_even_ratio": 5.051395264937941,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 5.05)",
+    "elapsed_s": 75.31036591529846,
+    "target_sectors": "15;16;22;23;49;76",
+    "priority_score": 5.23
+  },
+  {
+    "tic": 114031489,
+    "tmag": 11.7772,
+    "status": "ok",
+    "sectors": [
+      42,
+      43,
+      44,
+      70,
+      71
+    ],
+    "n_points": 31142,
+    "coarse_period_days": 7.105263157894734,
+    "coarse_combined_snr": 15.31132238357206,
+    "per_sector": [
+      {
+        "sector": 42,
+        "period_days": 7.08682542573051,
+        "depth_ppm": 4287.921871117824,
+        "snr": 12.585382176847386
+      },
+      {
+        "sector": 43,
+        "period_days": 7.120837481627213,
+        "depth_ppm": 1136.086810389673,
+        "snr": 3.631578672621849
+      },
+      {
+        "sector": 44,
+        "period_days": 7.141942799738278,
+        "depth_ppm": 1049.756348194016,
+        "snr": 3.91538995596631
+      },
+      {
+        "sector": 70,
+        "period_days": 7.101113720410989,
+        "depth_ppm": 867.1852123397972,
+        "snr": 1.9798255772596158
+      },
+      {
+        "sector": 71,
+        "period_days": 7.1308012105319944,
+        "depth_ppm": 2577.0769650267603,
+        "snr": 7.039663392232794
+      }
+    ],
+    "best_sector": 42,
+    "best": {
+      "period_days": 7.110055058175654,
+      "depth": 0.004287921871117824,
+      "depth_ppm": 4287.921871117824,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 12.585382176847386,
+      "t0": 2448.2986227998163
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 8954.939168029918,
+        "n_in_transit": 31
+      },
+      "even": {
+        "depth_ppm": 794.9073209251312,
+        "n_in_transit": 45
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.6638703187016761,
+    "odd_even_ratio": 11.265387715398012,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 11.27)",
+    "elapsed_s": 75.61439895629883,
+    "target_sectors": "42;43;44;70;71",
+    "priority_score": 16.56
+  },
+  {
+    "tic": 278804856,
+    "tmag": 10.5228,
+    "status": "ok",
+    "sectors": [
+      1,
+      28,
+      68,
+      95
+    ],
+    "n_points": 25785,
+    "coarse_period_days": 5.744680851063826,
+    "coarse_combined_snr": 7.819949864659112,
+    "per_sector": [
+      {
+        "sector": 1,
+        "period_days": 5.7228573254605015,
+        "depth_ppm": 419.8907113750134,
+        "snr": 2.9482085032194423
+      },
+      {
+        "sector": 28,
+        "period_days": 5.743824895280336,
+        "depth_ppm": 556.3684134171066,
+        "snr": 3.758241380776093
+      },
+      {
+        "sector": 68,
+        "period_days": 5.766078644246097,
+        "depth_ppm": 695.778350180017,
+        "snr": 2.727726513942804
+      },
+      {
+        "sector": 95,
+        "period_days": 5.769672188939883,
+        "depth_ppm": 789.1881688636092,
+        "snr": 5.799184644529522
+      }
+    ],
+    "best_sector": 95,
+    "best": {
+      "period_days": 5.753591525345242,
+      "depth": 0.0007891881688636092,
+      "depth_ppm": 789.1881688636092,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 5.799184644529522,
+      "t0": 3882.6783641433663
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 5.29013252370536,
+        "n_in_transit": 118
+      },
+      "even": {
+        "depth_ppm": 686.2934611115978,
+        "n_in_transit": 207
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 129.7308636477973,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 40.12237215042114,
+    "target_sectors": "1;28;68;95",
+    "priority_score": 4.69
+  },
+  {
+    "tic": 376669966,
+    "tmag": 10.738,
+    "status": "ok",
+    "sectors": [
+      27,
+      66,
+      67,
+      93,
+      94,
+      101,
+      102,
+      103,
+      104
+    ],
+    "n_points": 91237,
+    "coarse_period_days": 0.5222437137330747,
+    "coarse_combined_snr": 1181.3581691340607,
+    "per_sector": [
+      {
+        "sector": 27,
+        "period_days": 0.5248142848372623,
+        "depth_ppm": 150.71878075219715,
+        "snr": 3.806299735985385
+      },
+      {
+        "sector": 66,
+        "period_days": 0.5196324951644092,
+        "depth_ppm": 140.09956009846573,
+        "snr": 1.9894329537920001
+      },
+      {
+        "sector": 67,
+        "period_days": 0.5233676045661624,
+        "depth_ppm": 160.08623592217913,
+        "snr": 1.8605087866456622
+      },
+      {
+        "sector": 93,
+        "period_days": 0.5224848787584562,
+        "depth_ppm": 316.24719272366355,
+        "snr": 3.5818199115021243
+      },
+      {
+        "sector": 94,
+        "period_days": 0.5243344401055049,
+        "depth_ppm": 1267.9972796571667,
+        "snr": 58.29842353384848
+      },
+      {
+        "sector": 101,
+        "period_days": 0.5245418275152741,
+        "depth_ppm": 1832.2753648752048,
+        "snr": 97.8971763919766
+      },
+      {
+        "sector": 102,
+        "period_days": 0.5223031027765397,
+        "depth_ppm": 233.4277254006805,
+        "snr": 2.173717322355624
+      },
+      {
+        "sector": 103,
+        "period_days": 0.5213864618077536,
+        "depth_ppm": 609.4581236725074,
+        "snr": 29.819226209893966
+      },
+      {
+        "sector": 104,
+        "period_days": 0.5208169133608426,
+        "depth_ppm": 5038.894469723997,
+        "snr": 1144.3661001610838
+      }
+    ],
+    "best_sector": 104,
+    "best": {
+      "period_days": 0.5212734701629573,
+      "depth": 0.005038894469723997,
+      "depth_ppm": 5038.894469723997,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 1144.3661001610838,
+      "t0": 4179.524814338334
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": -13.164683890787288,
+        "n_in_transit": 1566
+      },
+      "even": {
+        "depth_ppm": 229.56808255991666,
+        "n_in_transit": 1645
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 8.267827228818183,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 2.750074888480091,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 52.36931109428406,
+    "target_sectors": "27;66;67;93;94;101;102;103;104",
+    "priority_score": 214.33
+  },
+  {
+    "tic": 410153804,
+    "tmag": 9.9342,
+    "status": "ok",
+    "sectors": [
+      1,
+      27,
+      28,
+      67,
+      94,
+      95,
+      101,
+      102,
+      103,
+      104
+    ],
+    "n_points": 135569,
+    "coarse_period_days": 0.678391959798994,
+    "coarse_combined_snr": 548.7335831763785,
+    "per_sector": [
+      {
+        "sector": 1,
+        "period_days": 0.679058538530593,
+        "depth_ppm": 94.82946281527373,
+        "snr": 1.4107663399332537
+      },
+      {
+        "sector": 27,
+        "period_days": 0.6758301774323351,
+        "depth_ppm": 92.1448854785429,
+        "snr": 1.2951808729139038
+      },
+      {
+        "sector": 28,
+        "period_days": 0.6752885493243398,
+        "depth_ppm": 124.85864776865898,
+        "snr": 1.731465686441916
+      },
+      {
+        "sector": 67,
+        "period_days": 0.6750962678232164,
+        "depth_ppm": 97.58327697278847,
+        "snr": 1.6750679177385872
+      },
+      {
+        "sector": 94,
+        "period_days": 0.6790640979862533,
+        "depth_ppm": 2483.9051299294892,
+        "snr": 235.3154174226616
+      },
+      {
+        "sector": 95,
+        "period_days": 0.6781311132768648,
+        "depth_ppm": 1938.044300990872,
+        "snr": 415.3698904189056
+      },
+      {
+        "sector": 101,
+        "period_days": 0.6766858609685018,
+        "depth_ppm": 104.93674386471776,
+        "snr": 1.7378070091359232
+      },
+      {
+        "sector": 102,
+        "period_days": 0.6772339064130725,
+        "depth_ppm": 1597.0897098688292,
+        "snr": 147.2071453452099
+      },
+      {
+        "sector": 103,
+        "period_days": 0.6764440913647601,
+        "depth_ppm": 335.29409659260267,
+        "snr": 3.5024707620743967
+      },
+      {
+        "sector": 104,
+        "period_days": 0.6812343372577753,
+        "depth_ppm": 1491.5165233527987,
+        "snr": 183.03188205005367
+      }
+    ],
+    "best_sector": 95,
+    "best": {
+      "period_days": 0.6787714202216286,
+      "depth": 0.001938044300990872,
+      "depth_ppm": 1938.044300990872,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 415.3698904189056,
+      "t0": 3883.0191557844446
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 19.676998997519846,
+        "n_in_transit": 1212
+      },
+      "even": {
+        "depth_ppm": 57.90896905077947,
+        "n_in_transit": 1208
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 1.665355422510431,
+    "odd_even_ratio": 2.9429776897421456,
+    "max_single_sector_vs_median_depth": 1.2816554960376978,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 40.19336700439453,
+    "target_sectors": "1;27;28;67;94;95;101;102;103;104",
+    "priority_score": 593.1
+  },
+  {
+    "tic": 336261673,
+    "tmag": 10.9035,
+    "status": "ok",
+    "sectors": [
+      14,
+      26,
+      40,
+      41,
+      53,
+      54,
+      74,
+      80,
+      81
+    ],
+    "n_points": 50406,
+    "coarse_period_days": 9.642857142857142,
+    "coarse_combined_snr": 13.189568786819132,
+    "per_sector": [
+      {
+        "sector": 14,
+        "period_days": 9.620375033444141,
+        "depth_ppm": 1084.2168025828576,
+        "snr": 9.75477222069276
+      },
+      {
+        "sector": 26,
+        "period_days": 9.68520524063183,
+        "depth_ppm": 372.5727961579242,
+        "snr": 3.2801166705297278
+      },
+      {
+        "sector": 40,
+        "period_days": 9.603920854714586,
+        "depth_ppm": 631.4885657797814,
+        "snr": 3.902616544532319
+      },
+      {
+        "sector": 41,
+        "period_days": 9.615553053807096,
+        "depth_ppm": 842.1769823920763,
+        "snr": 4.285110833046748
+      },
+      {
+        "sector": 53,
+        "period_days": 9.66011136790391,
+        "depth_ppm": 544.9618761462353,
+        "snr": 4.254566712171265
+      },
+      {
+        "sector": 54,
+        "period_days": 9.610752601547178,
+        "depth_ppm": 476.2133963672629,
+        "snr": 4.978272869782242
+      },
+      {
+        "sector": 74,
+        "period_days": 9.672744845711797,
+        "depth_ppm": 662.8910883841334,
+        "snr": 2.053203435959614
+      },
+      {
+        "sector": 80,
+        "period_days": 9.668932190264131,
+        "depth_ppm": 864.1303754557567,
+        "snr": 2.2339073450866045
+      },
+      {
+        "sector": 81,
+        "period_days": 9.641646320196365,
+        "depth_ppm": 794.5036056399814,
+        "snr": 2.345359072506781
+      }
+    ],
+    "best_sector": 14,
+    "best": {
+      "period_days": 9.634256053576527,
+      "depth": 0.0010842168025828576,
+      "depth_ppm": 1084.2168025828576,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 9.75477222069276,
+      "t0": 1685.6480286866608
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 582.6386403762207,
+        "n_in_transit": 8
+      },
+      "even": {
+        "depth_ppm": 1286.20806345614,
+        "n_in_transit": 15
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 2.2075570934080364,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 76.6236789226532,
+    "target_sectors": "14;26;40;41;53;54;74;80;81",
+    "priority_score": 11.87
+  },
+  {
+    "tic": 219856884,
+    "tmag": 11.7709,
+    "status": "ok",
+    "sectors": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      40,
+      41,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      58,
+      59,
+      60,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      85,
+      86
+    ],
+    "n_points": 231422,
+    "coarse_period_days": 6.585365853658533,
+    "coarse_combined_snr": 22.006856405765912,
+    "per_sector": [
+      {
+        "sector": 15,
+        "period_days": 6.608014650851556,
+        "depth_ppm": 1078.8085348815896,
+        "snr": 3.2398047380494335
+      },
+      {
+        "sector": 16,
+        "period_days": 6.616438744065629,
+        "depth_ppm": 1783.2848025554977,
+        "snr": 3.4813301264557883
+      },
+      {
+        "sector": 17,
+        "period_days": 6.552439024390239,
+        "depth_ppm": 1566.9144770126975,
+        "snr": 2.3203089158419257
+      },
+      {
+        "sector": 18,
+        "period_days": 6.615964284235196,
+        "depth_ppm": 848.0585952716488,
+        "snr": 2.469186788154231
+      },
+      {
+        "sector": 19,
+        "period_days": 6.60811074653155,
+        "depth_ppm": 1229.0765724361643,
+        "snr": 2.749989803714667
+      },
+      {
+        "sector": 20,
+        "period_days": 6.557419585237826,
+        "depth_ppm": 537.5860211534138,
+        "snr": 3.5730812057502113
+      },
+      {
+        "sector": 21,
+        "period_days": 6.61134723944379,
+        "depth_ppm": 893.8562728121695,
+        "snr": 3.29231283331015
+      },
+      {
+        "sector": 22,
+        "period_days": 6.608932560616922,
+        "depth_ppm": 442.73444574767393,
+        "snr": 2.6277450424632676
+      },
+      {
+        "sector": 23,
+        "period_days": 6.592915247304671,
+        "depth_ppm": 1145.2886077265282,
+        "snr": 2.7390823600860346
+      },
+      {
+        "sector": 24,
+        "period_days": 6.559822549257412,
+        "depth_ppm": 511.85839908799346,
+        "snr": 2.7992586068462892
+      },
+      {
+        "sector": 25,
+        "period_days": 6.573509376816766,
+        "depth_ppm": 502.2596708441961,
+        "snr": 3.136605060579922
+      },
+      {
+        "sector": 26,
+        "period_days": 6.572034822627303,
+        "depth_ppm": 1152.5749179695601,
+        "snr": 3.434610712997324
+      },
+      {
+        "sector": 40,
+        "period_days": 6.609152070067072,
+        "depth_ppm": 938.5617049322885,
+        "snr": 4.156227337381158
+      },
+      {
+        "sector": 41,
+        "period_days": 6.613795700351775,
+        "depth_ppm": 658.8369359726655,
+        "snr": 3.7984626772623096
+      },
+      {
+        "sector": 47,
+        "period_days": 6.570395745361943,
+        "depth_ppm": 445.94997884474793,
+        "snr": 3.4868579660664
+      },
+      {
+        "sector": 48,
+        "period_days": 6.571925237817532,
+        "depth_ppm": 1314.0729075182753,
+        "snr": 3.685258563504173
+      },
+      {
+        "sector": 49,
+        "period_days": 6.5555724793401415,
+        "depth_ppm": 1505.417394815223,
+        "snr": 3.895080709632373
+      },
+      {
+        "sector": 50,
+        "period_days": 6.615514082413536,
+        "depth_ppm": 630.0000863106791,
+        "snr": 3.2063853890924907
+      },
+      {
+        "sector": 51,
+        "period_days": 6.604051568554723,
+        "depth_ppm": 1050.673231945864,
+        "snr": 4.011233037458419
+      },
+      {
+        "sector": 52,
+        "period_days": 6.569758865642214,
+        "depth_ppm": 899.5999856258758,
+        "snr": 3.573096108280304
+      },
+      {
+        "sector": 53,
+        "period_days": 6.602471567013885,
+        "depth_ppm": 837.2712011632817,
+        "snr": 3.9386208038022725
+      },
+      {
+        "sector": 54,
+        "period_days": 6.615615421540378,
+        "depth_ppm": 2629.737260359305,
+        "snr": 15.123613755273151
+      },
+      {
+        "sector": 55,
+        "period_days": 6.613567503069951,
+        "depth_ppm": 980.3366072956561,
+        "snr": 4.116659841666384
+      },
+      {
+        "sector": 56,
+        "period_days": 6.581298482194661,
+        "depth_ppm": 815.1008842776833,
+        "snr": 2.0409889973332724
+      },
+      {
+        "sector": 58,
+        "period_days": 6.6189644560805005,
+        "depth_ppm": 562.2360160940385,
+        "snr": 1.8807834825770136
+      },
+      {
+        "sector": 59,
+        "period_days": 6.552439024390239,
+        "depth_ppm": 1306.0539313504692,
+        "snr": 2.178668766593884
+      },
+      {
+        "sector": 60,
+        "period_days": 6.60983208679928,
+        "depth_ppm": 1210.8168208334405,
+        "snr": 1.9981558486822457
+      },
+      {
+        "sector": 73,
+        "period_days": 6.573953631036729,
+        "depth_ppm": 969.2589274129241,
+        "snr": 1.933435908184118
+      },
+      {
+        "sector": 74,
+        "period_days": 6.586336489761943,
+        "depth_ppm": 938.6829195880119,
+        "snr": 2.301506835906669
+      },
+      {
+        "sector": 75,
+        "period_days": 6.586216153287537,
+        "depth_ppm": 799.093058935979,
+        "snr": 1.9190365555091242
+      },
+      {
+        "sector": 76,
+        "period_days": 6.611560914022498,
+        "depth_ppm": 1097.9336470127025,
+        "snr": 2.083842170980968
+      },
+      {
+        "sector": 77,
+        "period_days": 6.558991169911768,
+        "depth_ppm": 1077.4716105132575,
+        "snr": 2.0102464182642072
+      },
+      {
+        "sector": 78,
+        "period_days": 6.581788051529138,
+        "depth_ppm": 1312.1914062682022,
+        "snr": 2.0837294452713224
+      },
+      {
+        "sector": 79,
+        "period_days": 6.618453325168166,
+        "depth_ppm": 875.7621357303764,
+        "snr": 1.7522532460982871
+      },
+      {
+        "sector": 80,
+        "period_days": 6.591990140344968,
+        "depth_ppm": 972.0940947293149,
+        "snr": 2.240690121006665
+      },
+      {
+        "sector": 81,
+        "period_days": 6.576767945137517,
+        "depth_ppm": 711.3708800732345,
+        "snr": 2.2385099854191868
+      },
+      {
+        "sector": 82,
+        "period_days": 6.614720365705977,
+        "depth_ppm": 1287.1072794026222,
+        "snr": 2.212686616824744
+      },
+      {
+        "sector": 83,
+        "period_days": 6.552439024390239,
+        "depth_ppm": 777.1474111815301,
+        "snr": 1.816250689232409
+      },
+      {
+        "sector": 85,
+        "period_days": 6.6192122181576565,
+        "depth_ppm": 829.5196603330094,
+        "snr": 1.9119718221762492
+      },
+      {
+        "sector": 86,
+        "period_days": 6.606429176255984,
+        "depth_ppm": 899.4621283414969,
+        "snr": 1.7763604586906392
+      }
+    ],
+    "best_sector": 54,
+    "best": {
+      "period_days": 6.594062730969819,
+      "depth": 0.002629737260359305,
+      "depth_ppm": 2629.737260359305,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 15.123613755273151,
+      "t0": 2776.1930382438045
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 4311.348037629781,
+        "n_in_transit": 22
+      },
+      "even": {
+        "depth_ppm": 1206.7280751443254,
+        "n_in_transit": 46
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 3.5727585414088763,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 3.57)",
+    "elapsed_s": 127.34680581092834,
+    "target_sectors": "15;16;17;18;19;20;21;22;23;24;25;26;40;41;47;48;49;50;51;52;53;54;55;56;58;59;60;73;74;75;76;77;78;79;80;81;82;83;85;86",
+    "priority_score": 19.81
+  },
+  {
+    "tic": 148913690,
+    "tmag": 9.885,
+    "status": "ok",
+    "sectors": [
+      14,
+      15,
+      47,
+      48,
+      74,
+      75
+    ],
+    "n_points": 32890,
+    "coarse_period_days": 1.2735849056603756,
+    "coarse_combined_snr": 40.17028799877116,
+    "per_sector": [
+      {
+        "sector": 14,
+        "period_days": 1.2673105530218116,
+        "depth_ppm": 639.4915321351627,
+        "snr": 24.740464262265064
+      },
+      {
+        "sector": 15,
+        "period_days": 1.2714546783070417,
+        "depth_ppm": 352.38267631580413,
+        "snr": 13.68397522442719
+      },
+      {
+        "sector": 47,
+        "period_days": 1.278710045585705,
+        "depth_ppm": 454.6816211013697,
+        "snr": 21.83276798253955
+      },
+      {
+        "sector": 48,
+        "period_days": 1.2799675689929992,
+        "depth_ppm": 419.36288128950747,
+        "snr": 18.23144418161692
+      },
+      {
+        "sector": 74,
+        "period_days": 1.27986499204115,
+        "depth_ppm": 208.46874958100523,
+        "snr": 3.5133508583544093
+      },
+      {
+        "sector": 75,
+        "period_days": 1.2674684023258718,
+        "depth_ppm": 160.6901443340638,
+        "snr": 3.894674183879372
+      }
+    ],
+    "best_sector": 14,
+    "best": {
+      "period_days": 1.2740752988451123,
+      "depth": 0.0006394915321351627,
+      "depth_ppm": 639.4915321351627,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 24.740464262265064,
+      "t0": 1684.3667057386688
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 576.9088801327316,
+        "n_in_transit": 74
+      },
+      "even": {
+        "depth_ppm": 679.6869195245803,
+        "n_in_transit": 68
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.8147643885934184,
+    "odd_even_ratio": 1.178152985560219,
+    "max_single_sector_vs_median_depth": 1.4064600424933171,
+    "scattered_light_suspect": false,
+    "verdict": "pass",
+    "verdict_reason": "all candidate gates pass",
+    "elapsed_s": 115.07277512550354,
+    "target_sectors": "14;15;47;48;74;75",
+    "priority_score": 26.56
+  },
+  {
+    "tic": 375531638,
+    "tmag": 11.6156,
+    "status": "ok",
+    "sectors": [
+      14,
+      40,
+      41,
+      54,
+      81
+    ],
+    "n_points": 23446,
+    "coarse_period_days": 6.92307692307692,
+    "coarse_combined_snr": 11.809787068914211,
+    "per_sector": [
+      {
+        "sector": 14,
+        "period_days": 6.920289816186227,
+        "depth_ppm": 3379.05907232563,
+        "snr": 7.514372228516617
+      },
+      {
+        "sector": 40,
+        "period_days": 6.8956320556445005,
+        "depth_ppm": 1596.5056687141011,
+        "snr": 5.271146965345316
+      },
+      {
+        "sector": 41,
+        "period_days": 6.891149864779912,
+        "depth_ppm": 864.2009552166118,
+        "snr": 4.428455853502589
+      },
+      {
+        "sector": 54,
+        "period_days": 6.927324582522581,
+        "depth_ppm": 3024.691890247238,
+        "snr": 5.858246077676065
+      },
+      {
+        "sector": 81,
+        "period_days": 6.9126560597364595,
+        "depth_ppm": 2989.809369915268,
+        "snr": 4.251083524770312
+      }
+    ],
+    "best_sector": 14,
+    "best": {
+      "period_days": 6.9111306015446,
+      "depth": 0.00337905907232563,
+      "depth_ppm": 3379.05907232563,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 7.514372228516617,
+      "t0": 1684.3025163287255
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 4820.646133871675,
+        "n_in_transit": 7
+      },
+      "even": {
+        "depth_ppm": 1642.7782199635033,
+        "n_in_transit": 8
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 2.116534340305399,
+    "odd_even_ratio": 2.9344473132707916,
+    "max_single_sector_vs_median_depth": 1.1171581089700433,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 2.93)",
+    "elapsed_s": 87.30744099617004,
+    "target_sectors": "14;40;41;54;81",
+    "priority_score": 10.04
+  },
+  {
+    "tic": 354068400,
+    "tmag": 11.8555,
+    "status": "ok",
+    "sectors": [
+      15,
+      22,
+      49,
+      75,
+      76
+    ],
+    "n_points": 24977,
+    "coarse_period_days": 4.821428571428568,
+    "coarse_combined_snr": 7.562367386437049,
+    "per_sector": [
+      {
+        "sector": 15,
+        "period_days": 4.797321428571425,
+        "depth_ppm": 703.2165966851888,
+        "snr": 3.866340441784065
+      },
+      {
+        "sector": 22,
+        "period_days": 4.827582898426995,
+        "depth_ppm": 508.7098457888505,
+        "snr": 3.6723398043509863
+      },
+      {
+        "sector": 49,
+        "period_days": 4.825124338644923,
+        "depth_ppm": 1075.1428991244393,
+        "snr": 5.22983880098487
+      },
+      {
+        "sector": 75,
+        "period_days": 4.8117678208523795,
+        "depth_ppm": 1042.3601908237392,
+        "snr": 2.212523473942011
+      },
+      {
+        "sector": 76,
+        "period_days": 4.822580045376185,
+        "depth_ppm": 842.9633313350533,
+        "snr": 1.7870612956136227
+      }
+    ],
+    "best_sector": 49,
+    "best": {
+      "period_days": 4.817218539200449,
+      "depth": 0.0010751428991244392,
+      "depth_ppm": 1075.1428991244393,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 5.22983880098487,
+      "t0": 2644.5460339735696
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 1314.444609700649,
+        "n_in_transit": 23
+      },
+      "even": {
+        "depth_ppm": 712.8325881757825,
+        "n_in_transit": 23
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.8439737906265736,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 51.72067713737488,
+    "target_sectors": "15;22;49;75;76",
+    "priority_score": 6.81
+  },
+  {
+    "tic": 411304656,
+    "tmag": 11.2824,
+    "status": "ok",
+    "sectors": [
+      56,
+      83
+    ],
+    "n_points": 22226,
+    "coarse_period_days": 0.5601659751037337,
+    "coarse_combined_snr": 3.171721605869093,
+    "per_sector": [
+      {
+        "sector": 56,
+        "period_days": 0.5603718303447236,
+        "depth_ppm": 144.13528736217057,
+        "snr": 2.3449719221323977
+      },
+      {
+        "sector": 83,
+        "period_days": 0.5600571325855663,
+        "depth_ppm": 250.75726030948235,
+        "snr": 2.3718134154115558
+      }
+    ],
+    "best_sector": 83,
+    "best": {
+      "period_days": 0.5602135860504522,
+      "depth": 0.00025075726030948236,
+      "depth_ppm": 250.75726030948235,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 2.3718134154115558,
+      "t0": 3559.9996889797794
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 279.78853966326153,
+        "n_in_transit": 360
+      },
+      "even": {
+        "depth_ppm": 159.966051943905,
+        "n_in_transit": 363
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.7490494780816024,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 5.75620698928833,
+    "target_sectors": "56;83",
+    "priority_score": 1.9
+  },
+  {
+    "tic": 370498797,
+    "tmag": 10.1699,
+    "status": "ok",
+    "sectors": [
+      10,
+      11,
+      36,
+      37,
+      38,
+      63,
+      64,
+      65,
+      90
+    ],
+    "n_points": 58380,
+    "coarse_period_days": 0.8437499999999988,
+    "coarse_combined_snr": 11.131182100611381,
+    "per_sector": [
+      {
+        "sector": 10,
+        "period_days": 0.8426057955914267,
+        "depth_ppm": 179.20217806879623,
+        "snr": 5.664823750627397
+      },
+      {
+        "sector": 11,
+        "period_days": 0.846762169050819,
+        "depth_ppm": 165.97704448405096,
+        "snr": 3.5337786908159625
+      },
+      {
+        "sector": 36,
+        "period_days": 0.8449342409352593,
+        "depth_ppm": 118.10001014507205,
+        "snr": 3.722822463877936
+      },
+      {
+        "sector": 37,
+        "period_days": 0.8467663277022461,
+        "depth_ppm": 196.81767827043967,
+        "snr": 4.539871959223753
+      },
+      {
+        "sector": 38,
+        "period_days": 0.8433925605165884,
+        "depth_ppm": 156.82651215404422,
+        "snr": 3.8748244276586488
+      },
+      {
+        "sector": 63,
+        "period_days": 0.8432581626346568,
+        "depth_ppm": 143.91789549533746,
+        "snr": 2.0351959044645103
+      },
+      {
+        "sector": 64,
+        "period_days": 0.8402716249691004,
+        "depth_ppm": 122.42101344696115,
+        "snr": 1.748685058372773
+      },
+      {
+        "sector": 65,
+        "period_days": 0.8434355116257696,
+        "depth_ppm": 180.2162338011261,
+        "snr": 3.3330460390998824
+      },
+      {
+        "sector": 90,
+        "period_days": 0.842655417413282,
+        "depth_ppm": 393.6982490809098,
+        "snr": 6.464605131784662
+      }
+    ],
+    "best_sector": 90,
+    "best": {
+      "period_days": 0.8439124465202037,
+      "depth": 0.0003936982490809098,
+      "depth_ppm": 393.6982490809098,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 6.464605131784662,
+      "t0": 3747.6383572447635
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 349.849160839022,
+        "n_in_transit": 518
+      },
+      "even": {
+        "depth_ppm": 418.9438919415256,
+        "n_in_transit": 587
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 2.196950133774423,
+    "odd_even_ratio": 1.1974986332303839,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "multi-sector signal but depths or odd/even only loosely consistent",
+    "elapsed_s": 238.2509548664093,
+    "target_sectors": "10;11;36;37;38;63;64;65;90",
+    "priority_score": 6.08
+  },
+  {
+    "tic": 415929823,
+    "tmag": 11.7795,
+    "status": "ok",
+    "sectors": [
+      56,
+      83
+    ],
+    "n_points": 22224,
+    "coarse_period_days": 10.0,
+    "coarse_combined_snr": 4.1646951360436955,
+    "per_sector": [
+      {
+        "sector": 56,
+        "period_days": 10.047786140132876,
+        "depth_ppm": 2499.1861049917798,
+        "snr": 3.7653746873111937
+      },
+      {
+        "sector": 83,
+        "period_days": 10.007675969538987,
+        "depth_ppm": 840.793386478139,
+        "snr": 2.168527391855231
+      }
+    ],
+    "best_sector": 56,
+    "best": {
+      "period_days": 10.03312799403198,
+      "depth": 0.0024991861049917796,
+      "depth_ppm": 2499.1861049917798,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 3.7653746873111937,
+      "t0": 2825.299033594638
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": null,
+        "n_in_transit": 0
+      },
+      "even": {
+        "depth_ppm": 2455.8506022677175,
+        "n_in_transit": 34
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 496.093275308609,
+    "target_sectors": "56;83",
+    "priority_score": 3.75
+  },
+  {
+    "tic": 320351347,
+    "tmag": 11.6657,
+    "status": "ok",
+    "sectors": [
+      15,
+      16,
+      22,
+      23,
+      76
+    ],
+    "n_points": 13834,
+    "coarse_period_days": 2.2314049586776834,
+    "coarse_combined_snr": 6.918997839041408,
+    "per_sector": [
+      {
+        "sector": 15,
+        "period_days": 2.2342825558256765,
+        "depth_ppm": 587.2536680053869,
+        "snr": 3.0616549280152827
+      },
+      {
+        "sector": 16,
+        "period_days": 2.2228554598899146,
+        "depth_ppm": 551.9675404101291,
+        "snr": 3.719556636218059
+      },
+      {
+        "sector": 22,
+        "period_days": 2.232198066612187,
+        "depth_ppm": 705.7800109295388,
+        "snr": 3.901047025818083
+      },
+      {
+        "sector": 23,
+        "period_days": 2.242419642149148,
+        "depth_ppm": 405.09717417940027,
+        "snr": 2.486555245207507
+      },
+      {
+        "sector": 76,
+        "period_days": 2.2313301770563285,
+        "depth_ppm": 820.876718840467,
+        "snr": 2.3821698511047265
+      }
+    ],
+    "best_sector": 22,
+    "best": {
+      "period_days": 2.231875301420602,
+      "depth": 0.0007057800109295388,
+      "depth_ppm": 705.7800109295388,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 3.901047025818083,
+      "t0": 1900.1838691981995
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 428.0160368577146,
+        "n_in_transit": 12
+      },
+      "even": {
+        "depth_ppm": 786.6168365094906,
+        "n_in_transit": 10
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.8378209430759849,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 245.6317958831787,
+    "target_sectors": "15;16;22;23;76",
+    "priority_score": 4.15
+  },
+  {
+    "tic": 10474476,
+    "tmag": 11.4302,
+    "status": "ok",
+    "sectors": [
+      26,
+      40,
+      52,
+      53,
+      79,
+      80
+    ],
+    "n_points": 33853,
+    "coarse_period_days": 0.8206686930091175,
+    "coarse_combined_snr": 13.131835760977706,
+    "per_sector": [
+      {
+        "sector": 26,
+        "period_days": 0.8218879697250511,
+        "depth_ppm": 390.41236672729457,
+        "snr": 6.2267643808733935
+      },
+      {
+        "sector": 40,
+        "period_days": 0.8245690508037044,
+        "depth_ppm": 314.95921136397,
+        "snr": 7.01444236439516
+      },
+      {
+        "sector": 52,
+        "period_days": 0.8193003488914633,
+        "depth_ppm": 208.60832687757838,
+        "snr": 3.224091025724253
+      },
+      {
+        "sector": 53,
+        "period_days": 0.8244374492661339,
+        "depth_ppm": 411.64518970773065,
+        "snr": 7.351582639290696
+      },
+      {
+        "sector": 79,
+        "period_days": 0.8219262691654355,
+        "depth_ppm": 243.2382936357038,
+        "snr": 2.4968226192310525
+      },
+      {
+        "sector": 80,
+        "period_days": 0.8196663667580246,
+        "depth_ppm": 1216.1647030381869,
+        "snr": 4.326219136585011
+      }
+    ],
+    "best_sector": 53,
+    "best": {
+      "period_days": 0.8225306201423354,
+      "depth": 0.0004116451897077306,
+      "depth_ppm": 411.64518970773065,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 7.351582639290696,
+      "t0": 2744.4322068865713
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 447.8497768373169,
+        "n_in_transit": 243
+      },
+      "even": {
+        "depth_ppm": 318.4891531662348,
+        "n_in_transit": 274
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.3069793638517508,
+    "odd_even_ratio": 1.4061696368151118,
+    "max_single_sector_vs_median_depth": 1.0543856311684596,
+    "scattered_light_suspect": false,
+    "verdict": "pass",
+    "verdict_reason": "all candidate gates pass",
+    "elapsed_s": 217.97634387016296,
+    "target_sectors": "26;40;52;53;79;80",
+    "priority_score": 12.06
+  },
+  {
+    "tic": 347538446,
+    "tmag": 11.9269,
+    "status": "ok",
+    "sectors": [
+      25,
+      51,
+      52,
+      78,
+      79
+    ],
+    "n_points": 23781,
+    "coarse_period_days": 2.9032258064516103,
+    "coarse_combined_snr": 7.371662918093066,
+    "per_sector": [
+      {
+        "sector": 25,
+        "period_days": 2.917569568091684,
+        "depth_ppm": 869.4755899325095,
+        "snr": 2.2517120183783175
+      },
+      {
+        "sector": 51,
+        "period_days": 2.889662953120225,
+        "depth_ppm": 1308.1109452739315,
+        "snr": 4.2981686795751015
+      },
+      {
+        "sector": 52,
+        "period_days": 2.9010727218937067,
+        "depth_ppm": 1094.8896292647748,
+        "snr": 5.7396217472718245
+      },
+      {
+        "sector": 78,
+        "period_days": 2.8972452754361457,
+        "depth_ppm": 1021.1580815725526,
+        "snr": 2.0260224138700367
+      },
+      {
+        "sector": 79,
+        "period_days": 2.899638654527598,
+        "depth_ppm": 804.7002818241248,
+        "snr": 1.9600488066199995
+      }
+    ],
+    "best_sector": 52,
+    "best": {
+      "period_days": 2.8996927214872197,
+      "depth": 0.0010948896292647748,
+      "depth_ppm": 1094.8896292647748,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 5.7396217472718245,
+      "t0": 2720.5221455975948
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 926.1053390471341,
+        "n_in_transit": 24
+      },
+      "even": {
+        "depth_ppm": 1074.306375692169,
+        "n_in_transit": 43
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.1600261119296844,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 217.27839016914368,
+    "target_sectors": "25;51;52;78;79",
+    "priority_score": 6.63
+  },
+  {
+    "tic": 29847539,
+    "tmag": 11.5032,
+    "status": "ok",
+    "sectors": [
+      30,
+      97
+    ],
+    "n_points": 26507,
+    "coarse_period_days": 0.5103969754253301,
+    "coarse_combined_snr": 293.07781369342945,
+    "per_sector": [
+      {
+        "sector": 30,
+        "period_days": 0.5094963924428438,
+        "depth_ppm": 259.7911194739243,
+        "snr": 3.75006724396091
+      },
+      {
+        "sector": 97,
+        "period_days": 0.510033042132127,
+        "depth_ppm": 1866.569966783903,
+        "snr": 277.4702965623743
+      }
+    ],
+    "best_sector": 97,
+    "best": {
+      "period_days": 0.5100258859205566,
+      "depth": 0.0018665699667839031,
+      "depth_ppm": 1866.569966783903,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 277.4702965623743,
+      "t0": 3933.7856584988804
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 125.90596451500514,
+        "n_in_transit": 3380
+      },
+      "even": {
+        "depth_ppm": 42.760508878747494,
+        "n_in_transit": 3167
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 2.9444449520473777,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 102.84602808952332,
+    "target_sectors": "30;97",
+    "priority_score": 263.77
+  },
+  {
+    "tic": 364015225,
+    "tmag": 11.5955,
+    "status": "ok",
+    "sectors": [
+      12,
+      39,
+      66,
+      93,
+      101,
+      102,
+      103
+    ],
+    "n_points": 59600,
+    "coarse_period_days": 0.6569343065693422,
+    "coarse_combined_snr": 580.2408347976012,
+    "per_sector": [
+      {
+        "sector": 12,
+        "period_days": 0.6584978065940108,
+        "depth_ppm": 481.9032166258518,
+        "snr": 4.2458989377131005
+      },
+      {
+        "sector": 39,
+        "period_days": 0.65957403280031,
+        "depth_ppm": 227.3806408333673,
+        "snr": 3.355620813071771
+      },
+      {
+        "sector": 66,
+        "period_days": 0.655108493346257,
+        "depth_ppm": 291.40063200524423,
+        "snr": 1.5803993097558575
+      },
+      {
+        "sector": 93,
+        "period_days": 0.6585267463997957,
+        "depth_ppm": 330.557917244151,
+        "snr": 3.2318037660461956
+      },
+      {
+        "sector": 101,
+        "period_days": 0.656217838490056,
+        "depth_ppm": 560.221634057831,
+        "snr": 2.990556105782532
+      },
+      {
+        "sector": 102,
+        "period_days": 0.6597688434095108,
+        "depth_ppm": 6756.862965480314,
+        "snr": 564.6014777177552
+      },
+      {
+        "sector": 103,
+        "period_days": 0.6575307232494869,
+        "depth_ppm": 3874.4809783855503,
+        "snr": 114.68554116466437
+      }
+    ],
+    "best_sector": 102,
+    "best": {
+      "period_days": 0.6593589788634892,
+      "depth": 0.006756862965480314,
+      "depth_ppm": 6756.862965480314,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 564.6014777177552,
+      "t0": 4127.966819512579
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": -94.60466481514551,
+        "n_in_transit": 295
+      },
+      "even": {
+        "depth_ppm": -96.3168471534992,
+        "n_in_transit": 310
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 1.7439401569331792,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 133.27708506584167,
+    "target_sectors": "12;39;66;93;101;102;103",
+    "priority_score": 499.08
+  },
+  {
+    "tic": 159057703,
+    "tmag": 11.0083,
+    "status": "ok",
+    "sectors": [
+      6,
+      33,
+      87,
+      98
+    ],
+    "n_points": 39941,
+    "coarse_period_days": 7.105263157894734,
+    "coarse_combined_snr": 8.968458029149737,
+    "per_sector": [
+      {
+        "sector": 6,
+        "period_days": 7.06973684210526,
+        "depth_ppm": 511.1035693601052,
+        "snr": 5.666378051784376
+      },
+      {
+        "sector": 33,
+        "period_days": 7.139392848096346,
+        "depth_ppm": 474.3332520555518,
+        "snr": 3.60286263689223
+      },
+      {
+        "sector": 87,
+        "period_days": 7.089933337184793,
+        "depth_ppm": 1220.5170639167332,
+        "snr": 5.443138289657049
+      },
+      {
+        "sector": 98,
+        "period_days": 7.12354914835982,
+        "depth_ppm": 1377.8905442084376,
+        "snr": 4.354129571836604
+      }
+    ],
+    "best_sector": 6,
+    "best": {
+      "period_days": 7.100953836529291,
+      "depth": 0.0005111035693601052,
+      "depth_ppm": 511.1035693601052,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 5.666378051784376,
+      "t0": 1468.7073655370875
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 537.2967797379058,
+        "n_in_transit": 16
+      },
+      "even": {
+        "depth_ppm": 495.3235384297372,
+        "n_in_transit": 15
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 2.388003404955289,
+    "odd_even_ratio": 1.0847390403477113,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "multi-sector signal but depths or odd/even only loosely consistent",
+    "elapsed_s": 130.2804148197174,
+    "target_sectors": "6;33;87;98",
+    "priority_score": 4.51
+  },
+  {
+    "tic": 280639205,
+    "tmag": 11.966,
+    "status": "ok",
+    "sectors": [
+      6,
+      33,
+      87
+    ],
+    "n_points": 15810,
+    "coarse_period_days": 0.7142857142857133,
+    "coarse_combined_snr": 69.68637491665056,
+    "per_sector": [
+      {
+        "sector": 6,
+        "period_days": 0.7139940621741107,
+        "depth_ppm": 8112.99612801408,
+        "snr": 6.543281526803796
+      },
+      {
+        "sector": 33,
+        "period_days": 0.7140602529611616,
+        "depth_ppm": 11555.98800733745,
+        "snr": 13.939161903921432
+      },
+      {
+        "sector": 87,
+        "period_days": 0.7141117969465698,
+        "depth_ppm": 37333.765683090984,
+        "snr": 71.82940024382377
+      }
+    ],
+    "best_sector": 87,
+    "best": {
+      "period_days": 0.7140956684449582,
+      "depth": 0.037333765683090984,
+      "depth_ppm": 37333.765683090984,
+      "duration_days": 0.08,
+      "duration_hours": 1.92,
+      "snr": 71.82940024382377,
+      "t0": 3663.6678111569513
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 36121.606196792054,
+        "n_in_transit": 164
+      },
+      "even": {
+        "depth_ppm": 31963.54023598136,
+        "n_in_transit": 139
+      }
+    },
+    "flags": [
+      "single_sector_dominant"
+    ],
+    "per_sector_depth_ratio": 4.601723591877227,
+    "odd_even_ratio": 1.1300877790793011,
+    "max_single_sector_vs_median_depth": 3.230685741399696,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: single_sector_dominant",
+    "elapsed_s": 147.65186500549316,
+    "target_sectors": "6;33;87",
+    "priority_score": 22.72
+  },
+  {
+    "tic": 38504257,
+    "tmag": 11.2654,
+    "status": "ok",
+    "sectors": [
+      4,
+      31
+    ],
+    "n_points": 4464,
+    "coarse_period_days": 9.642857142857142,
+    "coarse_combined_snr": 6.670330066917729,
+    "per_sector": [
+      {
+        "sector": 4,
+        "period_days": 9.652078929384412,
+        "depth_ppm": 940.1389497031804,
+        "snr": 3.422474526438141
+      },
+      {
+        "sector": 31,
+        "period_days": 9.64621928478321,
+        "depth_ppm": 1276.8347011380329,
+        "snr": 5.847669571442893
+      }
+    ],
+    "best_sector": 31,
+    "best": {
+      "period_days": 9.648382625953515,
+      "depth": 0.001276834701138033,
+      "depth_ppm": 1276.8347011380329,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 5.847669571442893,
+      "t0": 2146.140702464284
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 1950.4934370934145,
+        "n_in_transit": 5
+      },
+      "even": {
+        "depth_ppm": 999.6810497491238,
+        "n_in_transit": 10
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.9511157459500739,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 44.69521903991699,
+    "target_sectors": "4;31",
+    "priority_score": 6.0
+  },
+  {
+    "tic": 207109176,
+    "tmag": 10.5657,
+    "status": "ok",
+    "sectors": [
+      2,
+      3,
+      29,
+      30,
+      69,
+      97,
+      104
+    ],
+    "n_points": 53993,
+    "coarse_period_days": 0.5009276437847859,
+    "coarse_combined_snr": 248.17518959197238,
+    "per_sector": [
+      {
+        "sector": 2,
+        "period_days": 0.5003025948555923,
+        "depth_ppm": 112.24844416119174,
+        "snr": 3.066910509566536
+      },
+      {
+        "sector": 3,
+        "period_days": 0.4993724936918634,
+        "depth_ppm": 125.50306021589925,
+        "snr": 2.8237093325980087
+      },
+      {
+        "sector": 29,
+        "period_days": 0.5001766613095772,
+        "depth_ppm": 87.29931204434001,
+        "snr": 2.9680672211623027
+      },
+      {
+        "sector": 30,
+        "period_days": 0.4986276818827976,
+        "depth_ppm": 154.69607395153025,
+        "snr": 4.122249115531216
+      },
+      {
+        "sector": 69,
+        "period_days": 0.5032044498327908,
+        "depth_ppm": 128.19952861264065,
+        "snr": 1.8453869184983231
+      },
+      {
+        "sector": 97,
+        "period_days": 0.5003894017835208,
+        "depth_ppm": 1147.1481378261258,
+        "snr": 230.93513967603909
+      },
+      {
+        "sector": 104,
+        "period_days": 0.5034144598822615,
+        "depth_ppm": 216.1011714807177,
+        "snr": 25.48208355035529
+      }
+    ],
+    "best_sector": 97,
+    "best": {
+      "period_days": 0.5006520744949982,
+      "depth": 0.0011471481378261257,
+      "depth_ppm": 1147.1481378261258,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 230.93513967603909,
+      "t0": 3933.8758545960586
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 5.07942248573201,
+        "n_in_transit": 3505
+      },
+      "even": {
+        "depth_ppm": -6.031900362302167,
+        "n_in_transit": 3464
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 5.308384632836123,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 34.73649597167969,
+    "target_sectors": "2;3;29;30;69;97;104",
+    "priority_score": 84.15
+  },
+  {
+    "tic": 270673851,
+    "tmag": 11.1548,
+    "status": "ok",
+    "sectors": [
+      5,
+      6,
+      7,
+      31,
+      32,
+      33,
+      34,
+      87,
+      98
+    ],
+    "n_points": 52709,
+    "coarse_period_days": 7.499999999999997,
+    "coarse_combined_snr": 13.949588169533772,
+    "per_sector": [
+      {
+        "sector": 5,
+        "period_days": 7.462499999999998,
+        "depth_ppm": 573.3043791068341,
+        "snr": 3.4577995048572046
+      },
+      {
+        "sector": 6,
+        "period_days": 7.5195835357231235,
+        "depth_ppm": 668.4926705325654,
+        "snr": 2.784351924313007
+      },
+      {
+        "sector": 7,
+        "period_days": 7.488761935219117,
+        "depth_ppm": 613.742199316853,
+        "snr": 3.4786449551999787
+      },
+      {
+        "sector": 31,
+        "period_days": 7.518082002566763,
+        "depth_ppm": 609.9049390615361,
+        "snr": 3.453682182295212
+      },
+      {
+        "sector": 32,
+        "period_days": 7.49945785450762,
+        "depth_ppm": 600.0193780297224,
+        "snr": 4.404853679335961
+      },
+      {
+        "sector": 33,
+        "period_days": 7.482602704359072,
+        "depth_ppm": 611.923364838312,
+        "snr": 3.5695311738561295
+      },
+      {
+        "sector": 34,
+        "period_days": 7.473333818594781,
+        "depth_ppm": 742.0117966084241,
+        "snr": 4.037695747144592
+      },
+      {
+        "sector": 87,
+        "period_days": 7.484129074239299,
+        "depth_ppm": 870.7857735242402,
+        "snr": 2.3320926270111095
+      },
+      {
+        "sector": 98,
+        "period_days": 7.487603145654826,
+        "depth_ppm": 1177.4572627807781,
+        "snr": 10.730629057589375
+      }
+    ],
+    "best_sector": 98,
+    "best": {
+      "period_days": 7.489699663185404,
+      "depth": 0.001177457262780778,
+      "depth_ppm": 1177.4572627807781,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 10.730629057589375,
+      "t0": 3990.4182597157337
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 13.397683369054114,
+        "n_in_transit": 276
+      },
+      "even": {
+        "depth_ppm": 2259.264742392908,
+        "n_in_transit": 277
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 168.63099986459926,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 21.634860038757324,
+    "target_sectors": "5;6;7;31;32;33;34;87;98",
+    "priority_score": 12.55
+  },
+  {
+    "tic": 78788915,
+    "tmag": 11.77,
+    "status": "ok",
+    "sectors": [
+      43,
+      44,
+      45,
+      71,
+      72
+    ],
+    "n_points": 30279,
+    "coarse_period_days": 2.1599999999999975,
+    "coarse_combined_snr": 12.56040854385705,
+    "per_sector": [
+      {
+        "sector": 43,
+        "period_days": 2.1684260915122833,
+        "depth_ppm": 1366.645921939221,
+        "snr": 4.206263034188212
+      },
+      {
+        "sector": 44,
+        "period_days": 2.165991703932798,
+        "depth_ppm": 1980.6327440193672,
+        "snr": 8.345236379523804
+      },
+      {
+        "sector": 45,
+        "period_days": 2.1648512538451437,
+        "depth_ppm": 1323.1019767179191,
+        "snr": 8.321156707983926
+      },
+      {
+        "sector": 71,
+        "period_days": 2.1669407855163927,
+        "depth_ppm": 1187.2376071641993,
+        "snr": 4.669162993768104
+      },
+      {
+        "sector": 72,
+        "period_days": 2.165434014339383,
+        "depth_ppm": 1084.526962878266,
+        "snr": 3.260316659735798
+      }
+    ],
+    "best_sector": 44,
+    "best": {
+      "period_days": 2.166108465500465,
+      "depth": 0.0019806327440193673,
+      "depth_ppm": 1980.6327440193672,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 8.345236379523804,
+      "t0": 2501.296513640853
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 1853.6906803098275,
+        "n_in_transit": 91
+      },
+      "even": {
+        "depth_ppm": 1825.3486382276974,
+        "n_in_transit": 138
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.4969615183649836,
+    "odd_even_ratio": 1.0155269198927654,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "pass",
+    "verdict_reason": "all candidate gates pass",
+    "elapsed_s": 23.51396608352661,
+    "target_sectors": "43;44;45;71;72",
+    "priority_score": 15.1
+  },
+  {
+    "tic": 159945716,
+    "tmag": 9.86945,
+    "status": "ok",
+    "sectors": [
+      25,
+      26,
+      40,
+      52,
+      53,
+      79,
+      80
+    ],
+    "n_points": 67458,
+    "coarse_period_days": 6.585365853658533,
+    "coarse_combined_snr": 15.132938395249022,
+    "per_sector": [
+      {
+        "sector": 25,
+        "period_days": 6.602347698376784,
+        "depth_ppm": 328.31412705490123,
+        "snr": 1.6572277288806825
+      },
+      {
+        "sector": 26,
+        "period_days": 6.602838391555471,
+        "depth_ppm": 384.5634170837499,
+        "snr": 1.8192239737343971
+      },
+      {
+        "sector": 40,
+        "period_days": 6.552439024390239,
+        "depth_ppm": 282.5521262450911,
+        "snr": 4.462882976003126
+      },
+      {
+        "sector": 52,
+        "period_days": 6.566857651156897,
+        "depth_ppm": 277.84657426296764,
+        "snr": 4.296810063295463
+      },
+      {
+        "sector": 53,
+        "period_days": 6.585709371866483,
+        "depth_ppm": 605.3880215938811,
+        "snr": 13.193460812365505
+      },
+      {
+        "sector": 79,
+        "period_days": 6.601799892869653,
+        "depth_ppm": 312.7262003744724,
+        "snr": 2.859481243982962
+      },
+      {
+        "sector": 80,
+        "period_days": 6.567214949857255,
+        "depth_ppm": 303.6843121094827,
+        "snr": 3.877164136317815
+      }
+    ],
+    "best_sector": 53,
+    "best": {
+      "period_days": 6.579602216935243,
+      "depth": 0.0006053880215938812,
+      "depth_ppm": 605.3880215938811,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 13.193460812365505,
+      "t0": 2744.6795282254334
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 647.7919575474945,
+        "n_in_transit": 46
+      },
+      "even": {
+        "depth_ppm": 502.60592513595714,
+        "n_in_transit": 46
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.2888665356904891,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 34.33379888534546,
+    "target_sectors": "25;26;40;52;53;79;80",
+    "priority_score": 9.08
+  },
+  {
+    "tic": 418980286,
+    "tmag": 11.5731,
+    "status": "ok",
+    "sectors": [
+      56,
+      83
+    ],
+    "n_points": 22226,
+    "coarse_period_days": 0.5756929637526644,
+    "coarse_combined_snr": 3.611313798260155,
+    "per_sector": [
+      {
+        "sector": 56,
+        "period_days": 0.5735586734084455,
+        "depth_ppm": 143.4685357658578,
+        "snr": 2.04947358007747
+      },
+      {
+        "sector": 83,
+        "period_days": 0.5755728767598665,
+        "depth_ppm": 340.0575563033846,
+        "snr": 2.6702664730392867
+      }
+    ],
+    "best_sector": 83,
+    "best": {
+      "period_days": 0.5746982403376941,
+      "depth": 0.0003400575563033846,
+      "depth_ppm": 340.0575563033846,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 2.6702664730392867,
+      "t0": 3559.568161758747
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 277.5695264342071,
+        "n_in_transit": 380
+      },
+      "even": {
+        "depth_ppm": 327.26895379675545,
+        "n_in_transit": 355
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.179052174786661,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 17.11689281463623,
+    "target_sectors": "56;83",
+    "priority_score": 2.17
+  },
+  {
+    "tic": 203224967,
+    "tmag": 11.8005,
+    "status": "ok",
+    "sectors": [
+      44,
+      45,
+      46,
+      72,
+      1751
+    ],
+    "n_points": 22711,
+    "coarse_period_days": 6.585365853658533,
+    "coarse_combined_snr": 8.511425783646644,
+    "per_sector": [
+      {
+        "sector": 44,
+        "period_days": 6.600242709229329,
+        "depth_ppm": 1339.3054640290495,
+        "snr": 3.514719404243842
+      },
+      {
+        "sector": 45,
+        "period_days": 6.58854010597649,
+        "depth_ppm": 3907.6170951687463,
+        "snr": 6.8763964874399734
+      },
+      {
+        "sector": 46,
+        "period_days": 6.5866352061454005,
+        "depth_ppm": 1148.7595201125378,
+        "snr": 3.832448261939204
+      },
+      {
+        "sector": 72,
+        "period_days": 6.587342678607304,
+        "depth_ppm": 1214.6634937007414,
+        "snr": 2.1664026789611674
+      },
+      {
+        "sector": 1751,
+        "period_days": 6.552439024390239,
+        "depth_ppm": 3039.9837156572316,
+        "snr": 2.180717013314988
+      }
+    ],
+    "best_sector": 45,
+    "best": {
+      "period_days": 6.585982881030837,
+      "depth": 0.0039076170951687465,
+      "depth_ppm": 3907.6170951687463,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 6.8763964874399734,
+      "t0": 2531.623139951637
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": null,
+        "n_in_transit": 0
+      },
+      "even": {
+        "depth_ppm": 3777.0587237209165,
+        "n_in_transit": 6
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "watch",
+    "verdict_reason": "one strong sector, weaker signal in another sector",
+    "elapsed_s": 32.97739887237549,
+    "target_sectors": "44;45;46;72;1751",
+    "priority_score": 7.66
+  },
+  {
+    "tic": 160085513,
+    "tmag": 10.2881,
+    "status": "ok",
+    "sectors": [
+      2,
+      29,
+      69,
+      103
+    ],
+    "n_points": 25714,
+    "coarse_period_days": 6.2790697674418565,
+    "coarse_combined_snr": 265.5386349563532,
+    "per_sector": [
+      {
+        "sector": 2,
+        "period_days": 6.28336826718912,
+        "depth_ppm": 298.14841980388724,
+        "snr": 3.6726096721932113
+      },
+      {
+        "sector": 29,
+        "period_days": 6.303319957567686,
+        "depth_ppm": 650.4045928566526,
+        "snr": 5.001116240402203
+      },
+      {
+        "sector": 69,
+        "period_days": 6.28610122730814,
+        "depth_ppm": 281.59671711440706,
+        "snr": 2.0311870481712764
+      },
+      {
+        "sector": 103,
+        "period_days": 6.2680152335489625,
+        "depth_ppm": 2531.0055147665116,
+        "snr": 265.6613975910423
+      }
+    ],
+    "best_sector": 103,
+    "best": {
+      "period_days": 6.268991057136996,
+      "depth": 0.0025310055147665118,
+      "depth_ppm": 2531.0055147665116,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 265.6613975910423,
+      "t0": 4152.7332536560025
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 203.1652360559022,
+        "n_in_transit": 45
+      },
+      "even": {
+        "depth_ppm": 988.5799988105238,
+        "n_in_transit": 78
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 3.891432413861103,
+    "odd_even_ratio": 4.865891517673377,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 4.87)",
+    "elapsed_s": 34.80756402015686,
+    "target_sectors": "2;29;69;103",
+    "priority_score": 122.83
+  },
+  {
+    "tic": 284888875,
+    "tmag": 10.6878,
+    "status": "ok",
+    "sectors": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      40,
+      41,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      57,
+      59,
+      60,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+    ],
+    "n_points": 571851,
+    "coarse_period_days": 9.642857142857142,
+    "coarse_combined_snr": 12.956394603387636,
+    "per_sector": [
+      {
+        "sector": 14,
+        "period_days": 9.651170747017213,
+        "depth_ppm": 505.7540053895616,
+        "snr": 1.4675437760303958
+      },
+      {
+        "sector": 15,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 695.7398283160423,
+        "snr": 1.6500255590906325
+      },
+      {
+        "sector": 16,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 659.8350570410709,
+        "snr": 1.5391688277658981
+      },
+      {
+        "sector": 17,
+        "period_days": 9.609394080721499,
+        "depth_ppm": 620.9324741075382,
+        "snr": 1.5382180528932847
+      },
+      {
+        "sector": 18,
+        "period_days": 9.693456013078322,
+        "depth_ppm": 696.1889963978778,
+        "snr": 1.6721595364642905
+      },
+      {
+        "sector": 19,
+        "period_days": 9.61298809422215,
+        "depth_ppm": 830.562259167599,
+        "snr": 1.9459240606326376
+      },
+      {
+        "sector": 20,
+        "period_days": 9.648124839055388,
+        "depth_ppm": 735.5817137751134,
+        "snr": 1.7665857892016046
+      },
+      {
+        "sector": 21,
+        "period_days": 9.624811806320569,
+        "depth_ppm": 714.2977938308187,
+        "snr": 1.7802727777097187
+      },
+      {
+        "sector": 22,
+        "period_days": 9.693544042290355,
+        "depth_ppm": 545.8167969578853,
+        "snr": 1.644282009618933
+      },
+      {
+        "sector": 23,
+        "period_days": 9.6796899206096,
+        "depth_ppm": 397.58730576998494,
+        "snr": 1.5901061881973437
+      },
+      {
+        "sector": 24,
+        "period_days": 9.642143147318682,
+        "depth_ppm": 840.9539103351817,
+        "snr": 2.1743237011310503
+      },
+      {
+        "sector": 25,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 624.3445168937938,
+        "snr": 1.9496915834964632
+      },
+      {
+        "sector": 26,
+        "period_days": 9.630522560115901,
+        "depth_ppm": 768.4307785730855,
+        "snr": 1.8673362773053936
+      },
+      {
+        "sector": 40,
+        "period_days": 9.608559717524706,
+        "depth_ppm": 583.8611150733238,
+        "snr": 1.4830003598690038
+      },
+      {
+        "sector": 41,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 824.9444507333762,
+        "snr": 4.276475791912139
+      },
+      {
+        "sector": 47,
+        "period_days": 9.600122369753299,
+        "depth_ppm": 586.9095849289325,
+        "snr": 1.6758501529767278
+      },
+      {
+        "sector": 48,
+        "period_days": 9.671506009074905,
+        "depth_ppm": 592.6815037252635,
+        "snr": 1.4397866767933776
+      },
+      {
+        "sector": 49,
+        "period_days": 9.659604386990267,
+        "depth_ppm": 693.195993565559,
+        "snr": 1.6922027824537988
+      },
+      {
+        "sector": 50,
+        "period_days": 9.659270071525246,
+        "depth_ppm": 714.7424698433815,
+        "snr": 1.693842956636039
+      },
+      {
+        "sector": 51,
+        "period_days": 9.628882283452922,
+        "depth_ppm": 1013.6592789282697,
+        "snr": 1.5284707831678264
+      },
+      {
+        "sector": 52,
+        "period_days": 9.68175068536686,
+        "depth_ppm": 738.6022895865658,
+        "snr": 1.5087086973097354
+      },
+      {
+        "sector": 53,
+        "period_days": 9.64219446736938,
+        "depth_ppm": 485.27183335951946,
+        "snr": 4.196596930890867
+      },
+      {
+        "sector": 54,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 765.4021920206578,
+        "snr": 4.5201449422675255
+      },
+      {
+        "sector": 56,
+        "period_days": 9.623161448827485,
+        "depth_ppm": 550.969644954757,
+        "snr": 2.9923912339987484
+      },
+      {
+        "sector": 57,
+        "period_days": 9.608026321471309,
+        "depth_ppm": 640.9381442946199,
+        "snr": 2.074893292285239
+      },
+      {
+        "sector": 59,
+        "period_days": 9.631994916212214,
+        "depth_ppm": 713.0476857130875,
+        "snr": 2.470866659816309
+      },
+      {
+        "sector": 60,
+        "period_days": 9.601824100120618,
+        "depth_ppm": 733.2574082483361,
+        "snr": 2.222574533018444
+      },
+      {
+        "sector": 73,
+        "period_days": 9.651170747017213,
+        "depth_ppm": 669.820071286649,
+        "snr": 2.00255527834965
+      },
+      {
+        "sector": 74,
+        "period_days": 9.646569951128424,
+        "depth_ppm": 743.6790673908237,
+        "snr": 2.26984365815294
+      },
+      {
+        "sector": 75,
+        "period_days": 9.657464597987794,
+        "depth_ppm": 289.7484830084646,
+        "snr": 2.061293527257477
+      },
+      {
+        "sector": 76,
+        "period_days": 9.680795236103437,
+        "depth_ppm": 521.0254297101411,
+        "snr": 1.8899345016791647
+      },
+      {
+        "sector": 77,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 646.2504064798104,
+        "snr": 2.008641987817173
+      },
+      {
+        "sector": 78,
+        "period_days": 9.628231139518002,
+        "depth_ppm": 684.8235245788491,
+        "snr": 2.5651588746952556
+      },
+      {
+        "sector": 79,
+        "period_days": 9.665224095653347,
+        "depth_ppm": 721.0970637252555,
+        "snr": 1.8678899516621361
+      },
+      {
+        "sector": 80,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 406.76412661238436,
+        "snr": 2.4544901496381666
+      },
+      {
+        "sector": 81,
+        "period_days": 9.678524180332296,
+        "depth_ppm": 553.1550642674898,
+        "snr": 2.118303328127153
+      },
+      {
+        "sector": 82,
+        "period_days": 9.650078860694022,
+        "depth_ppm": 267.6748612123851,
+        "snr": 2.027961820231882
+      },
+      {
+        "sector": 83,
+        "period_days": 9.64826158067343,
+        "depth_ppm": 411.19308792675577,
+        "snr": 2.1282001447163283
+      },
+      {
+        "sector": 84,
+        "period_days": 9.594642857142857,
+        "depth_ppm": 629.7553915543355,
+        "snr": 1.5407496956163909
+      },
+      {
+        "sector": 85,
+        "period_days": 9.663157272243684,
+        "depth_ppm": 861.7459619186947,
+        "snr": 2.005647338831118
+      },
+      {
+        "sector": 86,
+        "period_days": 9.652396415162944,
+        "depth_ppm": 805.501654380167,
+        "snr": 1.8534108642493774
+      }
+    ],
+    "best_sector": 54,
+    "best": {
+      "period_days": 9.633131423531507,
+      "depth": 0.0007654021920206578,
+      "depth_ppm": 765.4021920206578,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 4.5201449422675255,
+      "t0": 2771.4022499305947
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 575.046022105452,
+        "n_in_transit": 5
+      },
+      "even": {
+        "depth_ppm": 739.7802721145208,
+        "n_in_transit": 12
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": null,
+    "odd_even_ratio": 1.2864714191151465,
+    "max_single_sector_vs_median_depth": null,
+    "scattered_light_suspect": false,
+    "verdict": "noise",
+    "verdict_reason": "does not meet the validation bar",
+    "elapsed_s": 83.77518606185913,
+    "target_sectors": "14;15;16;17;18;19;20;21;22;23;24;25;26;40;41;47;48;49;50;51;52;53;54;56;57;59;60;73;74;75;76;77;78;79;80;81;82;83;84;85;86",
+    "priority_score": 7.77
+  },
+  {
+    "tic": 450617332,
+    "tmag": 11.7816,
+    "status": "ok",
+    "sectors": [
+      10,
+      11,
+      64,
+      90,
+      99,
+      100
+    ],
+    "n_points": 45061,
+    "coarse_period_days": 6.2790697674418565,
+    "coarse_combined_snr": 11.889160939133372,
+    "per_sector": [
+      {
+        "sector": 10,
+        "period_days": 6.307339346292622,
+        "depth_ppm": 3989.9577985556875,
+        "snr": 4.649718855055289
+      },
+      {
+        "sector": 11,
+        "period_days": 6.271225484624187,
+        "depth_ppm": 5147.732743206214,
+        "snr": 5.4913524187026175
+      },
+      {
+        "sector": 64,
+        "period_days": 6.262803996483731,
+        "depth_ppm": 3426.3822013923686,
+        "snr": 4.300822791760611
+      },
+      {
+        "sector": 90,
+        "period_days": 6.247674418604647,
+        "depth_ppm": 1535.9951629701816,
+        "snr": 2.663457566596069
+      },
+      {
+        "sector": 99,
+        "period_days": 6.25380283395472,
+        "depth_ppm": 2209.543455624968,
+        "snr": 3.458687148174028
+      },
+      {
+        "sector": 100,
+        "period_days": 6.310721137291825,
+        "depth_ppm": 4005.990561046448,
+        "snr": 8.020203175862065
+      }
+    ],
+    "best_sector": 100,
+    "best": {
+      "period_days": 6.2826120511072805,
+      "depth": 0.004005990561046448,
+      "depth_ppm": 4005.990561046448,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 8.020203175862065,
+      "t0": 4074.286862145576
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 1096.3776853848417,
+        "n_in_transit": 132
+      },
+      "even": {
+        "depth_ppm": 6173.166706834987,
+        "n_in_transit": 203
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 1.2850087050283812,
+    "odd_even_ratio": 5.6305110812868575,
+    "max_single_sector_vs_median_depth": 1.0,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 5.63)",
+    "elapsed_s": 23.769075870513916,
+    "target_sectors": "10;11;64;90;99;100",
+    "priority_score": 16.65
+  },
+  {
+    "tic": 161167470,
+    "tmag": 11.7552,
+    "status": "ok",
+    "sectors": [
+      1,
+      28,
+      95,
+      102,
+      104
+    ],
+    "n_points": 36833,
+    "coarse_period_days": 0.665024630541871,
+    "coarse_combined_snr": 158.21594003984538,
+    "per_sector": [
+      {
+        "sector": 1,
+        "period_days": 0.6637207392754172,
+        "depth_ppm": 298.9870917284195,
+        "snr": 3.2726871565788547
+      },
+      {
+        "sector": 28,
+        "period_days": 0.6640162080614748,
+        "depth_ppm": 296.36152083988685,
+        "snr": 3.0671035284305455
+      },
+      {
+        "sector": 95,
+        "period_days": 0.6632707282195308,
+        "depth_ppm": 1631.6544404369874,
+        "snr": 53.944187268363834
+      },
+      {
+        "sector": 102,
+        "period_days": 0.6627165722269817,
+        "depth_ppm": 825.2129228594379,
+        "snr": 48.88675760823551
+      },
+      {
+        "sector": 104,
+        "period_days": 0.6659070407579407,
+        "depth_ppm": 1636.691198079096,
+        "snr": 140.15481249575524
+      }
+    ],
+    "best_sector": 104,
+    "best": {
+      "period_days": 0.6646591146555371,
+      "depth": 0.001636691198079096,
+      "depth_ppm": 1636.691198079096,
+      "duration_days": 0.04,
+      "duration_hours": 0.96,
+      "snr": 140.15481249575524,
+      "t0": 4179.8295541193565
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": -13.511841355340337,
+        "n_in_transit": 312
+      },
+      "even": {
+        "depth_ppm": 435.2692553127868,
+        "n_in_transit": 313
+      }
+    },
+    "flags": [
+      "signal_2025plus_only"
+    ],
+    "per_sector_depth_ratio": 1.983356237815341,
+    "odd_even_ratio": null,
+    "max_single_sector_vs_median_depth": 1.003086902175659,
+    "scattered_light_suspect": true,
+    "verdict": "suspect",
+    "verdict_reason": "scattered-light suspect: signal_2025plus_only",
+    "elapsed_s": 20.006958961486816,
+    "target_sectors": "1;28;95;102;104",
+    "priority_score": 143.59
+  },
+  {
+    "tic": 438809195,
+    "tmag": 11.8237,
+    "status": "ok",
+    "sectors": [
+      11,
+      38,
+      64,
+      101,
+      102
+    ],
+    "n_points": 37614,
+    "coarse_period_days": 6.428571428571425,
+    "coarse_combined_snr": 18.173706602630816,
+    "per_sector": [
+      {
+        "sector": 11,
+        "period_days": 6.441458247769655,
+        "depth_ppm": 1791.2713818635536,
+        "snr": 4.591630389675998
+      },
+      {
+        "sector": 38,
+        "period_days": 6.449747121689127,
+        "depth_ppm": 1533.863864452469,
+        "snr": 4.084294379427404
+      },
+      {
+        "sector": 64,
+        "period_days": 6.42138604277903,
+        "depth_ppm": 1774.3265578773323,
+        "snr": 6.426449437764978
+      },
+      {
+        "sector": 101,
+        "period_days": 6.460205502497242,
+        "depth_ppm": 3374.5427494934606,
+        "snr": 13.320114478602228
+      },
+      {
+        "sector": 102,
+        "period_days": 6.396428571428568,
+        "depth_ppm": 8391.363762196235,
+        "snr": 8.198234296074245
+      }
+    ],
+    "best_sector": 101,
+    "best": {
+      "period_days": 6.435598530930821,
+      "depth": 0.0033745427494934607,
+      "depth_ppm": 3374.5427494934606,
+      "duration_days": 0.16,
+      "duration_hours": 3.84,
+      "snr": 13.320114478602228,
+      "t0": 4106.87352760599
+    },
+    "odd_even": {
+      "odd": {
+        "depth_ppm": 4806.117310580004,
+        "n_in_transit": 127
+      },
+      "even": {
+        "depth_ppm": 1792.281602419843,
+        "n_in_transit": 138
+      }
+    },
+    "flags": [],
+    "per_sector_depth_ratio": 4.72932320431196,
+    "odd_even_ratio": 2.681563714145724,
+    "max_single_sector_vs_median_depth": 2.486666901302652,
+    "scattered_light_suspect": false,
+    "verdict": "likely_eb",
+    "verdict_reason": "odd/even depths inconsistent (ratio 2.68)",
+    "elapsed_s": 18.28247904777527,
+    "target_sectors": "11;38;64;101;102",
+    "priority_score": 6.92
+  }
+]
