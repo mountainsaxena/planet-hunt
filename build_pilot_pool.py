@@ -182,7 +182,7 @@ def main():
         "pool_size": len(pool),
          "sample_brightest_10": pool[:10],
         "teff_hist_250k": {},
-        "tmag_hist_0.1": {},
+        "tmag_hist_0.5": {},
         "rad_hist_0.1": {},
     }
     for r in pool:
