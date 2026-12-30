@@ -31,16 +31,16 @@
     KEEP: "Survived full vetting - ping-worthy candidate.",
     UNCERTAIN: "Vetting inconclusive - needs more data or follow-up.",
     REJECT: "Failed vetting - false positive.",
-    POTENTIAL: "FPP < 0.15, measured depth > 800 ppm, shape gate pass, centroid on-target."
+    POTENTIAL: "FPP < 0.05, NFPP < 0.01, depth > 800 ppm, radius 1-4.5 Rearth, shape gate pass, centroid on-target."
   };
   var VERDICT_NEXT_STEPS = {
-    pass: "Section-5 vetting, then centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.15 and measured depth > 800 ppm.",
+    pass: "Section-5 vetting, then centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.05, NFPP < 0.01, depth > 800 ppm, radius 1-4.5 Rearth.",
     watch: "Held; re-vetted if the signal strengthens or new sectors arrive. No action now.",
     suspect: "No follow-up unless new data arrives.",
     likely_eb: "Rejected; no follow-up.",
     noise: "Discarded.",
-    KEEP: "Centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.15 and measured depth > 800 ppm.",
-    UNCERTAIN: "Centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.15 and measured depth > 800 ppm.",
+    KEEP: "Centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.05, NFPP < 0.01, depth > 800 ppm, radius 1-4.5 Rearth.",
+    UNCERTAIN: "Centroid + TRICERATOPS FPP and TOI/CTOI/SPOC catalog check; flag Sonam only if FPP < 0.05, NFPP < 0.01, depth > 800 ppm, radius 1-4.5 Rearth.",
     REJECT: "No follow-up.",
     POTENTIAL: "Automatic deep check runs immediately (free/local/catalog); spend or submission only with Sonam."
   };
@@ -112,7 +112,7 @@
       ["Queue depth", fmtNum(data.queue_depth), "stars waiting"],
       ["Stars searched", fmtNum(data.stars_searched_total), "total"],
       ["Runs completed", fmtNum(data.runs_completed), "batches"],
-      ["Potential Exoplanet Identified", fmtNum((data.potential_exoplanets || {}).count || 0), "FPP<0.15, >800ppm, a1-a12 shape+centroid pass"],
+      ["Potential Exoplanet Identified", fmtNum((data.potential_exoplanets || {}).count || 0), "FPP<0.05, NFPP<0.01, >800ppm, 1-4.5 Rearth, shape+centroid pass"],
       ["Ping-worthy", fmtNum((data.alerts || []).length), "candidates"],
       ["Last run", fmtDate(status.last_run_finished), "finished"],
     ];
@@ -133,7 +133,7 @@
     var pot = data.potential_exoplanets || {count: 0, candidates: []};
     if (!pot.count) {
       potBox.appendChild(el("div", "empty",
-        "0 so far. Entry needs FPP < 0.15, measured depth > 800 ppm, " +
+        "0 so far. Entry needs FPP < 0.05, NFPP < 0.01, depth > 800 ppm, radius 1-4.5 Rearth, " +
         "harmonic shape gate pass (a1-a12 + negative-secondary, " +
         "added Dec 20 after pulsator-alias kills), and centroid " +
         "on-target. When one qualifies, " +

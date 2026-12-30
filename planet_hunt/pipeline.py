@@ -46,7 +46,7 @@ SEARCHED_PATH = TARGETS_DIR / "searched.csv"
 STATUS_PATH = RUNS_DIR / "status.json"
 ALERTS_PATH = RUNS_DIR / "alerts.json"
 LOCK_PATH = RUNS_DIR / ".lock"
-POOL_CACHE_PATH = TARGETS_DIR / "queue_pool.json"
+POOL_CACHE_PATH = TARGETS_DIR / "queue_pool_latekm.json"  # late-K/M pilot (Dec 30 2026)
 CLAIMED_PATH = RUNS_DIR / "claimed.json"
 REJECTED_PATH = TARGETS_DIR / "refill_rejected.csv"
 STOP_PATH = RUNS_DIR / "STOP"
@@ -55,10 +55,13 @@ REFILL_LOG_PATH = TARGETS_DIR / "refill_log.json"
 # Dwarf cuts, applied BEFORE searching (Test 1 lesson: 3 of the 7 vetted
 # "planets" orbited giants). Teff must be present and in range; log g and
 # radius are enforced only when the TIC actually has a value for them.
-TEFF_MIN, TEFF_MAX = 4000.0, 7000.0
+# Late-K/M pilot cuts (Dec 30 2026 audit): depth leg sits on the
+# planet population around small stars. Radius is REQUIRED now.
+TEFF_MIN, TEFF_MAX = 3200.0, 4500.0
 LOGG_MIN = 4.0
-RAD_MAX = 1.5
-TMAG_MIN, TMAG_MAX = 9.5, 12.0
+RAD_MAX = 0.65
+CONTRATIO_MAX = 0.10  # neighbor-flux contamination proxy
+TMAG_MIN, TMAG_MAX = 9.0, 12.5
 MIN_SECTORS = 2
 MIN_SECTOR_SPAN = 14
 
@@ -100,10 +103,19 @@ REFILL_WORKERS = 10
 # 11.25 deg x Dec -70..+70 step 10 = 480 patches, same dwarf cuts and
 # exclusions. ~15% of sky vs ~1% before; pool cache is weekly so the
 # query cost is amortized. Sector-span >=14 remains the real limiter.
-PATCHES = [(ra, dec)
-           for ra in [i * 11.25 for i in range(32)]
-           for dec in range(-70, 71, 10)]
-PATCH_RADIUS_DEG = 2.0
+def _sky_patches():
+    import math as _math
+    patches, dec = [], -84.0
+    while dec <= 84.0:
+        step = 7.0 / max(0.12, _math.cos(_math.radians(dec)))
+        n = max(1, int(_math.ceil(360.0 / step)))
+        patches += [(round(i * 360.0 / n, 3), dec) for i in range(n)]
+        dec += 7.0
+    return patches
+
+
+PATCHES = _sky_patches()  # full-sky tiling, late-K/M pilot
+PATCH_RADIUS_DEG = 5.0
 
 TOI_URL = "https://exofop.ipac.caltech.edu/tess/download_toi.php?output=csv"
 CTOI_URL = "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?output=csv"
@@ -404,7 +416,10 @@ def _is_dwarf(row):
     if logg is not None and logg < LOGG_MIN:
         return False
     rad = row.get("rad_rsun")
-    if rad is not None and rad > RAD_MAX:
+    if rad is None or rad > RAD_MAX:
+        return False
+    contra = row.get("contratio")
+    if contra is not None and contra > CONTRATIO_MAX:
         return False
     return True
 
@@ -495,6 +510,7 @@ def query_dwarf_pool(root=PROJECT_ROOT):
             "teff_k": _f(r["Teff"]),
             "logg": _f(r["logg"]),
             "rad_rsun": _f(r["rad"]),
+            "contratio": _f(r["contratio"]),
         })
     dwarfs = [r for r in rows if _is_dwarf(r)]
     print("Pool: %d stars, %d pass the dwarf cuts"
@@ -543,7 +559,8 @@ def widen_pool(max_patches=8, root=PROJECT_ROOT):
                 rows.append({"tic": int(r["ID"]), "tmag": _f(r["Tmag"]),
                              "ra": _f(r["ra"]), "dec": _f(r["dec"]),
                              "teff_k": _f(r["Teff"]), "logg": _f(r["logg"]),
-                             "rad_rsun": _f(r["rad"])})
+                             "rad_rsun": _f(r["rad"]),
+                             "contratio": _f(r["contratio"])})
             return patch, [r for r in rows if _is_dwarf(r)]
         except Exception as exc:
             print("  widen patch %s failed (%s); will retry next cycle"

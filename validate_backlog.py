@@ -55,7 +55,7 @@ Per-target validation (reusing existing script functions)
    (brightening <-0.3x depth at >=5 sigma blocks), and
    per-cycle harmonic-template amplitude stability (flag CV>0.4 with
    chi2/dof>5).  Any flag = stellar-modulation suspect.  The credible
-   spend trigger is FPP<0.15 AND measured depth>800 ppm AND no shape
+   spend trigger is FPP<0.05 AND NFPP<0.01 AND depth>800 ppm AND radius 1-4.5 Rearth AND no shape
    flag; flagged targets get NO TRICERATOPS run and no FPP is read
    (recorded shape_blocked).  Registry entries marked killed
    (deep-vet alias kills) are never re-validated or resurrected.  Stellar params are fetched (MAST TIC TAP, cached in
@@ -718,6 +718,33 @@ def diagnose(V, alert, cand):
     }
 
 
+def cheap_kill_flags(d):
+    """Cheap kills before TRICERATOPS (Dec 30 2026 audit): odd/even,
+    per-sector depth consistency, EB-like secondary. Harmonic a1-a12
+    + negative-secondary already run inside diagnose/shape_gate, and
+    centroid runs before TRICERATOPS below. Thresholds mirror the
+    Potential deep_check so a target that could never pass deep vet
+    does not burn TRICERATOPS time. Missing measurements never kill."""
+    flags = []
+    oe = d.get("odd_even_ratio_refined")
+    if oe is not None and not (0.5 <= oe <= 2.0):
+        flags.append("odd_even_ratio_%.2f" % oe)
+    sec = (d.get("secondary") or {}).get("depth_ppm")
+    main = (d.get("ls_depth") or {}).get("depth_ppm")
+    if sec is not None and main and sec / main >= 0.5:
+        flags.append("secondary_ratio_%.2f" % (sec / main))
+    rows = [(s["depth_ppm"], s["err_ppm"])
+            for s in (d.get("per_sector_refined") or [])
+            if s.get("depth_ppm") is not None and s.get("err_ppm")]
+    if len(rows) >= 3:
+        wsum = sum(1.0 / e ** 2 for _, e in rows)
+        mean = sum(x / e ** 2 for x, e in rows) / wsum
+        chi2 = sum(((x - mean) / e) ** 2 for x, e in rows) / (len(rows) - 1)
+        if chi2 > 25.0:
+            flags.append("per_sector_chi2_dof_%.1f" % chi2)
+    return flags
+
+
 def run_validation(args, selected, out_dir, claim_owner):
     """Catalog + diagnostics + centroid + (prescreen) + TRICERATOPS."""
     import run_validation_batch092924 as V
@@ -790,6 +817,11 @@ def run_validation(args, selected, out_dir, claim_owner):
             prescreened.append(tic)
             update_registry(args.registry, tic, {"status": "prescreened_out", "coherent_snr": snr, "ls_depth_ppm": (d.get("ls_depth") or {}).get("depth_ppm"), "prescreen_snr_min": args.prescreen_snr_min, "prescreened_at": now_iso(), "out_dir": str(out_dir), "claimed_by": claim_owner})
             print("PRESCREEN SKIP TRICERATOPS TIC %d coherentSNR %s < %.1f" % (tic, snr, args.prescreen_snr_min), flush=True)
+        elif cheap_kill_flags(d):
+            flags = cheap_kill_flags(d)
+            shape_blocked.append(tic)
+            update_registry(args.registry, tic, {"status": "validated", "gate_blocked": True, "cheap_kill_flags": flags, "harmonic_gate": HARMONIC_GATE_VERSION, "shape_flag": False, "fpp": None, "nfpp": None, "formal_spend_trigger": None, "spend_trigger": False, "potential_exoplanet": False, "depth_measured_ppm": (d.get("ls_depth") or {}).get("depth_ppm"), "period_days": d.get("period_refined"), "coherent_snr": snr, "centroid_verdict": None, "validated_at": now_iso(), "out_dir": str(out_dir), "claimed_by": claim_owner})
+            print("CHEAP-KILL TIC %d flags=%s (no TRICERATOPS)" % (tic, flags), flush=True)
         elif d.get("shape_flag"):
             shape_blocked.append(tic)
             update_registry(args.registry, tic, {"status": "validated", "gate_blocked": True, "harmonic_gate": HARMONIC_GATE_VERSION, "shape_flag": True, "shape_flags": (d.get("shape_gate") or {}).get("flags"), "fpp": None, "nfpp": None, "formal_spend_trigger": None, "spend_trigger": False, "potential_exoplanet": False, "depth_measured_ppm": (d.get("ls_depth") or {}).get("depth_ppm"), "period_days": d.get("period_refined"), "coherent_snr": snr, "centroid_verdict": None, "validated_at": now_iso(), "out_dir": str(out_dir), "claimed_by": claim_owner})
@@ -849,13 +881,26 @@ def run_validation(args, selected, out_dir, claim_owner):
             r["shape_gate"] = d.get("shape_gate")
             r["shape_flag"] = bool(d.get("shape_flag"))
             depth_for_trigger = r.get("depth_measured_ppm") or r["ls_depth_ppm"] or 0
-            r["formal_spend_trigger"] = bool(r.get("FPP") is not None and r["FPP"] < 0.15 and depth_for_trigger > 800)
+            from planet_hunt.potential import implied_radius_rearth
+            stellar = (d.get("shape_gate") or {}).get("stellar") or {}
+            if not stellar.get("rad_rsun") and depth_for_trigger > 800:
+                stellar = _stellar_params_cached(tic) or {}
+            r["radius_rearth"] = implied_radius_rearth(
+                depth_for_trigger, stellar.get("rad_rsun"))
+            # Tightened Dec 30 2026: FPP<0.05, NFPP<0.01, radius sanity.
+            r["formal_spend_trigger"] = bool(
+                r.get("FPP") is not None and r["FPP"] < 0.05
+                and r.get("NFPP") is not None and r["NFPP"] < 0.01
+                and depth_for_trigger > 800
+                and r["radius_rearth"] is not None
+                and 1.0 <= r["radius_rearth"] <= 4.5)
             # Credible trigger: formal legs AND free shape gate passes.
             r["spend_trigger"] = bool(r["formal_spend_trigger"] and not r["shape_flag"])
             from planet_hunt.potential import deep_check, is_potential
             r["potential_exoplanet"] = is_potential(
                 r.get("FPP"), depth_for_trigger, r["shape_flag"],
-                r["centroid_verdict"])
+                r["centroid_verdict"], nfpp=r.get("NFPP"),
+                radius_rearth=r.get("radius_rearth"))
             r["auto_deep_check"] = None
             if r["potential_exoplanet"]:
                 # Automatic deep testing on threshold entry (Sonam
@@ -868,7 +913,7 @@ def run_validation(args, selected, out_dir, claim_owner):
                 print("POTENTIAL EXOPLANET TIC %d auto deep check %s"
                       % (tic, r["auto_deep_check"]["all_pass"]), flush=True)
             if r.get("FPP") is not None:
-                update_registry(args.registry, tic, {"status": "validated", "fpp": r.get("FPP"), "nfpp": r.get("NFPP"), "depth_measured_ppm": r.get("depth_measured_ppm"), "period_days": r.get("period_days"), "coherent_snr": d.get("coherent_snr"), "centroid_verdict": r["centroid_verdict"], "shape_flag": r["shape_flag"], "shape_flags": (d.get("shape_gate") or {}).get("flags"), "harmonic_gate": HARMONIC_GATE_VERSION, "gate_blocked": False, "formal_spend_trigger": r["formal_spend_trigger"], "spend_trigger": r["spend_trigger"], "potential_exoplanet": r["potential_exoplanet"], "auto_deep_check": r["auto_deep_check"], "source_files": [os.path.relpath(str(out_dir / "triceratops_results.json"), REPO)], "validated_at": now_iso(), "out_dir": str(out_dir), "claimed_by": claim_owner})
+                update_registry(args.registry, tic, {"status": "validated", "fpp": r.get("FPP"), "nfpp": r.get("NFPP"), "depth_measured_ppm": r.get("depth_measured_ppm"), "period_days": r.get("period_days"), "coherent_snr": d.get("coherent_snr"), "centroid_verdict": r["centroid_verdict"], "radius_rearth": r.get("radius_rearth"), "shape_flag": r["shape_flag"], "shape_flags": (d.get("shape_gate") or {}).get("flags"), "harmonic_gate": HARMONIC_GATE_VERSION, "gate_blocked": False, "formal_spend_trigger": r["formal_spend_trigger"], "spend_trigger": r["spend_trigger"], "potential_exoplanet": r["potential_exoplanet"], "auto_deep_check": r["auto_deep_check"], "source_files": [os.path.relpath(str(out_dir / "triceratops_results.json"), REPO)], "validated_at": now_iso(), "out_dir": str(out_dir), "claimed_by": claim_owner})
             else:
                 update_registry(args.registry, tic, {"status": "error", "error": r.get("error"), "coherent_snr": d.get("coherent_snr"), "out_dir": str(out_dir), "claimed_by": claim_owner})
         atomic_write_json(out_dir / "triceratops_results.json", tri_results)
@@ -931,7 +976,7 @@ def write_report(out_dir, summary, result):
     tri = {int(r["tic"]): r for r in result.get("triceratops") or []}
     diag = result.get("diagnostics") or {}
     cent = result.get("centroids") or {}
-    lines = ["# Validation backlog run", "", "- Generated: %s" % summary["generated_at"], "- Cap (total across shards): %s; shard: %s; prescreen: %s" % (summary["cap_total_across_shards"], summary["shard"], summary["prescreen"]), "- Alerts: %d; eligible unseen: %d; selected this shard: %d; backlog after cap: %d" % (summary["alerts_total"], summary["eligible_unseen"], summary["selected_this_shard"], summary["backlog_remaining_after_cap"]), "- Deferred vetting (not yet vetted, not selected): %d" % summary["deferred_vetting"]["count"], "- Prescreened out (no TRICERATOPS): %s" % (result.get("prescreened_out") or []), "- Shape-blocked a1-a12/negative-secondary (no TRICERATOPS, no FPP read): %s" % (result.get("shape_blocked") or []), "- Errors: %s" % list((result.get("errors") or {}).keys()), "- Credible spend triggers (FPP<0.15, depth>800ppm, shape gate pass): %s" % [r["tic"] for r in (result.get("triceratops") or []) if r.get("spend_trigger")], "- Formal triggers blocked by shape gate: %s" % [r["tic"] for r in (result.get("triceratops") or []) if r.get("formal_spend_trigger") and not r.get("spend_trigger")], "", "| rank | TIC | verdict | priority | spend leg | LS depth ppm | coherent SNR | shape flag | centroid | FPP |", "|---:|---:|---|---:|---|---:|---:|---|---|---:|"]
+    lines = ["# Validation backlog run", "", "- Generated: %s" % summary["generated_at"], "- Cap (total across shards): %s; shard: %s; prescreen: %s" % (summary["cap_total_across_shards"], summary["shard"], summary["prescreen"]), "- Alerts: %d; eligible unseen: %d; selected this shard: %d; backlog after cap: %d" % (summary["alerts_total"], summary["eligible_unseen"], summary["selected_this_shard"], summary["backlog_remaining_after_cap"]), "- Deferred vetting (not yet vetted, not selected): %d" % summary["deferred_vetting"]["count"], "- Prescreened out (no TRICERATOPS): %s" % (result.get("prescreened_out") or []), "- Shape-blocked a1-a12/negative-secondary (no TRICERATOPS, no FPP read): %s" % (result.get("shape_blocked") or []), "- Errors: %s" % list((result.get("errors") or {}).keys()), "- Credible spend triggers (FPP<0.05, NFPP<0.01, depth>800ppm, radius 1-4.5 Rearth, shape pass): %s" % [r["tic"] for r in (result.get("triceratops") or []) if r.get("spend_trigger")], "- Formal triggers blocked by shape gate: %s" % [r["tic"] for r in (result.get("triceratops") or []) if r.get("formal_spend_trigger") and not r.get("spend_trigger")], "", "| rank | TIC | verdict | priority | spend leg | LS depth ppm | coherent SNR | shape flag | centroid | FPP |", "|---:|---:|---|---:|---|---:|---:|---|---|---:|"]
     for row in summary["selected"]:
         tic = row["tic"]
         d = diag.get(str(tic)) or {}

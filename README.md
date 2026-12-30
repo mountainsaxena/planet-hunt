@@ -277,7 +277,7 @@ then under Custom domain enter `planet-hunt.sonamsaxena.com` → Save
   so failed stars are never rechecked.
 - Alerts carry `priority_score` and `spend_depth_leg` (depth >800 ppm);
   watcher validates cap 160/day in 4 shards; spend trigger is
-  FPP<0.15 AND measured depth>800 ppm AND shape-gate pass.
+  FPP<0.05 AND NFPP<0.01 AND depth>800 ppm AND radius 1-4.5 Rearth AND shape pass (tightened Dec 30 2026; FPP<0.15 is triage only).
   Shape gate (Dec 20, 2026): harmonics a1-a12 (flag any
   a_k/depth>0.35 at >=5 sigma) + negative-secondary gate
   (brightening <-0.3x depth at >=5 sigma), before TRICERATOPS --
@@ -294,3 +294,31 @@ then under Custom domain enter `planet-hunt.sonamsaxena.com` → Save
 - Stop: `touch runs/pipeline/STOP` (graceful, between cycles) or
   `launchctl bootout gui/$(id -u)/com.sonam.planethunt`.
   Restart: remove STOP, `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.sonam.planethunt.plist`.
+
+
+## Late-K/M pilot (Dec 30, 2026, Sonam-approved)
+
+Funnel audit (99,402 FGK stars, 0 bookable): FPP<0.15 rate fell with
+depth (34% <300ppm, 22% 300-800, 10% >800) -- the 800ppm leg selected
+contaminants. Pilot pool: Teff 3200-4500 K, Rstar <=0.65 Rsun
+(required), logg>=4, Tmag 9.0-12.5, TIC contratio <=0.10 (neighbor
+flux proxy; literal 42arcsec/dmag<=7.7 Gaia cut rejects ~every star,
+numcont 30-46, so contratio + centroid is the operable version),
+full-sky TIC tiling (858 patches, r=5deg), excluding searched /
+TOI / CTOI / SPOC TCE / FFI TCE. Build: `build_pilot_pool.py` ->
+`targets/queue_pool_latekm.json` + `targets/pilot_latekm_summary.json`
+(attrition). Queue refill verifies >=2 sectors, span>=14 as before.
+FGK queue archived; search throughput goes to pilot stars only.
+Existing 300-800ppm backlog keeps validating at low priority.
+
+Spend/Potential (tightened): FPP<0.05, NFPP<0.01, depth>800ppm,
+implied radius 1.0-4.5 Rearth, a1-a12+negsec shape pass, centroid
+ON-TARGET for Potential. Cheap kills before TRICERATOPS: harmonic
+gate, odd/even (0.5-2.0), secondary ratio <0.5, per-sector chi2/dof
+<=25, then centroid, then TRICERATOPS.
+
+**Pilot stop rule:** after 20,000 pilot stars searched, continue
+only if the >800ppm FPP<0.15 rate beats the FGK-era 10% AND at
+least one candidate reaches deep vet alive. Otherwise stop and
+revisit (lower depth leg = goal change to statistical candidates).
+No spend/booking/submission without Sonam, as always.

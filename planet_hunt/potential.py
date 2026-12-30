@@ -1,9 +1,9 @@
 """Potential Exoplanet Identified category (Sonam, Dec 17 2026).
 
-Entry only when ALL hold: FPP < 0.15, measured depth > 800 ppm,
-a1-a12 harmonic + negative-secondary shape gate pass (registry
-must carry the current harmonic_gate marker; old-gate results
-never qualify), centroid ON-TARGET, not marked killed.
+Entry only when ALL hold (tightened Dec 30 2026, late-K/M pilot):
+FPP < 0.05, NFPP < 0.01, depth > 800 ppm, radius 1.0-4.5 Rearth,
+a1-a12+negsec shape pass (current marker), centroid ON-TARGET.
+Missing fields never qualify.
 Missing/unmeasured fields
 never qualify (inconclusive/untestable centroid is not in).
 Currently zero. Entry triggers automatic deep testing (free,
@@ -12,15 +12,27 @@ local/catalog only); spend/submission still needs Sonam.
 import json
 from pathlib import Path
 
-CRITERIA = {"fpp_max": 0.15, "depth_min_ppm": 800,
-            "shape_gate": "a1-a12+negsec pass", "centroid": "ON-TARGET"}
+CRITERIA = {"fpp_max": 0.05, "nfpp_max": 0.01, "depth_min_ppm": 800,
+            "radius_rearth": [1.0, 4.5], "shape_gate": "a1-a12+negsec pass",
+            "centroid": "ON-TARGET"}
 HARMONIC_GATE_VERSION = "a1-a12+negsec-v1"
 
 
-def is_potential(fpp, depth_ppm, shape_flag, centroid_verdict):
+def implied_radius_rearth(depth_ppm, rad_rsun):
+    if not depth_ppm or not rad_rsun:
+        return None
+    return 109.076 * rad_rsun * (depth_ppm / 1e6) ** 0.5
+
+
+def is_potential(fpp, depth_ppm, shape_flag, centroid_verdict,
+                 nfpp=None, radius_rearth=None):
     return bool(fpp is not None and fpp < CRITERIA["fpp_max"]
                 and depth_ppm is not None
                 and depth_ppm > CRITERIA["depth_min_ppm"]
+                and nfpp is not None and nfpp < CRITERIA["nfpp_max"]
+                and radius_rearth is not None
+                and CRITERIA["radius_rearth"][0] <= radius_rearth
+                <= CRITERIA["radius_rearth"][1]
                 and shape_flag is False
                 and str(centroid_verdict or "").upper() == "ON-TARGET")
 
@@ -39,7 +51,8 @@ def potential_from_registry(registry_path):
         if r.get("harmonic_gate") != HARMONIC_GATE_VERSION:
             continue
         if is_potential(r.get("fpp"), r.get("depth_measured_ppm"),
-                        r.get("shape_flag"), r.get("centroid_verdict")):
+                        r.get("shape_flag"), r.get("centroid_verdict"),
+                        nfpp=r.get("nfpp"), radius_rearth=r.get("radius_rearth")):
             out.append({"tic": int(r.get("tic") or tic),
                         "fpp": r.get("fpp"), "nfpp": r.get("nfpp"),
                         "depth_ppm": r.get("depth_measured_ppm"),
