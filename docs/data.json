@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T14:55:26",
+  "generated": "2026-12-31T15:34:07",
   "potential_exoplanets": {
     "count": 0,
     "criteria": {
@@ -23,17 +23,17 @@
     "queue_depth": 0,
     "last_error": null,
     "run_id": "2026-12-31T145526",
-    "progress_done": 0,
+    "progress_done": 252,
     "progress_total": 500
   },
   "queue_depth": 0,
-  "stars_searched_total": 110451,
+  "stars_searched_total": 110703,
   "cumulative_verdict_counts": {
-    "pass": 6133,
-    "watch": 24366,
-    "suspect": 26201,
-    "likely_eb": 31426,
-    "noise": 22325
+    "pass": 6139,
+    "watch": 24397,
+    "suspect": 26277,
+    "likely_eb": 31513,
+    "noise": 22377
   },
   "cumulative_vetting_verdict_counts": {
     "KEEP": 63,
