@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T19:14:29",
+  "generated": "2026-12-31T19:25:53",
   "potential_exoplanets": {
     "count": 0,
     "criteria": {
@@ -23,17 +23,17 @@
     "queue_depth": 0,
     "last_error": null,
     "run_id": "2026-12-31T191428",
-    "progress_done": 0,
+    "progress_done": 223,
     "progress_total": 500
   },
   "queue_depth": 0,
-  "stars_searched_total": 111458,
+  "stars_searched_total": 111681,
   "cumulative_verdict_counts": {
     "pass": 6164,
-    "watch": 24472,
-    "suspect": 26515,
-    "likely_eb": 31689,
-    "noise": 22618
+    "watch": 24491,
+    "suspect": 26589,
+    "likely_eb": 31724,
+    "noise": 22713
   },
   "cumulative_vetting_verdict_counts": {
     "KEEP": 64,
@@ -44,47 +44,42 @@
   "cumulative_fetch_failed": 27,
   "runs_completed": 250,
   "latest_batch": {
-    "run_id": "2026-12-31T185006",
-    "n_targets": 249,
-    "n_ok": 249,
+    "run_id": "2026-12-31T191428",
+    "n_targets": 223,
+    "n_ok": 223,
     "verdict_counts": {
-      "pass": 11,
-      "likely_eb": 61,
-      "noise": 62,
-      "suspect": 84,
-      "watch": 31
+      "noise": 95,
+      "suspect": 74,
+      "likely_eb": 35,
+      "watch": 19
     },
-    "n_vetted": 9,
+    "n_vetted": 0,
     "n_deferred_vetting": 0,
     "vetting_verdicts": {
       "KEEP": 0,
-      "REJECT": 4,
-      "UNCERTAIN": 5
+      "REJECT": 0,
+      "UNCERTAIN": 0
     },
-    "n_new_alerts": 3,
-    "new_alert_tics": [
-      52050719,
-      96863022,
-      148002870
-    ],
+    "n_new_alerts": 0,
+    "new_alert_tics": [],
     "workers": 6,
-    "stars_per_hour": 1313.6,
-    "cache_pruned_files": 840,
-    "cache_pruned_mb": 1055.1,
-    "total_elapsed_min": 11.373027964433033,
+    "stars_per_hour": 1176.6,
+    "cache_pruned_files": 888,
+    "cache_pruned_mb": 1104.5,
+    "total_elapsed_min": 11.371521019935608,
     "plots": [
-      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/plots/tic_147977514_fold.png",
-      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/plots/tic_52691865_fold.png",
-      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/plots/tic_142985923_fold.png",
-      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/plots/tic_331609888_fold.png",
-      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/plots/tic_167836877_fold.png",
-      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/plots/tic_464781158_fold.png",
-      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/plots/tic_148002870_fold.png",
-      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/plots/tic_96863022_fold.png",
-      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/plots/tic_52050719_fold.png",
-      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/plots/tic_445025599_fold.png"
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/plots/tic_138136088_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/plots/tic_416281912_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/plots/tic_407001841_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/plots/tic_27692689_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/plots/tic_27014175_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/plots/tic_144436048_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/plots/tic_88244470_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/plots/tic_122908927_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/plots/tic_389757349_fold.png",
+      "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/plots/tic_268909548_fold.png"
     ],
-    "candidates_json": "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T185006/candidates.json"
+    "candidates_json": "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T191428/candidates.json"
   },
   "alerts": [
     {
@@ -51636,200 +51631,236 @@
   ],
   "recent_candidates": [
     {
-      "tic": 331609888,
-      "period_days": 0.8056266387357622,
-      "depth_ppm": 813.3712276202012,
+      "tic": 144436048,
+      "period_days": 0.568514357006162,
+      "depth_ppm": 4503.668814547731,
+      "duration_hours": 3.84,
+      "combined_snr": 265.53822752666593,
+      "n_sectors": 5,
+      "sectors": [
+        28,
+        69,
+        96,
+        103,
+        104
+      ],
+      "verdict": "watch",
+      "vetting_verdict": "",
+      "odd_even_ratio": null,
+      "per_sector_depth_ratio": 15.583791881386484,
+      "fold_plot": "plots/2026-12-31T191428/tic_144436048_fold.png"
+    },
+    {
+      "tic": 389757349,
+      "period_days": 2.4506364179776305,
+      "depth_ppm": 3617.932892804761,
+      "duration_hours": 0.96,
+      "combined_snr": 258.8456881723028,
+      "n_sectors": 8,
+      "sectors": [
+        2,
+        28,
+        29,
+        68,
+        69,
+        96,
+        103,
+        104
+      ],
+      "verdict": "watch",
+      "vetting_verdict": "",
+      "odd_even_ratio": null,
+      "per_sector_depth_ratio": 3.8589065763009898,
+      "fold_plot": "plots/2026-12-31T191428/tic_389757349_fold.png"
+    },
+    {
+      "tic": 268909548,
+      "period_days": 0.6438634797241066,
+      "depth_ppm": 3122.843348080176,
       "duration_hours": 1.92,
-      "combined_snr": 18.233656499266317,
-      "n_sectors": 3,
+      "combined_snr": 50.58377512458631,
+      "n_sectors": 9,
       "sectors": [
-        18,
-        58,
-        85
-      ],
-      "verdict": "pass",
-      "vetting_verdict": "",
-      "odd_even_ratio": 1.397352425014415,
-      "per_sector_depth_ratio": 1.8781874112159587,
-      "fold_plot": "plots/2026-12-31T185006/tic_331609888_fold.png"
-    },
-    {
-      "tic": 167836877,
-      "period_days": 1.23640572796001,
-      "depth_ppm": 880.4707139259389,
-      "duration_hours": 3.84,
-      "combined_snr": 16.968997458500663,
-      "n_sectors": 5,
-      "sectors": [
+        7,
+        8,
         9,
-        36,
-        63,
-        90,
-        100
-      ],
-      "verdict": "pass",
-      "vetting_verdict": "",
-      "odd_even_ratio": 1.1736938872778233,
-      "per_sector_depth_ratio": 1.2970402111870425,
-      "fold_plot": "plots/2026-12-31T185006/tic_167836877_fold.png"
-    },
-    {
-      "tic": 52050719,
-      "period_days": 6.421876023908431,
-      "depth_ppm": 1233.02388728366,
-      "duration_hours": 3.84,
-      "combined_snr": 16.105352269307907,
-      "n_sectors": 5,
-      "sectors": [
-        6,
-        7,
-        33,
         34,
-        87
-      ],
-      "verdict": "pass",
-      "vetting_verdict": "",
-      "odd_even_ratio": 1.0563412722053986,
-      "per_sector_depth_ratio": 1.0421452965717308,
-      "fold_plot": "plots/2026-12-31T185006/tic_52050719_fold.png"
-    },
-    {
-      "tic": 96863022,
-      "period_days": 5.192132984893989,
-      "depth_ppm": 1385.985066427023,
-      "duration_hours": 3.84,
-      "combined_snr": 14.444105718453184,
-      "n_sectors": 7,
-      "sectors": [
-        6,
-        7,
-        33,
-        34,
+        35,
         61,
-        87,
-        88
+        62,
+        88,
+        89
       ],
-      "verdict": "pass",
+      "verdict": "watch",
       "vetting_verdict": "",
-      "odd_even_ratio": 1.4424886004857478,
-      "per_sector_depth_ratio": 1.203926224099154,
-      "fold_plot": "plots/2026-12-31T185006/tic_96863022_fold.png"
+      "odd_even_ratio": 1.0336332478781385,
+      "per_sector_depth_ratio": 9.077693262402432,
+      "fold_plot": "plots/2026-12-31T191428/tic_268909548_fold.png"
     },
     {
-      "tic": 147977514,
-      "period_days": 5.621475721364207,
-      "depth_ppm": 720.605661650761,
+      "tic": 416281912,
+      "period_days": 0.556597880749373,
+      "depth_ppm": 1245.0778663451736,
       "duration_hours": 3.84,
-      "combined_snr": 12.49474687913836,
-      "n_sectors": 5,
+      "combined_snr": 23.271929985769805,
+      "n_sectors": 13,
       "sectors": [
-        6,
-        7,
-        33,
-        34,
-        87
+        14,
+        15,
+        40,
+        41,
+        53,
+        54,
+        55,
+        56,
+        74,
+        75,
+        80,
+        81,
+        82
       ],
-      "verdict": "pass",
+      "verdict": "watch",
       "vetting_verdict": "",
-      "odd_even_ratio": 1.398148171355522,
-      "per_sector_depth_ratio": 1.3022136762206449,
-      "fold_plot": "plots/2026-12-31T185006/tic_147977514_fold.png"
+      "odd_even_ratio": 1.080145350717614,
+      "per_sector_depth_ratio": 2.434673607305904,
+      "fold_plot": "plots/2026-12-31T191428/tic_416281912_fold.png"
     },
     {
-      "tic": 52691865,
-      "period_days": 6.008512436680857,
-      "depth_ppm": 1644.5043341352512,
+      "tic": 122908927,
+      "period_days": 6.2665510282262185,
+      "depth_ppm": 3934.2079983064273,
       "duration_hours": 3.84,
-      "combined_snr": 12.332104265724308,
-      "n_sectors": 6,
-      "sectors": [
-        6,
-        7,
-        33,
-        34,
-        87,
-        88
-      ],
-      "verdict": "pass",
-      "vetting_verdict": "",
-      "odd_even_ratio": 1.0823312451309655,
-      "per_sector_depth_ratio": 1.0800506261020193,
-      "fold_plot": "plots/2026-12-31T185006/tic_52691865_fold.png"
-    },
-    {
-      "tic": 142985923,
-      "period_days": 6.284517819155659,
-      "depth_ppm": 2172.6508635746954,
-      "duration_hours": 3.84,
-      "combined_snr": 11.456410634371146,
+      "combined_snr": 13.80952358137012,
       "n_sectors": 4,
       "sectors": [
-        9,
-        36,
-        72,
-        100
-      ],
-      "verdict": "pass",
-      "vetting_verdict": "",
-      "odd_even_ratio": 1.108562751652875,
-      "per_sector_depth_ratio": 1.122707336687889,
-      "fold_plot": "plots/2026-12-31T185006/tic_142985923_fold.png"
-    },
-    {
-      "tic": 148002870,
-      "period_days": 3.966627850956304,
-      "depth_ppm": 332.73145040773477,
-      "duration_hours": 3.84,
-      "combined_snr": 11.45095033298816,
-      "n_sectors": 5,
-      "sectors": [
-        6,
-        7,
-        33,
         34,
+        35,
+        61,
         87
       ],
-      "verdict": "pass",
+      "verdict": "watch",
       "vetting_verdict": "",
-      "odd_even_ratio": 1.2680227356785825,
-      "per_sector_depth_ratio": 1.2605294701548575,
-      "fold_plot": "plots/2026-12-31T185006/tic_148002870_fold.png"
+      "odd_even_ratio": null,
+      "per_sector_depth_ratio": 1.2325939076146086,
+      "fold_plot": "plots/2026-12-31T191428/tic_122908927_fold.png"
     },
     {
-      "tic": 464781158,
-      "period_days": 0.5345453584771693,
-      "depth_ppm": 595.4217782009232,
+      "tic": 138136088,
+      "period_days": 0.995011852606638,
+      "depth_ppm": 1536.1528399571969,
       "duration_hours": 3.84,
-      "combined_snr": 9.886077377311084,
+      "combined_snr": 13.800532093161294,
       "n_sectors": 2,
       "sectors": [
-        5,
-        32
+        23,
+        50
       ],
-      "verdict": "pass",
+      "verdict": "watch",
       "vetting_verdict": "",
-      "odd_even_ratio": 1.0046890439333964,
-      "per_sector_depth_ratio": 1.3154150998961402,
-      "fold_plot": "plots/2026-12-31T185006/tic_464781158_fold.png"
+      "odd_even_ratio": 1.1916621797814309,
+      "per_sector_depth_ratio": null,
+      "fold_plot": "plots/2026-12-31T191428/tic_138136088_fold.png"
     },
     {
-      "tic": 445025599,
-      "period_days": 1.5133876874171432,
-      "depth_ppm": 1095.7727529156477,
+      "tic": 88244470,
+      "period_days": 5.994400847797232,
+      "depth_ppm": 4008.7992548415527,
       "duration_hours": 3.84,
-      "combined_snr": 9.782515828284081,
+      "combined_snr": 12.201910195744727,
       "n_sectors": 4,
       "sectors": [
-        20,
-        47,
-        60,
-        74
+        1,
+        28,
+        68,
+        95
       ],
-      "verdict": "pass",
+      "verdict": "watch",
       "vetting_verdict": "",
-      "odd_even_ratio": 1.2139196961631693,
-      "per_sector_depth_ratio": 1.7030627595628838,
-      "fold_plot": "plots/2026-12-31T185006/tic_445025599_fold.png"
+      "odd_even_ratio": null,
+      "per_sector_depth_ratio": 2.545537092956501,
+      "fold_plot": "plots/2026-12-31T191428/tic_88244470_fold.png"
+    },
+    {
+      "tic": 407001841,
+      "period_days": 9.314423019110627,
+      "depth_ppm": 2134.1955127714255,
+      "duration_hours": 1.92,
+      "combined_snr": 11.868383154412124,
+      "n_sectors": 11,
+      "sectors": [
+        14,
+        15,
+        40,
+        41,
+        54,
+        55,
+        74,
+        75,
+        80,
+        81,
+        82
+      ],
+      "verdict": "watch",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.293637459358602,
+      "per_sector_depth_ratio": 2.0930059298537427,
+      "fold_plot": "plots/2026-12-31T191428/tic_407001841_fold.png"
+    },
+    {
+      "tic": 27692689,
+      "period_days": 7.095837838880996,
+      "depth_ppm": 2152.8242963247726,
+      "duration_hours": 3.84,
+      "combined_snr": 11.505513472865406,
+      "n_sectors": 13,
+      "sectors": [
+        14,
+        15,
+        16,
+        40,
+        41,
+        54,
+        56,
+        74,
+        75,
+        76,
+        81,
+        82,
+        83
+      ],
+      "verdict": "watch",
+      "vetting_verdict": "",
+      "odd_even_ratio": null,
+      "per_sector_depth_ratio": null,
+      "fold_plot": "plots/2026-12-31T191428/tic_27692689_fold.png"
+    },
+    {
+      "tic": 27014175,
+      "period_days": 2.0155061705725874,
+      "depth_ppm": 2542.7306957898686,
+      "duration_hours": 3.84,
+      "combined_snr": 10.69367073336368,
+      "n_sectors": 13,
+      "sectors": [
+        14,
+        15,
+        40,
+        41,
+        54,
+        55,
+        56,
+        74,
+        75,
+        76,
+        81,
+        82,
+        83
+      ],
+      "verdict": "watch",
+      "vetting_verdict": "",
+      "odd_even_ratio": 1.2529258890721673,
+      "per_sector_depth_ratio": 2.0651364964794863,
+      "fold_plot": "plots/2026-12-31T191428/tic_27014175_fold.png"
     }
   ],
   "method": {
