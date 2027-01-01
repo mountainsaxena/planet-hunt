@@ -1,0 +1,40 @@
+{
+  "run_id": "2026-12-31T215728",
+  "n_targets": 31,
+  "n_ok": 31,
+  "verdict_counts": {
+    "likely_eb": 12,
+    "noise": 13,
+    "pass": 2,
+    "watch": 4
+  },
+  "n_vetted": 2,
+  "n_deferred_vetting": 0,
+  "vetting_verdicts": {
+    "KEEP": 0,
+    "REJECT": 0,
+    "UNCERTAIN": 2
+  },
+  "n_new_alerts": 1,
+  "new_alert_tics": [
+    333042570
+  ],
+  "workers": 6,
+  "stars_per_hour": 743.7,
+  "cache_pruned_files": 69,
+  "cache_pruned_mb": 63.4,
+  "total_elapsed_min": 2.500992214679718,
+  "plots": [
+    "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/plots/tic_333042570_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/plots/tic_288159244_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/plots/tic_346577291_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/plots/tic_120162219_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/plots/tic_212355912_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/plots/tic_346427874_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/plots/tic_270068872_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/plots/tic_443509014_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/plots/tic_346429009_fold.png",
+    "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/plots/tic_212289626_fold.png"
+  ],
+  "candidates_json": "/Users/sonamsaxena/ml/planet-hunt/runs/pipeline/runs/2026-12-31T215728/candidates.json"
+}
